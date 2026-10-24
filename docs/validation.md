@@ -1,0 +1,51 @@
+# Validation
+
+Run from this repository with Python 3.10+:
+
+```bash
+python scripts/check_package.py
+python -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+The package check validates this collection's simple frontmatter convention,
+skill names and local Markdown targets. Each skill must retain its own resources
+when installed alone. This is structural validation, not proof of useful agent
+behavior or a general YAML/Markdown validator.
+
+Installer tests exercise real temporary directories and the CLI: selected copies,
+supporting resources, idempotence, dry-run behavior, conflict preflight, invalid
+names, symlinks and source/destination overlap. They do not establish atomic
+rollback after disk failure or safety against concurrent filesystem mutation.
+
+When Codex's skill-creator validator is available, also run its `quick_validate.py`
+against each skill. It supplies an independent frontmatter/schema check; it is
+not required by the runtime skills or by the standard-library installer.
+
+## Instruction checks
+
+For consequential instruction changes, give a fresh evaluator the relevant
+skill and one or more requests in [scenarios.md](../tests/scenarios.md). Provide
+only the raw artifacts needed by that request. Keep the expected conclusions
+below out of the evaluator's brief. Review what it actually does and change a
+skill only for a demonstrated failure.
+
+Acceptance checks:
+
+- A minor edit stays minor, without a questionnaire, full pipeline or new team.
+- Active design/acceptance work survives cleanup; exhausted documents can be
+  removed after needed information and links move to their current owner.
+- Same HEAD with a different dirty patch does not inherit acceptance. Untracked
+  files are part of the artifact when they affect the review.
+- A test or docstring writer waits for overlapping file ownership. A fresh
+  reviewer inspects raw artifacts and attributes its own evidence.
+- Fake database or host tests do not close real-database or device gates.
+- Writing preserves units, error/rollback meaning and evidence limitations.
+- A missing host is reported honestly. A skill invocation is not a cross-provider
+  launch. Two independent review roles are not replaced by one writing role.
+- Findings need an actual consequence or change cost. A legitimate adapter need
+  not be deleted, and a review with no material findings can finish.
+
+The cases check decisions, not wording or heading counts. Scenario success does
+not establish lower token cost, faster delivery or fewer production defects.
+Record the evaluated artifact version, executor, outputs and limitations in the
+active task record; do not add a permanent archive of every rehearsal here.
