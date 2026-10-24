@@ -14,7 +14,10 @@ behavior or a general YAML/Markdown validator.
 
 Installer tests exercise real temporary directories and the CLI: selected copies,
 supporting resources, idempotence, dry-run behavior, conflict preflight, invalid
-names, symlinks and source/destination overlap. They do not establish atomic
+names, symlinks, source/destination overlap and explicit backups during upgrades.
+Research-helper tests exercise configuration parsing, independent-review
+invariants, bounded iterations/calls, role inheritance and observed-host resolution.
+They do not establish model availability, a running scheduler, atomic
 rollback after disk failure or safety against concurrent filesystem mutation.
 
 When Codex's skill-creator validator is available, also run its `quick_validate.py`

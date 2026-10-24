@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deep Research & Planning"
+  short_description: "Research and plan with independent agent review"
+  default_prompt: "Use $deep-research-planning to investigate my goal and develop an evidence-backed plan."

@@ -12,13 +12,15 @@
 
 以下路径按 2026-10-24 查阅的官方文档整理。表中目录下放完整的
 `<skill-name>/SKILL.md` 及其相对资源；宿主升级后以其发现结果为准。
+已有同名旧安装时，先按[本地安装](local-install.md)的备份流程切换；
+每个入口的作用与例句见[使用手册](skill-guide.md)。
 
 | 宿主 | 项目目录 | 用户目录 | 调用/发现 |
 | --- | --- | --- | --- |
 | Codex | `.agents/skills/` | `~/.agents/skills/` | `$skill-name` 或让模型按描述选择 |
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` | `/skill-name` 或按描述选择 |
 | Gemini CLI | `.agents/skills/`，也支持 `.gemini/skills/` | `~/.agents/skills/`，也支持 `~/.gemini/skills/` | `/skills list`、`/skills reload`，明确要求使用指定 skill |
-| Antigravity App / IDE | `.agents/skills/` | `~/.gemini/config/skills/` | App 支持 `/skill-name`；IDE 可从 Customizations 检查，并在任务中点名 |
+| Antigravity App / IDE | `.agents/skills/` | `~/.gemini/config/skills/`；IDE 兼容 `~/.gemini/antigravity/skills/` | App 支持 `/skill-name`；IDE 可从 Customizations 检查，并在任务中点名 |
 | Antigravity CLI | `.agents/skills/` | `~/.gemini/antigravity-cli/skills/` | `/skill-name` |
 
 路径依据：[Codex](https://developers.openai.com/codex/skills/)、
@@ -40,10 +42,10 @@ python scripts/install.py --dest /path/to/project/.agents/skills --skill decide 
 python scripts/install.py --dest /path/to/project/.claude/skills --skill design-review --skill state-review --skill test-behavior
 ```
 
-如需 Antigravity 的用户级写作入口：
+如需 Antigravity IDE 的用户级写作入口，使用与本地安装指南一致的兼容目录：
 
 ```bash
-python scripts/install.py --dest "$HOME/.gemini/config/skills" --skill write-docs
+python scripts/install.py --dest "$HOME/.gemini/antigravity/skills" --skill write-docs
 ```
 
 安装后开启新会话，或使用宿主支持的刷新方式，确认技能被发现。若未出现，

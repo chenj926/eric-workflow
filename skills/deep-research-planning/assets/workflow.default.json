@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "workflow": {
+    "min_iterations": 5,
+    "max_iterations": "auto",
+    "max_agent_calls": "auto",
+    "acceptance_criteria": "auto"
+  },
+  "agents": {
+    "required_roles_per_iteration": [
+      "evaluate"
+    ],
+    "selectable_roles": [
+      "explore",
+      "implement",
+      "reproduce"
+    ],
+    "auto_select_roles": true,
+    "profiles": {
+      "evaluate": {
+        "model": "recommended_evaluator",
+        "reasoning_effort": "high",
+        "local_max_iterations": 2
+      },
+      "explore": {},
+      "implement": {},
+      "reproduce": {}
+    },
+    "inherit_unset_from": "evaluate",
+    "delegation": {
+      "max_depth": 2,
+      "shared_task_budget": true,
+      "concurrency": "runtime_available"
+    },
+    "independence": {
+      "evaluate_fresh_context": true,
+      "evaluate_cannot_review_own_work": true,
+      "preserve_required_facts": true
+    }
+  }
+}

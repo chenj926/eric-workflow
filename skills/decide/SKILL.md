@@ -14,6 +14,7 @@ method; it does not require a separate agent, another approval, or a fixed pipel
 | Situation | Useful skill | Expected result |
 | --- | --- | --- |
 | A small, clear, reversible edit | Work directly | Completed edit and proportionate check |
+| An open research question or plan needs iterative evidence and challenge | `deep-research-planning` | Supported conclusion or executable plan, with finite bounds and independent evaluation |
 | Bounded implementation with real contracts | `implement` | Coherent change, tests, handoff |
 | Multiple owners or a cross-tool handoff | `coordinate` | Ownership, reviewed version, evidence and decision |
 | Complexity or unclear module responsibility | `design-review` | Evidence-backed maintainability findings |
@@ -46,6 +47,9 @@ Choose roles before tools and honor the user's preferred hosts and model routing
 For a task with multiple owners, identify one coordination/acceptance owner.
 That owner handles handoffs; this skill does not become a competing scheduler.
 Do not turn a user's research iteration budget into a permanent delivery rule.
+`deep-research-planning` owns iteration and evaluation accounting during research;
+an engineering handoff passes its result and remaining obligations to the task
+owner. Do not run competing schedulers for the same work package.
 
 When explaining the choice, name the next action and why it helps, then do the
 authorized work. Ask only for missing information that would materially alter

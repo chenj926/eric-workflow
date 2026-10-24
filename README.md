@@ -10,6 +10,7 @@ Eric 的个人工程 skills：把职责、可维护性审查、行为测试和�
 
 | Skill | 用途 |
 | --- | --- |
+| [deep-research-planning](skills/deep-research-planning/SKILL.md) | 多轮证据调查、独立评估与方案收敛；产出结论或可执行计划。 |
 | [decide](skills/decide/SKILL.md) | 按任务选择必要的方法，也可以决定直接完成小任务。 |
 | [coordinate](skills/coordinate/SKILL.md) | 分配文件所有权，交接精确版本，管理 finding 和验收证据。 |
 | [implement](skills/implement/SKILL.md) | 完成有明确范围的开发、修复或重构。 |
@@ -43,10 +44,10 @@ python scripts/install.py --dest /path/to/project/.agents/skills --skill decide 
 python scripts/install.py --dest /path/to/project/.claude/skills --skill design-review --skill state-review
 ```
 
-不传 `--skill` 会选择全部 21 个。已有同名但内容不同的目录会让整次预检
-失败，不覆盖、不先安装一半；内容相同则跳过。更新时先比较差异、保留
-需要的本地修改，再移走明确要替换的目录并重装。安装期间不要并发修改
-源目录或目标；磁盘/I/O 失败可能留下部分新副本，脚本不提供事务回滚。
+不传 `--skill` 会选择全部 22 个。默认遇到同名不同内容时，整次预检失败；
+内容相同则跳过。明确使用 `--backup-dir` 时，先把要替换的旧目录移到备份
+位置，再安装完整新副本。备份冲突会阻止安装。具体步骤见
+[本地安装](docs/local-install.md)，所有入口与例句见[使用手册](docs/skill-guide.md)。
 
 `skills/` 是唯一维护源，安装目录是副本。已有同名 skill 时，应明确选择
 保留哪份，不同时安装多个含义不同的版本。这个脚本不会安装 CLI、登录
@@ -77,14 +78,19 @@ Red flags 是调查信号，需要具体复杂度或变更成本证据。文件�
 文档按现在的用途保留。仍指导决策、迁移或验收的设计稿保留必要状态；
 已经没有用途的旧稿，在迁移仍需信息、修复引用后删除。不强制永久归档。
 
-验证方法与场景见 [validation.md](docs/validation.md)。既有深度研究工具
-仍单独维护；本仓库不复制第二套研究调度器，也不把研究轮数设为每次开发
-的前置条件。
+验证方法与场景见 [validation.md](docs/validation.md)。`deep-research-planning`
+现已完整纳入本集合：入口、配置、辅助脚本、独立评估和记录模板一起维护。
+默认最少 5 个有效研究迭代；任务中可明确要求 10 轮。研究阶段交付计划与
+证据，实施阶段按需使用其他 skills，不把研究轮数设为每次开发的前置条件。
+原研究 fork 保留既有历史；本集合中的个人版本以这里为维护源，更新需显式
+选择需要吸收的上游变化。
 
 ## 致谢与来源
 
 - [Humanive / CogFree](https://github.com/Humanive/cogfree)：认知操作的拆分思路。
-  14 个思考入口在其短指令基础上增加了工程边界；对应目录保留原 MIT notice。
+  14 个思考入口在其短指令基础上增加了工程边界；个人 fork 的完整研究 skill
+  也已导入，并改用本集合的任务目录和宿主选择规则。对应目录与移入的配置
+  测试保留原 [MIT notice](LICENSES/MIT-Humanive.txt)。
   本次本地参考版本为 `ad9e86f5ebd983be150f60f980fbfa6ea242f9a9`。
 - David 提供的 `lean-agent-workflow.zip`：职责分工、双视角审查和节制的
   工程流程。这里重写为平级 skills，调整文档生命周期和证据交接；原包未带

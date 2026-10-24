@@ -1,0 +1,39 @@
+# Task record
+
+Keep this record concise; link to evidence and artifacts instead of copying them.
+Use sections when applicable. Never fill unknown evidence with a claimed success.
+
+## Goal and starting point
+
+- User goal, scope, deliverable, and constraints:
+- Existing materials and which claims need rechecking:
+- Acceptance criteria and what would disprove key assumptions:
+
+## Configuration
+
+| Field | Value | Source: user / existing / inferred / default | Reason |
+| --- | --- | --- | --- |
+
+- Config path; runtime observations and source/date; pinned profiles:
+- Changes requested by later prompts and their impact:
+- Shared limits; attempted / valid iterations; agent calls used / reserved:
+- Current tasks, dependencies, owners, logical depth, and remaining allowance:
+
+## Iteration record (repeat only for substantive iterations)
+
+- Attempt number and question; expected observation:
+- Tasks, selected role or local owner, and why:
+- Actual work and source/artifact pointers:
+- Independent evaluator: identity/session, fresh context, initial criteria:
+- Reviewed result version; findings, negative evidence, and limitations:
+- Verification actually performed; disposition of material objections:
+- Diff in evidence, assumptions, decisions, or artifacts; relation to goal:
+- Valid iteration? Why; updated counters; next useful check:
+
+## Checkpoint or delivery
+
+- Status: complete / partial / blocked / acceptance-met-below-minimum:
+- Result and evidence for each acceptance criterion:
+- Framing, important assumptions, alternatives, and reasons for decisions:
+- Unresolved disagreements, limits, and conditions to reopen a direction:
+- Resume point and necessary inputs; actual iterations and remaining budget:

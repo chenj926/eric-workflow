@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import shutil
 import sys
 from dataclasses import dataclass
@@ -21,6 +22,7 @@ class InstallPlanItem:
     source: Path
     destination: Path
     already_installed: bool
+    backup_destination: Path | None = None
 
 
 def _validate_skill_name(name: str) -> None:
@@ -174,6 +176,12 @@ def _is_same_or_descendant(path: Path, directory: Path) -> bool:
     return path == directory or directory in path.parents
 
 
+def _paths_overlap(first: Path, second: Path) -> bool:
+    return _is_same_or_descendant(first, second) or _is_same_or_descendant(
+        second, first
+    )
+
+
 def _validate_no_source_overlap(
     destination: Path,
     sources: Sequence[tuple[str, Path, dict[str, tuple[str, Path]]]],
@@ -205,12 +213,91 @@ def _validate_no_source_overlap(
             )
 
 
+def _validate_backup_directory(
+    backup_directory: Path,
+    destination: Path,
+    sources: Sequence[tuple[str, Path, dict[str, tuple[str, Path]]]],
+) -> None:
+    """Validate backup roots and reject overlap through resolved path aliases."""
+    if backup_directory.is_symlink():
+        raise InstallError(
+            f"backup directory '{backup_directory}' is a symlink; "
+            "choose a regular directory path"
+        )
+    _validate_destination_root(backup_directory)
+
+    try:
+        resolved_backup = backup_directory.resolve()
+        resolved_destination = destination.resolve()
+        resolved_sources = [
+            (name, source.resolve()) for name, source, _entries in sources
+        ]
+    except (OSError, RuntimeError) as error:
+        raise InstallError(
+            "cannot resolve backup, source, and destination paths for overlap "
+            f"checks: {error}"
+        ) from error
+
+    if _paths_overlap(resolved_backup, resolved_destination):
+        raise InstallError(
+            f"backup directory '{backup_directory}' overlaps active destination "
+            f"'{destination}'; choose separate directory trees"
+        )
+    for name, resolved_source in resolved_sources:
+        if _paths_overlap(resolved_backup, resolved_source):
+            raise InstallError(
+                f"backup directory '{backup_directory}' overlaps source skill "
+                f"'{name}' at '{resolved_source}'; choose a directory outside "
+                "the selected source trees"
+            )
+
+
+def _device_for_new_directory(path: Path) -> int:
+    """Return the device that will contain a directory that may not exist yet."""
+    existing = path
+    while not existing.exists() and not existing.is_symlink():
+        parent = existing.parent
+        if parent == existing:
+            break
+        existing = parent
+    try:
+        return existing.stat().st_dev
+    except OSError as error:
+        raise InstallError(
+            f"cannot check filesystem for backup directory '{path}': {error}"
+        ) from error
+
+
+def _validate_backup_filesystems(plan: Sequence[InstallPlanItem]) -> None:
+    """Ensure each original tree can be preserved with a same-filesystem rename."""
+    for item in plan:
+        backup = item.backup_destination
+        if backup is None:
+            continue
+        try:
+            source_device = item.destination.stat().st_dev
+        except OSError as error:
+            raise InstallError(
+                f"cannot check existing skill '{item.name}' at "
+                f"'{item.destination}' before backup: {error}"
+            ) from error
+        backup_device = _device_for_new_directory(backup.parent)
+        if source_device != backup_device:
+            raise InstallError(
+                f"cannot preserve existing skill '{item.name}' at '{backup}' "
+                f"because it is on a different filesystem from "
+                f"'{item.destination}'; no originals were moved. Choose a "
+                "backup directory on the same filesystem as the destination"
+            )
+
+
 def install(
     package_root: Path,
     destination: Path,
     selected_skills: Sequence[str] | None = None,
     *,
     dry_run: bool = False,
+    backup_directory: Path | None = None,
 ) -> list[InstallPlanItem]:
     """Preflight and install selected skills from ``package_root/skills``.
 
@@ -218,10 +305,15 @@ def install(
     the same relative files and directories with the same file contents.
     The destination root and every planned skill target must stay outside each
     selected source directory. This also rejects an install back into the
-    package's own ``skills/`` directory.
+    package's own ``skills/`` directory. When ``backup_directory`` is supplied,
+    differing existing skill trees are renamed there before new copies are
+    written. Backups must be on the same filesystem as the destination, and
+    failed copies leave the original trees recoverable in that directory.
     """
     package_root = Path(package_root)
     destination = Path(destination)
+    if backup_directory is not None:
+        backup_directory = Path(backup_directory)
     skills_directory = package_root / "skills"
     _validate_source_root(skills_directory)
 
@@ -256,6 +348,8 @@ def install(
 
     _validate_no_source_overlap(destination, sources)
     _validate_destination_root(destination)
+    if backup_directory is not None:
+        _validate_backup_directory(backup_directory, destination, sources)
 
     # Check every selected destination before creating the destination root or
     # copying any skill, so a conflict cannot leave a partial installation.
@@ -276,15 +370,34 @@ def install(
                 target, description=f"destination skill '{name}'"
             )
             if not _trees_are_identical(source_entries, destination_entries):
-                raise InstallError(
-                    f"destination skill '{name}' already exists with different "
-                    f"contents at '{target}'; remove or move it before installing"
+                if backup_directory is None:
+                    raise InstallError(
+                        f"destination skill '{name}' already exists with different "
+                        f"contents at '{target}'; remove or move it before installing"
+                    )
+                backup_target = backup_directory / name
+                if backup_target.is_symlink() or backup_target.exists():
+                    raise InstallError(
+                        f"backup path for skill '{name}' already exists at "
+                        f"'{backup_target}'; choose an empty backup path"
+                    )
+                plan.append(
+                    InstallPlanItem(
+                        name,
+                        source,
+                        target,
+                        already_installed=False,
+                        backup_destination=backup_target,
+                    )
                 )
+                continue
             plan.append(
                 InstallPlanItem(name, source, target, already_installed=True)
             )
         else:
             plan.append(InstallPlanItem(name, source, target, already_installed=False))
+
+    _validate_backup_filesystems(plan)
 
     if dry_run:
         return plan
@@ -296,23 +409,101 @@ def install(
             f"cannot create destination directory '{destination}': {error}"
         ) from error
 
+    backup_items = [item for item in plan if item.backup_destination is not None]
+    if backup_items and backup_directory is not None:
+        try:
+            backup_directory.mkdir(parents=True, exist_ok=True)
+        except OSError as error:
+            raise InstallError(
+                f"cannot create backup directory '{backup_directory}'; existing "
+                f"skills remain at their destinations: {error}"
+            ) from error
+        if backup_directory.is_symlink() or not backup_directory.is_dir():
+            raise InstallError(
+                f"backup directory '{backup_directory}' changed after preflight; "
+                "no existing skills were moved"
+            )
+
+    moved_backups: list[InstallPlanItem] = []
+    for item in backup_items:
+        assert item.backup_destination is not None
+        if item.destination.is_symlink() or not item.destination.is_dir():
+            raise InstallError(
+                f"existing skill '{item.name}' at '{item.destination}' changed "
+                "after preflight; it was not moved to backup."
+                f"{_backup_recovery_summary(moved_backups)}"
+            )
+        # Recheck the tree immediately before moving it so a newly introduced
+        # symlink or special file cannot bypass the normal target policy.
+        try:
+            _directory_manifest(
+                item.destination, description=f"destination skill '{item.name}'"
+            )
+        except InstallError as error:
+            raise InstallError(
+                f"existing skill '{item.name}' at '{item.destination}' became "
+                f"invalid after preflight: {error}."
+                f"{_backup_recovery_summary(moved_backups)}"
+            ) from error
+        if item.backup_destination.is_symlink() or item.backup_destination.exists():
+            raise InstallError(
+                f"backup path for skill '{item.name}' appeared after preflight at "
+                f"'{item.backup_destination}'; the original remains at "
+                f"'{item.destination}'.{_backup_recovery_summary(moved_backups)}"
+            )
+        try:
+            # Path.rename uses the filesystem rename operation. The preflight
+            # device check prevents cross-filesystem copy/delete fallbacks.
+            item.destination.rename(item.backup_destination)
+        except OSError as error:
+            if error.errno == errno.EXDEV:
+                detail = (
+                    "the backup directory is on a different filesystem; no "
+                    "copy/delete fallback was attempted"
+                )
+            else:
+                detail = str(error)
+            moved_summary = _backup_recovery_summary(moved_backups)
+            raise InstallError(
+                f"could not preserve original skill '{item.name}' from "
+                f"'{item.destination}' at '{item.backup_destination}': {detail}. "
+                f"This original remains at '{item.destination}'.{moved_summary}"
+            ) from error
+        moved_backups.append(item)
+
     for item in plan:
         if item.already_installed:
             continue
         if item.destination.is_symlink() or item.destination.exists():
             raise InstallError(
                 f"destination path '{item.destination}' changed after preflight; "
-                "refusing to overwrite it"
+                f"refusing to overwrite it.{_backup_recovery_summary(moved_backups)}"
             )
         try:
             shutil.copytree(item.source, item.destination, copy_function=shutil.copy2)
         except OSError as error:
+            recovery = _backup_recovery_summary(moved_backups)
             raise InstallError(
                 f"could not install skill '{item.name}' to '{item.destination}': "
-                f"{error}"
+                f"{error}.{recovery}"
             ) from error
 
     return plan
+
+
+def _backup_recovery_summary(items: Sequence[InstallPlanItem]) -> str:
+    if not items:
+        return ""
+    locations = ", ".join(
+        f"{item.name}: '{item.backup_destination}' (restore to "
+        f"'{item.destination}')"
+        for item in items
+    )
+    return (
+        f" Original skill trees remain recoverable at {locations}. To restore "
+        "one, move aside any partial destination and move its backup back to "
+        "the listed destination."
+    )
 
 
 def _package_root() -> Path:
@@ -340,6 +531,14 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="show the preflighted actions without creating or copying anything",
     )
+    parser.add_argument(
+        "--backup-dir",
+        metavar="PATH",
+        help=(
+            "preserve differing existing skill directories here before replacing "
+            "them (opt-in; backup must be on the destination filesystem)"
+        ),
+    )
     return parser
 
 
@@ -351,6 +550,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             Path(arguments.dest),
             arguments.skill,
             dry_run=arguments.dry_run,
+            backup_directory=(
+                Path(arguments.backup_dir) if arguments.backup_dir is not None else None
+            ),
         )
     except InstallError as error:
         print(f"error: {error}", file=sys.stderr)
@@ -364,10 +566,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     for item in plan:
         if item.already_installed:
             print(f"Already installed (identical): {item.name}")
-        elif arguments.dry_run:
-            print(f"Would install: {item.name} -> {item.destination}")
         else:
-            print(f"Installed: {item.name} -> {item.destination}")
+            if item.backup_destination is not None:
+                action = "Would back up" if arguments.dry_run else "Backed up"
+                print(
+                    f"{action}: {item.name} -> {item.backup_destination}"
+                )
+            if arguments.dry_run:
+                print(f"Would install: {item.name} -> {item.destination}")
+            else:
+                print(f"Installed: {item.name} -> {item.destination}")
     return 0
 
 

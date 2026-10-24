@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .work/
+.workflow_config_test_*/
 .env
 .env.*
 !.env.example
