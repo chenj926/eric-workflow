@@ -1,0 +1,14 @@
+{
+  "name": "eric-workflow",
+  "description": "Eric's private collection of research and engineering skills.",
+  "owner": {
+    "name": "chenj926"
+  },
+  "plugins": [
+    {
+      "name": "eric-skills",
+      "description": "Eric's skills for research, planning, development, independent review and clear technical writing.",
+      "source": "./"
+    }
+  ]
+}

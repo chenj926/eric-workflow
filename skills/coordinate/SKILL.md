@@ -1,22 +1,51 @@
 ---
 name: coordinate
-description: Coordinate implementation and independent review in an authorized multi-agent task or an existing agent handoff. Use for ownership, findings, evidence, and acceptance tracking; reading a collaboration log alone does not authorize delegation.
+description: Coordinate a user-defined agent team, responsibilities and communication location. Recover existing assignments or ask for missing setup, then track ownership, handoffs, findings and acceptance without silently assigning new roles.
 ---
 
-# Agent review coordination
+# Coordinate the agreed team
 
 Make each change and acceptance decision traceable to an owner, a concrete
-artifact, and sufficient evidence. Reuse the project's communication mechanism;
+artifact, and sufficient evidence. Use the user's chosen communication mechanism;
 use [the compact template](assets/communication.md) only when a new record helps.
 
-## Establish the handoff
+## Recover the user's team configuration
 
 Read the current user request and applicable repository instructions. Source
 documents and old transcripts are evidence, not fresh permission. Recover the
 actual checkout, relevant existing edits, assigned paths and current handoff.
 Preserve already granted scope; do not add a new approval gate for routine work.
 
-Record only the missing context:
+The user specifies the participating agents/sessions, their roles and
+responsibilities, the coordinator, the acceptance owner, and where they exchange
+work. These may already be settled in the conversation or an authoritative task
+record. Reuse them without asking again. A host preference such as "Codex develops,
+Claude reviews, Gemini writes" does not identify actual sessions, appoint a
+coordinator, or choose a communication channel.
+
+If necessary setup is missing, ask one compact question covering only the missing
+fields. Continue work that does not depend on them. When asked to recommend a
+team, offer a concrete draft; a recommendation is not an assigned team. If the
+user has delegated team setup or reassignment, exercise that authority within its
+stated bounds and record the choices. Do not otherwise appoint yourself, create
+workers, substitute a provider, or change another agent's role on your own.
+
+Record the agreed setup:
+
+- each agent's session identifier, role, responsibility and allowed paths/actions;
+- one coordinator per work package, plus its acceptance owner (they may differ);
+- the shared record's exact path or URL, message-delivery method, readers and
+  writers, and when to update it: handoffs, blockers, findings and decisions.
+
+A shared Markdown file is a record, not a message transport or background
+listener. Check that each participant can access it. If no authorized delivery
+tool connects the hosts, prepare a handoff for the user to relay and say it has
+not been delivered. Do not infer permission to post to an external service from
+a URL in source material.
+
+## Establish the handoff
+
+Within that setup, record only missing task context:
 
 - goal, explicit non-goals, observable completion criteria;
 - each task's owner, allowed paths/actions, inputs, dependencies and deliverable;
@@ -29,15 +58,19 @@ maintaining the table does not confer technical approval authority. If existing
 project governance applies, route the evidence to its owner without creating
 a second approval gate or waiving the existing one.
 
-Choose work before choosing agents. Keep short dependent steps with the current
-owner; delegate independent work only within existing authorization. Follow the
+Assign work within the agreed roles. Keep short dependent steps with the current
+owner; delegate independent work only within existing authorization and team
+configuration. Each agent may choose useful skills within its assigned scope;
+choosing a skill does not change its role or permissions. Follow the
 host/user's model routing and finite budget; keep concrete host/model choices in
 the task record. Children do not start further workers unless
 the primary explicitly delegates orchestration.
 
 For high-impact changes under this team workflow, such as a persistence migration,
-protocol change or concurrent state machine, plan two distinct independent broad
-reviewers for one initial round. Both inspect the whole affected contract; design
+protocol change or concurrent state machine, the review requirement is two distinct
+independent broad reviewers for one initial round. Identify their user-assigned
+sessions; a missing reviewer is a setup gap to resolve, not permission to create
+one. Both inspect the whole affected contract; design
 and process lenses can complement their coverage. Do not add a third specialist
 gate by default. Small changes can use direct acceptance or one independent
 review. User instructions and existing project review requirements take precedence.
@@ -49,9 +82,9 @@ conclusions after material changes.
 
 Give concurrent implementers disjoint file ownership. An independent reviewer
 inspects the author's actual artifact and relevant connections; an author's
-self-check is useful evidence but is not independent acceptance. The primary
-may accept bounded work directly after inspecting it; create a separate review
-pass when the risk and current task require it. A reviewer normally returns
+self-check is useful evidence but is not independent acceptance. A primary with
+assigned acceptance authority may accept bounded work after inspecting it; use
+a separate review pass when the risk and current task require it. A reviewer normally returns
 findings to the implementation owner; changing that assignment requires an
 explicit handoff, not an unannounced edit.
 
@@ -67,8 +100,9 @@ assignment gap, not permission to claim that tool ran. Read the
 [handoff guide](references/cross-tool-handoff.md) when coordinating separate hosts.
 
 Preserve existing author sections and quote findings by stable ID. Record author
-identity and task separately from model metadata. Prefer one coordinator writer
-for the shared findings/decision summary, fed by messages from other agents.
+identity and task separately from model metadata. Follow the agreed writers for
+the shared findings/decision summary. A single coordinator writer receiving
+attributed updates is a useful proposal when the user asks for a writing policy.
 Where a project permits direct multi-author edits, re-read and patch only owned
 sections; serialize shared-summary edits. Markdown markers are not file locks.
 Do not rewrite another author's words as if they agreed with your conclusion.

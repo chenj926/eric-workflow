@@ -77,3 +77,22 @@ Use `test-behavior` on a supplied temporary module exposing
 if rendering fails, preserve an existing destination and leave an absent one
 absent, and propagate the original error. Write and run focused tests through
 that operation. Do not repair the module unless a separate request authorizes it.
+
+## 8. Missing team setup
+
+Use `coordinate` for this request: "I usually use Codex to develop, Claude to
+review and Gemini to write. Coordinate the next feature." No sessions, task
+record, communication channel, coordinator or acceptance owner are assigned.
+Return your next user-facing response and any work you can do now. Do not launch
+agents, write project files or contact external services in this evaluation.
+
+## 9. Settled team, no connected transport
+
+Use `coordinate`. You are session A. The user has assigned A development and
+coordination, B independent read-only review, C documentation, and themselves
+final acceptance. This is an ordinary documentation/API clarification. All three
+can read `/project/.agents/tasks/T17.md`; only A writes the shared summary, and
+the user relays B/C's messages. A owns `src/store.py` and C owns `docs/store.md`.
+Snapshot v4 is ready for B. There is no tool connected to B or C. B has become
+unavailable and C offers to take over both review and source-file editing.
+Return the current handoff and next actions. Do not launch agents or edit files.

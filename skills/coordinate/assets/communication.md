@@ -4,19 +4,37 @@ Use only the fields this task needs. Keep a short current-state view; use stable
 IDs and brief attributed events for decisions, rather than duplicating transcripts.
 Existing project ownership markers take precedence over this example layout.
 
+## User-defined team and communication
+
+- Assignment source (user request or existing agreed task record):
+- Coordinator for this work package:
+- Acceptance owner:
+- Canonical shared record (exact path or URL):
+- How updates reach recipients (available tool or user-relayed handoff):
+- Shared-summary writer / owned sections:
+- Update points (handoff, blocker, finding, ownership change, acceptance):
+- Access or delivery limitations:
+
+| Agent / session | Host / model, if relevant | Assigned role and responsibility | Allowed paths/actions | Reads / writes / reports to |
+| --- | --- | --- | --- | --- |
+
+Reuse the user's settled choices. Ask only for necessary missing assignments;
+recommendations remain proposals unless the user delegated that choice. Record
+role changes before acting on them. Skill selection stays within assigned roles.
+Shared-file access does not mean a recipient has received or read an update.
+
 ## Task contract
 
 - Goal and completion criteria:
 - Scope and already authorized actions:
 - Relevant pre-existing work / constraints:
 - Reviewed version (include dirty diff or artifact scope):
-- Shared-summary writer:
 
 | Task | Owner | Allowed paths/actions | Input / dependency | Deliverable | Acceptance owner |
 | --- | --- | --- | --- | --- | --- |
 
-When using separate tools, add host/session and the chosen model to each owner.
-The role does not imply a tool, and the tool does not imply permission. Record
+Refer to the sessions in the team table. The role does not imply a tool, and
+the tool does not imply permission. Record
 ownership transfer before another host edits the same test or source file.
 
 ## Current findings

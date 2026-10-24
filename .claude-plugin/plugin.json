@@ -1,0 +1,9 @@
+{
+  "name": "eric-skills",
+  "version": "0.1.0",
+  "description": "Eric's skills for research, planning, development, independent review and clear technical writing.",
+  "author": {
+    "name": "chenj926"
+  },
+  "repository": "https://github.com/chenj926/eric-workflow"
+}

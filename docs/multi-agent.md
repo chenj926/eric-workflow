@@ -8,7 +8,12 @@
 各会话也不会自动共享聊天历史。先用独立会话与明确交接完成流程；需要持续
 自动调度时，再为真实的 CLI、认证、权限和失败处理建立适配。
 
-## 放在哪里
+## 统一入口与独立安装
+
+Codex 和 Claude Code 推荐使用 `eric-skills` 插件，调用分别是
+`$eric-skills:coordinate` 与 `/eric-skills:design-review`。安装命令见
+[本地安装](local-install.md)。下面是单个 skill 的发现路径；它们不会自动
+添加插件前缀。Antigravity 当前仍使用这些独立目录入口。
 
 以下路径按 2026-10-24 查阅的官方文档整理。表中目录下放完整的
 `<skill-name>/SKILL.md` 及其相对资源；宿主升级后以其发现结果为准。
@@ -54,9 +59,29 @@ python scripts/install.py --dest "$HOME/.gemini/antigravity/skills" --skill writ
 
 ## 一次实际交接
 
-协调者可由当前 Codex 主会话承担，无需额外增加一个 PM agent。
-在现有任务文档中使用[通信模板](../skills/coordinate/assets/communication.md)，
-没有现成记录时再建立简短任务文件。
+先由你指定参与会话、角色和职责、交流位置、协调者与验收人。Codex 主会话
+可以兼任开发和协调，但不会因为它是当前会话就自动获得这个角色。已有
+明确分工直接沿用；缺必要配置时，`coordinate` 集中问缺项。你也可以明确说
+“请你推荐分工”或委托它决定一定范围内的分工。
+
+例如一次任务的配置可以是：
+
+```text
+$eric-skills:coordinate
+Codex 会话 A：开发和协调，负责 src/store.py 及 tests/test_store.py。
+Claude 会话 B：独立审查，只读；把 findings 交回 A。
+Antigravity / Gemini 会话 C：写作，负责 docs/persistence.md；
+源码 docstring 等 A 交接文件编辑权后再改。
+交流位置：/absolute/project/.agents/tasks/persistence.md。
+A 维护共享摘要，B/C 的更新由我转交给 A；不要假定会话自动互通。
+最终由我验收。需要新增 agent 或调整职责时先提出变更。
+```
+
+路径和会话标识换成这次任务的实际值。在选定记录中使用
+[通信模板](../skills/coordinate/assets/communication.md)，已有等效记录就
+继续使用。共享文件保存状态；消息如何送到另一会话、谁可写哪些段落也要
+明确。没有可用且获授权的通道时，交接稿由你转发，不能声称已送达或对方
+正在监听文件。
 
 | 阶段 | Owner | 可写范围 | 交付物 |
 | --- | --- | --- | --- |
@@ -66,8 +91,9 @@ python scripts/install.py --dest "$HOME/.gemini/antigravity/skills" --skill writ
 | 写作 | Antigravity 中的 Gemini 会话 | 已交接的 docs/docstring 文件 | 清楚且技术含义不变的文字 |
 | 接受 | 指定 acceptance owner | 决策记录 | 对最终版本的检查和限制 |
 
-普通任务不必完整经历每一行。对于高影响迁移、协议或并发状态变更，采用
-`coordinate` 的团队流程时指定两个独立 broad reviewer；可用两个隔离的
+这是可选的分工示例，普通任务不必完整经历每一行。对于高影响迁移、协议或
+并发状态变更，采用 `coordinate` 的团队流程时需要两个独立 broad reviewer；
+若你指定的团队还缺一位，就报告这个缺项，不自行增加 agent。可用两个隔离的
 Claude 会话，或按任务配置选其他宿主。两个会话应各自看实际 artifact，
 不能把同一作者的复述当成第二次独立判断。只有 writing 不算技术 review。
 
@@ -80,14 +106,14 @@ Claude 会话，或按任务配置选其他宿主。两个会话应各自看实�
 发给 Codex（填入实际任务记录路径）：
 
 ```text
-$implement 按 TASK.md 的任务与文件范围完成开发。保留已有改动；
+$eric-skills:implement 按 TASK.md 的任务与文件范围完成开发。保留已有改动；
 给出确切 artifact 版本、相关测试结果和未验证边界，供独立 reviewer 接手。
 ```
 
 发给独立 Claude Code 会话：
 
 ```text
-/design-review 只读审查 TASK.md 指定的 artifact 和受影响调用方。
+/eric-skills:design-review 只读审查 TASK.md 指定的 artifact 和受影响调用方。
 必要时结合 state-review 检查状态与资源。独立判断后给出有证据的 finding，
 不要修改实现，也不要只确认作者的结论。说明你实际检查的版本和限制。
 ```

@@ -1,7 +1,8 @@
-# eric-workflow
+# Eric Skills
 
 Eric 的个人工程 skills：把职责、可维护性审查、行为测试和清楚的技术写作
-变成可独立调用的方法。所有入口平级放在 `skills/`，每个目录可以单独安装。
+变成可独立调用的方法。插件名是 **`eric-skills`**，维护仓库是
+`chenj926/eric-workflow`。所有入口平级放在 `skills/`，每个目录仍可单独安装。
 
 先选需要解决的问题。小改动可以直接做；多个方案才用比较，长上下文才压缩。
 不需要每次依次调用，也不需要每个 skill 配一个 agent。
@@ -12,7 +13,7 @@ Eric 的个人工程 skills：把职责、可维护性审查、行为测试和�
 | --- | --- |
 | [deep-research-planning](skills/deep-research-planning/SKILL.md) | 多轮证据调查、独立评估与方案收敛；产出结论或可执行计划。 |
 | [decide](skills/decide/SKILL.md) | 按任务选择必要的方法，也可以决定直接完成小任务。 |
-| [coordinate](skills/coordinate/SKILL.md) | 分配文件所有权，交接精确版本，管理 finding 和验收证据。 |
+| [coordinate](skills/coordinate/SKILL.md) | 按你指定的 agent、职责和交流位置协调交接，管理 finding 和验收证据。 |
 | [implement](skills/implement/SKILL.md) | 完成有明确范围的开发、修复或重构。 |
 | [design-review](skills/design-review/SKILL.md) | 用具体证据评估复杂度、信息泄漏、职责和接口。 |
 | [state-review](skills/state-review/SKILL.md) | 审查状态、表示、生命周期、并发和资源增长。 |
@@ -35,33 +36,39 @@ brief，本身不会启动 agent。`clarify`、`grill` 不默认插入每个任�
 
 ## 安装与调用
 
-需要 Python 3.10+，安装脚本只用标准库。从本仓库运行以下命令，将
-`/path/to/project` 换成目标项目。先预览，再复制所选完整目录：
+推荐在 Codex 和 Claude Code 中按插件安装，得到 `eric-skills:技能名` 的
+统一入口。需要本机 Git 已能读取这个私有仓库：
 
 ```bash
-python scripts/install.py --dest /path/to/project/.agents/skills --skill decide --skill implement --skill write-docs --dry-run
-python scripts/install.py --dest /path/to/project/.agents/skills --skill decide --skill implement --skill write-docs
-python scripts/install.py --dest /path/to/project/.claude/skills --skill design-review --skill state-review
+codex plugin marketplace add https://github.com/chenj926/eric-workflow.git
+codex plugin add eric-skills@eric-workflow
+
+claude plugin marketplace add https://github.com/chenj926/eric-workflow.git
+claude plugin install eric-skills@eric-workflow --scope user
 ```
 
-不传 `--skill` 会选择全部 22 个。默认遇到同名不同内容时，整次预检失败；
-内容相同则跳过。明确使用 `--backup-dir` 时，先把要替换的旧目录移到备份
-位置，再安装完整新副本。备份冲突会阻止安装。具体步骤见
-[本地安装](docs/local-install.md)，所有入口与例句见[使用手册](docs/skill-guide.md)。
+安装后刷新宿主或开启新会话。Codex 中选择 `$eric-skills:deep-research-planning`、
+`$eric-skills:implement`；Claude Code 中用 `/eric-skills:design-review`。
+`deep-research-planning` 是实际技能名，不使用 `&`。两个插件清单读取同一份
+`skills/`，不维护两套技能内容。[插件与本地安装说明](docs/local-install.md)
 
-`skills/` 是唯一维护源，安装目录是副本。已有同名 skill 时，应明确选择
-保留哪份，不同时安装多个含义不同的版本。这个脚本不会安装 CLI、登录
-账户、启动模型、配置全局规则或调用网络服务。
+Antigravity 继续使用完整 skill 目录，并明确点名或给出路径；本机 IDE 的
+插件冒号入口尚未验证，不把 Codex 的调用语法视为三个工具都通用。
 
-在 Codex 中可输入 `$decide`、`$implement`；Claude Code 中可输入
-`/design-review`；其他宿主也可明确要求“使用 write-docs skill”。完整路径、
-角色提示词与交接方法见 [多工具协作](docs/multi-agent.md)。
+需要单独安装时，使用 Python 3.10+ 的 `scripts/install.py`。它复制完整目录，
+支持显式备份更新；单独安装不会添加 `eric-skills:` 前缀。插件与旧的独立
+入口可共存，显式选择命名空间可区分来源。所有入口与例句见
+[使用手册](docs/skill-guide.md)，角色提示词见[多工具协作](docs/multi-agent.md)。
 
 ## 常用分工
 
 **Codex 开发 → Claude Code 独立审查 → Antigravity 中的 Gemini 写作。**
 
-这是任务配置，skills 本身不绑定厂商或模型。普通任务按需要分工；高影响
+这是你的工具偏好，实际参与会话、角色、职责、协调者、验收人和交流位置
+由你指定；也可以明确委托 agent 提出或决定分工。`coordinate` 沿用已有
+配置，只集中询问必要的缺项。各 agent 在职责内按需选择 skills。
+
+Skills 本身不绑定厂商或模型。普通任务按需要分工；高影响
 变更在采用本团队流程时安排两位独立 broad reviewer，一轮初审后只复查
 受修改影响的结论。写作角色不自动算第二位技术 reviewer。具体项目和用户
 的审查要求优先。

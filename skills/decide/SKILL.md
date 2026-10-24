@@ -16,7 +16,7 @@ method; it does not require a separate agent, another approval, or a fixed pipel
 | A small, clear, reversible edit | Work directly | Completed edit and proportionate check |
 | An open research question or plan needs iterative evidence and challenge | `deep-research-planning` | Supported conclusion or executable plan, with finite bounds and independent evaluation |
 | Bounded implementation with real contracts | `implement` | Coherent change, tests, handoff |
-| Multiple owners or a cross-tool handoff | `coordinate` | Ownership, reviewed version, evidence and decision |
+| Multiple owners or a cross-tool handoff | `coordinate` | User-defined roles and communication, then ownership, evidence and decisions |
 | Complexity or unclear module responsibility | `design-review` | Evidence-backed maintainability findings |
 | Stateful, concurrent or growing computational process | `state-review` | Invariants, lifecycle and resource findings |
 | New behavior, weak tests or suspect acceptance claims | `test-behavior` | Discriminating tests at the right boundary |
@@ -34,6 +34,7 @@ method; it does not require a separate agent, another approval, or a fixed pipel
 | A necessary missing answer or requested interview | `clarify` or `grill` | Focused questions; never a default opening ritual |
 
 These are optional peers. Load only an available skill that changes the work.
+When invoked from a plugin, prefer that plugin's namespaced peers if available.
 If one is absent, perform its bounded reasoning directly or name the missing
 capability when it matters; do not automatically install anything.
 
@@ -42,10 +43,13 @@ capability when it matters; do not automatically install anything.
 Do not run every row, require compare when there is one sensible option, or
 compress a short context. Small tasks need neither a task ledger nor an agent
 team. Skill selection does not itself authorize delegation or external actions.
-Choose roles before tools and honor the user's preferred hosts and model routing.
+Follow the user's assigned roles, hosts and model routing. Missing team setup
+belongs with the user unless they delegated that choice; choosing a skill does
+not appoint a coordinator or create another agent.
 
-For a task with multiple owners, identify one coordination/acceptance owner.
-That owner handles handoffs; this skill does not become a competing scheduler.
+For a task with multiple owners, use its designated coordinator, acceptance owner
+and communication location. Coordination and acceptance may belong to different
+people. This skill does not become a competing scheduler.
 Do not turn a user's research iteration budget into a permanent delivery rule.
 `deep-research-planning` owns iteration and evaluation accounting during research;
 an engineering handoff passes its result and remaining obligations to the task

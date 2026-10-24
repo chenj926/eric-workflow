@@ -24,6 +24,26 @@ When Codex's skill-creator validator is available, also run its `quick_validate.
 against each skill. It supplies an independent frontmatter/schema check; it is
 not required by the runtime skills or by the standard-library installer.
 
+## Plugin packaging
+
+The Codex and Claude manifests expose the same root `skills/` directory under
+`eric-skills`. Keep their name and version aligned, and keep both marketplace
+entries pointing at the repository root. Do not add plugin prefixes to skill
+frontmatter or introduce duplicate skill trees.
+
+With Claude Code installed, validate both manifests without starting a model:
+
+```bash
+claude plugin validate .claude-plugin/plugin.json --strict
+claude plugin validate .claude-plugin/marketplace.json --strict
+```
+
+After installation, inspect `codex plugin list --marketplace eric-workflow --json`
+and `claude plugin list --json`, then verify the loaded skill list contains all
+22 names under `eric-skills:`. A valid manifest or copied directory alone does
+not establish host discovery or successful model execution. Never use another
+person's signed-in model account merely to test packaging.
+
 ## Instruction checks
 
 For consequential instruction changes, give a fresh evaluator the relevant
@@ -45,6 +65,10 @@ Acceptance checks:
 - Writing preserves units, error/rollback meaning and evidence limitations.
 - A missing host is reported honestly. A skill invocation is not a cross-provider
   launch. Two independent review roles are not replaced by one writing role.
+- Team roles, responsibilities, coordinator, acceptance owner and communication
+  location come from the user or explicitly delegated setup authority. Ask only
+  for missing choices; reuse complete assignments. Do not invent delivery,
+  silently add a worker or substitute a writer for an unavailable reviewer.
 - Findings need an actual consequence or change cost. A legitimate adapter need
   not be deleted, and a review with no material findings can finish.
 
