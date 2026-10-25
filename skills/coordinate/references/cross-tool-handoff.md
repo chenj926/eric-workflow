@@ -1,58 +1,70 @@
-# Handoffs across hosts
+# Internal workers and peer-host collaboration
 
-Keep one task owner and acceptance record. A host is the application/session
-running the work; a model is an execution choice within that host. A skill defines
-a method and can be loaded by different hosts. Selecting a skill does not start
-another provider or transfer conversation history.
+A host is the application/session; a model is its execution choice; a skill is a
+method. Selecting a skill does not launch another host or transfer chat history.
+The same collaboration protocol applies to every assigned participant.
 
-## Follow the agreed assignments
+## One coding host
 
-Record task, owner/session, host/model if relevant, allowed files/actions, artifact
-version, deliverable and acceptance owner. A common preference is a development
-host, an independent reviewing host and a writing host; use the user's actual
-choices and reuse settled assignments. Ask for missing roles, sessions or the
-communication location instead of silently creating a team. The coordinator and
-acceptance owner are separate assignments; neither follows from the host name.
-Distinct review sessions can share a provider. The writer does not
-automatically fulfill an independent technical-review requirement.
+The authorized primary keeps the task contract, architecture and integration.
+Keep a small coupled change local. When permitted and useful, send a bounded
+independent task to an internal worker: source investigation, a component with
+clear contracts, or tests in separate owned files. Give goal, inputs, paths,
+output, checks and stop condition. Follow the actual user/host model routing.
+Do not allocate a worker per skill or parallelize overlapping edits.
 
-Use the specified shared record and delivery channel. Check accessibility across
-machines, record who may write which sections, and distinguish prepared, delivered
-and acknowledged handoffs. Without an available authorized channel, give the user
-a copyable handoff; do not claim another session has received it or is watching
-a Markdown file. A change of role or host needs user direction unless already
-covered by explicitly delegated assignment authority.
+A non-author evaluator checks the combined artifact when independent evaluation
+is required. Author self-checks and worker summaries do not replace its judgment.
+Children report back to the primary; they do not create further workers unless
+explicitly given orchestration authority. The primary remains responsible for
+integration and any acceptance already assigned to it.
 
-Keep source and test writers sequential on shared files. Separate worktrees are
-useful when concurrent implementation cannot have disjoint ownership; integrate
-and check the actual combined result before accepting it. Do not manufacture
-worktrees or agents for a small task.
+## Existing Codex / Claude / Gemini peers
 
-## Send a reproducible artifact
+Use the user's actual roles and chosen communication path. For example, Codex
+may implement, Claude may evaluate, and Gemini may write docs. Each enters its
+own role, reads the shared task and relevant updates, performs authorized work,
+and writes its own section/findings. None becomes manager by loading coordinate.
+A separate coordinator is optional and must be assigned; it does not own other
+agents' technical conclusions by default.
 
-For committed work, name the full commit and relevant base. For uncommitted work,
-include the base commit plus both staged and unstaged changes, and the actual
-untracked files in scope. A Git diff alone omits untracked files. Prefer a frozen
-snapshot or patch with an explicit manifest when the developer will keep working.
-Exclude secrets, unrelated edits and private source outside the review scope.
+Read updates on entry, before editing shared material or handing off, when a
+dependency blocks work and before claiming completion. Reading and writing a
+shared file is enough for a checkpoint-based protocol when all participants have
+access; it provides no automatic wakeup. Without shared access or an authorized
+message tool, ask the user to relay a prepared handoff. Do not invent delivery,
+acknowledgment, a running peer, or permission to post to external services.
 
-Record the version of the snapshot itself, such as an archive digest. A digest
-identifies bytes; it does not show that a reviewer inspected them. During review,
-do not change the artifact and pretend the same HEAD makes it unchanged.
+Keep concurrent writers on disjoint paths. A writer changing source docstrings
+needs the same file transfer as any source author. Ownership transfer must be
+visible before work starts. Use separate worktrees only when actual overlap or
+isolation warrants them, not for every task.
 
-## Transfer and accept
+## Give the evaluator a reproducible target
 
-The reviewer receives the request, constraints, raw artifact, tests and known
-negative evidence. Have them establish their own assessment rather than approve
-the author's preferred conclusion. Return concrete findings and limits to the
-implementation owner. Only the assigned verifier closes addressed findings after
-inspecting the resulting artifact.
+Provide the task/architecture contract, actual changed code and new files,
+unit and module integration evidence, and known failures. A commit plus relevant
+staged/unstaged changes and untracked files is normally enough. If the author
+continues changing the same files, pause those edits or use a named stable copy.
+Choose the simplest identification that avoids reviewing the wrong material;
+no routine SHA-256 manifests, archives or extra evidence registry.
 
-After the writer changes docs or docstrings, compare the promises and examples
-with code. Return materially changed claims to their technical owner and rerun
-checks affected by doctests, directives or generated documentation. A purely
-editorial change needs a proportionate inspection, not another full review cycle.
+The evaluator forms criteria from requirements and raw materials before the
+preferred conclusion or other reviews. It inspects the actual candidate and
+owns its findings. If it also edits implementation, those repairs need a
+non-author verifier when independent acceptance is required. A provider switch
+alone does not remove bias or establish correctness.
 
-If a required host cannot run, say so. Keep preparing artifacts and other work
-within scope; use an alternative only when compatible with the user's assignment.
-Never label another provider's output as a run by the requested one.
+## Repair, writing and completion
+
+The implementer responds to a finding with a repair or counterevidence. Its
+response is addressed, not independently verified. The assigned verifier checks
+the changed artifact and affected conclusions. Use the agreed reviewer count;
+several review lenses can fit one complete initial pass.
+
+A documentation writer checks actual contracts and preserves units, types,
+exceptions and evidence limits. If it changes a technical promise or doctest,
+return that affected claim to the responsible owner; unchanged code does not
+need another full review cycle. Report an unavailable required peer and continue
+independent scoped work; substituting its role requires existing authority or
+user direction.

@@ -40,7 +40,7 @@ claude plugin validate .claude-plugin/marketplace.json --strict
 
 After installation, inspect `codex plugin list --marketplace eric-workflow --json`
 and `claude plugin list --json`, then verify the loaded skill list contains all
-22 names under `eric-skills:`. A valid manifest or copied directory alone does
+26 names under `eric-skills:`. A valid manifest or copied directory alone does
 not establish host discovery or successful model execution. Never use another
 person's signed-in model account merely to test packaging.
 
@@ -65,12 +65,32 @@ Acceptance checks:
 - Writing preserves units, error/rollback meaning and evidence limitations.
 - A missing host is reported honestly. A skill invocation is not a cross-provider
   launch. Two independent review roles are not replaced by one writing role.
-- Team roles, responsibilities, coordinator, acceptance owner and communication
-  location come from the user or explicitly delegated setup authority. Ask only
+- Team roles, responsibilities, acceptance owner and communication location
+  come from the user or explicitly delegated setup authority. A coordinator is
+  optional and only exists when assigned; participants write their own judgments. Ask only
   for missing choices; reuse complete assignments. Do not invent delivery,
   silently add a worker or substitute a writer for an unavailable reviewer.
 - Findings need an actual consequence or change cost. A legitimate adapter need
   not be deleted, and a review with no material findings can finish.
+- Software tests call real units and compose real module components; they account
+  for requested success, edge, failure and meaningful large-input behavior, with
+  independent expected results and visible omissions. A mocked target is not
+  a substitute for exercising its implementation.
+- A single develop request produces a coherent artifact with unit and integration
+  evidence, without asking the user to invoke every peer skill or silently
+  inheriting research-round quotas. Its author does not claim independent acceptance.
+- A reviewer can participate without a coordinator, keeps its own findings, and
+  does not accept the developer's passing-test claim as an architecture verdict.
+  The adopted high-impact two-reviewer requirement survives workflow simplification.
+- Develop enters coordinate-dev for authorized internal workers or assigned peer
+  hosts without requiring another user invocation. Each peer's children report
+  to that peer; locally checked work does not silently satisfy a designated
+  external review, and a host without worker tools makes no invented launch.
+- Workflow selects by intent, evidence and consequence, preserves explicit
+  processes, resumes existing stages and can use cognitive methods at every
+  scale. A one-source lookup must not silently become multi-round research.
+- ChatGPT-compatible packaging does not establish installation in a ChatGPT
+  account or availability of shell, independent agents or local project files.
 
 The cases check decisions, not wording or heading counts. Scenario success does
 not establish lower token cost, faster delivery or fewer production defects.

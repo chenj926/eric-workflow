@@ -5,6 +5,9 @@ description: Review state transitions, representation boundaries, effects, concu
 
 # Review the process the program creates
 
+Use this as a focused state/lifecycle review or to deepen a relevant concern in
+a broad code-review. It does not imply an additional agent or review round.
+
 Review the actual artifact and affected connections. Record its version,
 including dirty and untracked content when relevant. Stay read-only unless
 implementation is separately within scope. Distinguish existing conditions from

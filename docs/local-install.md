@@ -55,7 +55,7 @@ skills，并在任务中点名所需技能，不承诺相同的冒号语法。
 ## 按 skill 目录安装
 
 2026-10-24 再次核对时，Codex、Claude Code 和 Antigravity IDE 的用户
-skills 目录均已有本集合的22个入口。项目内可能
+skills 目录均已有当时版本的22个入口；当前0.2.0版新增 workflow、develop、coordinate-dev 和 code-review，共26个。项目内可能
 另有旧的同名入口；用户目录安装成功不代表项目级版本也已更新。
 
 以下是安装独立 skills 的方式，不会产生插件命名空间。更新时使用显式备份模式：
@@ -73,7 +73,7 @@ python scripts/install.py --dest "$HOME/.claude/skills" --backup-dir "$skill_bac
 python scripts/install.py --dest "$HOME/.gemini/antigravity/skills" --backup-dir "$skill_backup_root/antigravity" --dry-run
 ```
 
-确认预览目标后，安装全部22个：
+确认预览目标后，安装当前全部26个：
 
 ```bash
 python scripts/install.py --dest "$HOME/.agents/skills" --backup-dir "$skill_backup_root/codex"

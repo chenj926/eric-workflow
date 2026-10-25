@@ -7,10 +7,12 @@ description: Prepare a bounded handoff for an independent task with clear owners
 
 Turn the user's request into a brief containing outcome, existing authority,
 allowed paths/actions, input artifacts and versions, constraints, dependencies,
-expected output, acceptance owner, checks and stopping conditions. Use the user's
-assigned recipient/session and communication location; a brief does not appoint
-a new role. Ask for missing assignments only when needed, unless the user has
-already delegated those choices. Distinguish a prepared brief from one actually
+expected output, acceptance owner, checks and stopping conditions. For an internal
+worker, use the primary's already granted delegation/routing authority and keep
+the worker inside the assigned scope. For an existing peer-host team, use the
+user's assigned recipient and communication location; a brief does not reassign
+peer roles or appoint a coordinator. Ask for a necessary missing assignment only
+when it is not already delegated. Distinguish a prepared brief from one actually
 delivered through an available authorized channel. Preserve known
 negative evidence without supplying a desired review conclusion. Tell workers
 they share the codebase and must preserve others' changes. Resolve overlapping

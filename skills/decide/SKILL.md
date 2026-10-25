@@ -1,60 +1,96 @@
 ---
 name: decide
-description: Choose the smallest useful set of skills for the current task, including direct work when no skill helps. Use when the user asks how to approach work or when several workflows compete.
+description: Autonomously choose the next useful method within the current task and assigned role. Use at meaningful changes of stage, uncertainty or evidence; select direct work, research, implementation, review, testing or collaboration without a fixed skill chain.
 ---
 
-# Decide how to work
+Use this for a local branch choice. When the user wants one general entry to
+choose methods and carry the whole task through, use workflow if available.
+Inside an active workflow/develop/research phase, make the next scoped decision
+and return to that phase; do not recursively start the general entry.
 
-Recover the user's outcome, current stage, constraints, and existing authority.
-Choose the work that reduces the next important uncertainty. A skill supplies a
-method; it does not require a separate agent, another approval, or a fixed pipeline.
+# Decide the next useful action
 
-## Select by the actual obstacle
+Recover the user's outcome, your role, allowed actions, current stage, current
+artifact and evidence. Choose the action that resolves the next important gap.
+You may select methods within existing authority without asking the user to pick
+a skill. Selecting a method does not grant a new role, broader scope, publication
+rights, more budget or permission to change an acceptance requirement.
 
-| Situation | Useful skill | Expected result |
+## Follow the decision tree
+
+```mermaid
+flowchart TD
+    A[Goal, role, explicit obligations and evidence] --> B{Clear, low impact, no unmet required stage?}
+    B -->|Yes| C[Do the work and a proportionate check]
+    B -->|No| D{What prevents the next useful result?}
+    D -->|Missing fact or uncertain premise| E[unknowns / assumptions; inspect evidence]
+    E --> F{Bounded check sufficient?}
+    F -->|Yes| G[verify or test-idea; update the decision]
+    F -->|No, coupled open questions| H[deep-research-planning with finite bounds]
+    D -->|Complete software delivery| I[develop, or its current implement/test/review branch]
+    D -->|Artifact needs evaluation| J[code-review; focused design/state/tests if needed]
+    D -->|Weak software evidence| K[test-behavior: real units then module integration]
+    D -->|Writing needs clarity| L[write-docs against actual contracts]
+    D -->|Handoff or peer dependency| M[coordinate: participate in assigned role]
+    G --> N[Inspect outcome; continue only if a concrete gap remains]
+    H --> N
+    I --> N
+    J --> N
+    K --> N
+    L --> N
+    M --> N
+    C --> N
+```
+
+A failed unit test usually needs a focused diagnosis, not a new research program.
+Apply explicit method/process requirements before taking the direct branch.
+Small size is not evidence of low consequence; preserve the required checks.
+An architecture question with uncertain requirements may need research before
+implementation. A passed test does not end a requested architecture/code review.
+Choose develop for a whole delivery assignment; choose implement for a bounded
+implementation part. If a larger workflow is already active, choose its next
+branch instead of recursively starting that workflow again.
+See [branch choices and handoffs](references/decision-trees.md) when several
+methods, roles or stages could fit.
+
+## Use cognitive methods at actual decision points
+
+| Situation | Useful method | Concrete output |
 | --- | --- | --- |
-| A small, clear, reversible edit | Work directly | Completed edit and proportionate check |
-| An open research question or plan needs iterative evidence and challenge | `deep-research-planning` | Supported conclusion or executable plan, with finite bounds and independent evaluation |
-| Bounded implementation with real contracts | `implement` | Coherent change, tests, handoff |
-| Multiple owners or a cross-tool handoff | `coordinate` | User-defined roles and communication, then ownership, evidence and decisions |
-| Complexity or unclear module responsibility | `design-review` | Evidence-backed maintainability findings |
-| Stateful, concurrent or growing computational process | `state-review` | Invariants, lifecycle and resource findings |
-| New behavior, weak tests or suspect acceptance claims | `test-behavior` | Discriminating tests at the right boundary |
-| Docstrings, README, design or explanatory prose | `write-docs` | Readable, technically faithful writing |
-| A conclusion rests on unconfirmed premises | `assumptions` or `unknowns` | Consequential premises or missing evidence |
-| A candidate deserves a counterexample | `challenge` | Strong objections with observable consequences |
-| A claim needs evidence | `verify` | Supported, refuted or unresolved claim |
-| Several viable alternatives | `compare` | Tradeoffs against the user's criteria |
-| Several valuable next steps | `prioritize` | Ordered work and reasons |
-| A model needs an observable check | `prediction` or `test-idea` | Distinguishing observation or experiment |
-| A genuinely independent work item | `delegate` | Bounded brief; no automatic worker launch |
-| Scope is drifting | `anchor` | Reconnect work to the agreed outcome |
-| Context is too long | `compress` | Shorter context preserving constraints and evidence |
-| A handoff, pause or context restart | `checkpoint` | Resumable state with exact artifact references |
-| A necessary missing answer or requested interview | `clarify` or `grill` | Focused questions; never a default opening ritual |
+| Consequential missing fact | unknowns | Missing fact and next source/check |
+| Decision rests on an untested premise | assumptions, then verify | Premise, consequence, check and disposition |
+| Multiple viable designs | compare | Tradeoffs against the same requirements |
+| Several competing gaps | prioritize | Next action based on impact and dependencies |
+| Candidate may miss a failure | challenge | Counterexample and its consequence |
+| Claim lacks evidence | verify | Supported, refuted or unresolved claim |
+| Hypothesis needs an experiment | prediction / test-idea | Distinguishing observation and actual result |
+| Software behavior needs coverage | test-behavior | Unit and composition evidence at stated boundaries |
+| Independent bounded work is worthwhile | delegate | Brief within permitted delegation, not a new peer role |
+| Task drifts or context grows | anchor / compress / checkpoint | Recovered goal or concise resumable state |
+| Necessary user choice cannot be inferred | clarify | One focused question; grill only when requested |
 
-These are optional peers. Load only an available skill that changes the work.
-When invoked from a plugin, prefer that plugin's namespaced peers if available.
-If one is absent, perform its bounded reasoning directly or name the missing
-capability when it matters; do not automatically install anything.
+These methods are optional peers, not sequential ceremony or separate agents.
+Prefer available peers from the same plugin. If unavailable, do the bounded
+reasoning directly; do not install dependencies or claim a missing workflow ran.
 
-## Keep the choice proportional
+## Keep autonomy within the assignment
 
-Do not run every row, require compare when there is one sensible option, or
-compress a short context. Small tasks need neither a task ledger nor an agent
-team. Skill selection does not itself authorize delegation or external actions.
-Follow the user's assigned roles, hosts and model routing. Missing team setup
-belongs with the user unless they delegated that choice; choosing a skill does
-not appoint a coordinator or create another agent.
+A developer may choose implementation techniques and scoped checks; an evaluator
+may choose independent inspection and tests; a writer may choose a clearer
+explanation. Each can use decide at a real branch point. Do not reload it before
+every tool call or create a decision log for routine choices.
 
-For a task with multiple owners, use its designated coordinator, acceptance owner
-and communication location. Coordination and acceptance may belong to different
-people. This skill does not become a competing scheduler.
-Do not turn a user's research iteration budget into a permanent delivery rule.
-`deep-research-planning` owns iteration and evaluation accounting during research;
-an engineering handoff passes its result and remaining obligations to the task
-owner. Do not run competing schedulers for the same work package.
+Use the user's existing team/communication setup. Do not require a coordinator
+for collaboration or appoint yourself to that role. Internal worker dispatch
+follows the user's routing and task authority; peer-host assignments remain
+unchanged. Ask only for a missing choice that actually blocks the dependent work.
 
-When explaining the choice, name the next action and why it helps, then do the
-authorized work. Ask only for missing information that would materially alter
-the result; continue independent work while a necessary answer is pending.
+During deep research, its configured primary owns iteration and shared-call
+accounting. This skill helps choose the next branch inside that workflow; it does
+not create another scheduler. After research, hand its accepted design, remaining
+assumptions and acceptance cases to implementation and independent evaluation.
+Ordinary delivery work does not inherit a minimum research-round requirement.
+
+State the chosen next action and purpose briefly, then do it. Stop when the
+requested result and required evidence are complete; further review needs a new
+change, unresolved concern or existing requirement.

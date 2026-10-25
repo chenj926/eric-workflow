@@ -77,14 +77,17 @@ specific situation and seek evidence that could contradict it.
 | Missing facts or mechanism | unknowns + assumptions → investigate → verify | Updated knowns, unknowns, and sources |
 | Too few directions | reframe + branch → ground | Distinct, checkable alternatives |
 | Too many candidates | compare + prioritize | Common criteria and reasons to defer/select |
-| Unsupported judgment | prediction → test + verify | Supporting, opposing, or inconclusive evidence |
+| Unsupported hypothesis | prediction → test-idea + verify | Supporting, opposing, or inconclusive evidence |
 | Possible bias or omission | challenge → verify; grill only for a requested interview | Counterexamples and their disposition |
-| Clear artifact needed | ground → next + prioritize → act → test | A checked plan, calculation, prototype, or other artifact |
+| Clear artifact needed | ground → next + prioritize → act → relevant check | A checked plan, calculation, prototype, or other artifact |
 | Conflicting or scattered results | synthesize + open → discriminating check | Integrated results with unresolved disagreements |
 
 `next` proposes actions; `prioritize` chooses under the user's goal and constraints;
 `act` makes the chosen work concrete. Ask the user only for a consequential choice
 that available material cannot answer. Do not mechanically run every operation.
+For software, use real unit and module integration checks rather than treating
+test-idea as regression coverage. An available decide skill can select these
+branches within the current research iteration; it does not start a second loop.
 
 ## Role selection and shared scheduling
 
@@ -99,6 +102,11 @@ Every required role is scheduled each iteration; by default only `evaluate` is
 required. Additional roles are selected for a task gap, not to fill idle slots.
 With `auto_select_roles=false`, use only required roles and optional roles the
 user has explicitly requested; do remaining work locally when feasible.
+
+These are bounded research responsibilities under the configured primary, not
+permission to reassign the user's existing peer Codex/Claude/Gemini sessions.
+Resolve an assigned peer's actual role and access before dispatch. Internal
+workers remain within the primary's granted scope and routing authority.
 
 Both primary and child agents may propose auxiliary roles. Children may launch
 additional agents only when the primary explicitly assigns that orchestration

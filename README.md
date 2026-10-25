@@ -4,20 +4,28 @@ Eric 的个人工程 skills：把职责、可维护性审查、行为测试和�
 变成可独立调用的方法。插件名是 **`eric-skills`**，维护仓库是
 `chenj926/eric-workflow`。所有入口平级放在 `skills/`，每个目录仍可单独安装。
 
-先选需要解决的问题。小改动可以直接做；多个方案才用比较，长上下文才压缩。
-不需要每次依次调用，也不需要每个 skill 配一个 agent。
+通常从 **workflow** 开始，让 agent 选择足够的方法并完成任务。你也可以明确
+指定 **deep-research-planning** 研究并收敛方案，或 **develop** 完成软件交付。
+大工作流在需要时选择小分支，你不必逐个调用。小改动仍可直接做；多个方案
+才比较，长上下文才压缩。一个 skill 不对应一个 agent。
+涉及 subagents 或多个工具会话时，develop 接入 `coordinate-dev` 协作开发流程；
+你也可以单独调用它，接手已有团队任务。
 
 ## 常用入口
 
 | Skill | 用途 |
 | --- | --- |
+| [workflow](skills/workflow/SKILL.md) | 通用任务入口：按目标、证据、后果和职责，选择直接处理、专项方法、开发或深度研究。 |
 | [deep-research-planning](skills/deep-research-planning/SKILL.md) | 多轮证据调查、独立评估与方案收敛；产出结论或可执行计划。 |
+| [develop](skills/develop/SKILL.md) | 从任务和架构到实现、unit/integration 测试、独立评估与文档的完整交付入口。 |
+| [coordinate-dev](skills/coordinate-dev/SKILL.md) | 把开发阶段接到单宿主 subagents 或多宿主各自的 subagents，按既定角色交接。 |
+| [code-review](skills/code-review/SKILL.md) | 一轮检查任务正确性、架构、代码质量、效率和测试证据。 |
 | [decide](skills/decide/SKILL.md) | 按任务选择必要的方法，也可以决定直接完成小任务。 |
-| [coordinate](skills/coordinate/SKILL.md) | 按你指定的 agent、职责和交流位置协调交接，管理 finding 和验收证据。 |
-| [implement](skills/implement/SKILL.md) | 完成有明确范围的开发、修复或重构。 |
+| [coordinate](skills/coordinate/SKILL.md) | 进入你指定的角色，在指定位置交流；不默认成为团队协调者。 |
+| [implement](skills/implement/SKILL.md) | 完成有明确范围的实现，先明确架构，再验证 unit 和 module integration。 |
 | [design-review](skills/design-review/SKILL.md) | 用具体证据评估复杂度、信息泄漏、职责和接口。 |
 | [state-review](skills/state-review/SKILL.md) | 审查状态、表示、生命周期、并发和资源增长。 |
-| [test-behavior](skills/test-behavior/SKILL.md) | 设计有独立判据、能区分真实错误的行为测试。 |
+| [test-behavior](skills/test-behavior/SKILL.md) | 调用真实 unit 并组合真实模块组件，覆盖功能、边界、失败和异步行为。 |
 | [write-docs](skills/write-docs/SKILL.md) | 写清楚 docstring、注释、README 和设计文档，保留技术含义。 |
 
 其余 14 个入口按需使用：
@@ -48,9 +56,12 @@ claude plugin install eric-skills@eric-workflow --scope user
 ```
 
 安装后刷新宿主或开启新会话。Codex 中选择 `$eric-skills:deep-research-planning`、
-`$eric-skills:implement`；Claude Code 中用 `/eric-skills:design-review`。
-`deep-research-planning` 是实际技能名，不使用 `&`。两个插件清单读取同一份
+`$eric-skills:develop`；Claude Code 中用 `/eric-skills:code-review`。
+`deep-research-planning` 是实际技能名，不使用 `&`。各宿主插件清单读取同一份
 `skills/`，不维护两套技能内容。[插件与本地安装说明](docs/local-install.md)
+
+根目录 `plugin.json` 提供 ChatGPT/Codex 通用插件格式；保留原有宿主兼容清单。
+ChatGPT 账号内的私有创建、调用与能力边界见[ChatGPT 使用说明](docs/chatgpt.md)。
 
 Antigravity 继续使用完整 skill 目录，并明确点名或给出路径；本机 IDE 的
 插件冒号入口尚未验证，不把 Codex 的调用语法视为三个工具都通用。
@@ -64,18 +75,24 @@ Antigravity 继续使用完整 skill 目录，并明确点名或给出路径；�
 
 **Codex 开发 → Claude Code 独立审查 → Antigravity 中的 Gemini 写作。**
 
-这是你的工具偏好，实际参与会话、角色、职责、协调者、验收人和交流位置
-由你指定；也可以明确委托 agent 提出或决定分工。`coordinate` 沿用已有
-配置，只集中询问必要的缺项。各 agent 在职责内按需选择 skills。
+这是你的工具偏好。具体会话、角色、职责、交流位置和验收人由你指定，
+或由你明确委托分配。每个 agent 使用 `coordinate` 进入自己的角色、读写
+自己的记录；协调者是可选的明确角色，不因加载 skill 而产生。
 
-Skills 本身不绑定厂商或模型。普通任务按需要分工；高影响
-变更在采用本团队流程时安排两位独立 broad reviewer，一轮初审后只复查
-受修改影响的结论。写作角色不自动算第二位技术 reviewer。具体项目和用户
-的审查要求优先。
+单个编码宿主可在已有授权内，把独立且文件不重叠的工作交给内部 subagent，
+主 agent 保留架构与整合责任。多宿主团队保持你的分工，内部 subagent 不会
+替代指定的独立 reviewer。各角色可以自主用 `decide` 选方法。
+Codex、Claude、Gemini 各自的 subagents 都向各自宿主交付；宿主检查实际
+产物后，在共享记录中发布自己的结果。不会默认建立一个管理其他宿主的总 agent。
 
-共用一份[任务与审查记录](skills/coordinate/assets/communication.md)。换工具
-时传递目标、文件范围、确切版本、测试证据与未决问题。改 docstring 也需要
-源文件所有权；润色后改变了技术承诺，要回到对应 owner 复核。
+默认争取一轮完整初审，修复后只复查受影响的结论。此前采用的高影响团队
+流程保留两位不同的非作者 broad reviewer，具体用户/项目要求优先；普通
+任务按风险处理。架构、状态与测试是审查视角，不要求每个视角再建一个 agent。
+共用[角色与交流记录](skills/coordinate/assets/communication.md)，每位作者保留
+自己的判断。改 docstring 也需要源文件编辑权交接。
+
+完整决策树、测试层级与调用示例见[工程工作流](docs/engineering-workflow.md)。
+通用入口如何控制工作深度，见[workflow 选择规则](docs/workflow-routing.md)。
 
 ## 维护约定
 

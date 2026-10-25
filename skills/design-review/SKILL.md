@@ -6,6 +6,8 @@ description: Review a code diff or design for unnecessary complexity, informatio
 # Software design review
 
 Find changes that make the system easier to understand and safely change.
+Use this for a focused design question or to deepen an actual concern in a broad
+code-review. It does not require another agent or a separate approval round.
 Red flags guide investigation; they are not a violation count or a requirement
 to rewrite working abstractions. Read [red flags and counterexamples](references/red-flags.md)
 when applying a particular heuristic or checking its meaning.
@@ -65,8 +67,9 @@ scope to remove compatibility that current callers still require.
 Validate external/untrusted input and semantic invariants at their owning
 boundary. Repeated checks on trusted internal typed values may be redundant,
 but types alone do not prove range, freshness, ownership or runtime validity.
-Do not turn a past removal of a type check or hash into a universal ban: integrity
-and trust requirements may justify them. "Define errors out of existence" means
+Do not add a SHA-256 manifest, defensive layer or repeated type check without a
+concrete need; routine review should use an ordinary diff/version. Existing
+integrity and trust requirements can justify such mechanisms. "Define errors out of existence" means
 designing away invalid states or needless obligations, not swallowing failures.
 
 Check whether a failing mock assertion is stronger than the actual contract.

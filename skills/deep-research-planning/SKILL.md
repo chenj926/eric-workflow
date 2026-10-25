@@ -7,8 +7,9 @@ description: Carry out research and planning through evidence-seeking iterations
 
 Turn the user's goal into supported findings or an actionable plan. Organize work
 around gaps in evidence and decisions, then independently evaluate each iteration.
-Code, experiments, documents, and prototypes can support this work; this skill
-does not supply a complete software delivery process.
+Code, experiments, documents, and prototypes can support this work. For software
+delivery after research, hand the result to develop when available, or the
+assigned implementation owner; this skill remains the research workflow.
 
 ## Start or resume
 
@@ -69,11 +70,22 @@ For each project iteration:
 
 ## Hand off to engineering
 
-When the research result becomes an implementation task, pass the accepted plan,
-artifact version, constraints, unresolved evidence and completion criteria to the
-implementation/coordination owner. Do not start a second scheduler or count normal
-delivery work as research rounds. These phases can use other available skills,
-but none is required to read or run this self-contained research workflow.
+For a software result, read [the engineering handoff](references/engineering-handoff.md).
+Pass behavior and architecture contracts, significant alternatives and their
+reasons, resolved/open assumptions, ordered implementation scope and meaningful
+unit/module integration acceptance cases. Architecture is part of the conclusion,
+not just a list of files or a green test count.
+
+The develop workflow or assigned implementation owner consumes that handoff;
+an independent evaluator later reviews the actual code, architecture and evidence.
+Research approval does not approve code that has not been inspected. A peer team
+keeps the user's roles and communication location; coordinate helps each
+participant enter that role rather than appointing a new manager.
+
+Do not start a second scheduler or count normal delivery work as research rounds.
+Use cognitive branches such as assumptions, verify and compare when a concrete
+gap calls for them. They can be reasoning operations without invoking another
+skill. None is required to read or run this self-contained research workflow.
 
 ## Finish or checkpoint
 

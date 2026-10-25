@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eric-skills",
+  "version": "0.2.0",
+  "description": "Eric's reusable skills for choosing a workflow, researching, developing, independently reviewing and writing clearly.",
+  "author": {
+    "name": "chenj926"
+  },
+  "repository": "https://github.com/chenj926/eric-workflow",
+  "keywords": ["workflow", "research", "development", "review", "writing"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Eric Skills",
+        "shortDescription": "Choose a workflow, research, build, review and write",
+        "developerName": "chenj926",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Use workflow to choose the smallest sufficient methods and complete this task.",
+          "Use develop to implement and verify this software change within the assigned roles."
+        ]
+      }
+    }
+  }
+}

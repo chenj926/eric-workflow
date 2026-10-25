@@ -1,0 +1,101 @@
+---
+name: workflow
+description: Carry a task to completion by selecting the smallest sufficient methods from available skills. Use as the general entry for small, medium or large work, combining focused thinking, development, research or assigned collaboration only when the task needs them.
+---
+
+# Choose methods and complete the task
+
+Own the authorized outcome, not a list of skill recommendations. Use decide's
+rules or equivalent direct reasoning to select the next useful action, do the
+work, inspect the evidence and continue until the requested result is complete
+or a real limit prevents it. Skills describe methods, not a ranking from weak
+to strong; loading more methods does not itself improve the result.
+
+## Recover the task before selecting a route
+
+Identify the requested deliverable, current role and authority, existing artifact
+and active phase, consequential unknowns, failure consequences and required
+evidence. Preserve explicitly named skills, iteration/review requirements,
+assigned peers, ownership, communication location and budgets. Method selection
+cannot override them or authorize edits, publication, messages or new agents.
+
+If develop or research is already active, resume its current stage and counters.
+Use its next decision point; do not restart workflow, decide or that phase. Keep
+one owner for a phase. A research handoff permits implementation only within
+existing user authorization. A read-only review stays a review even when complex.
+
+## Choose the smallest sufficient route
+
+| Observable need | Route |
+| --- | --- |
+| Clear, low-impact action with enough evidence | Perform it directly with appropriate checks. |
+| A bounded fact gap or one focused deliverable | Inspect/verify, or use the matching writing, testing, review or thinking method. |
+| Authorized software delivery involving behavior and composition | Use develop; select its focused branches as needed. |
+| Several consequential coupled unknowns need iterative investigation | Use deep-research-planning with its own resolved bounds and independent evaluation. |
+| Explicit named workflow or research/review process | Honor that process even if the task looks small. |
+
+Ordinary wording such as "research whether this flag exists" can need one source
+lookup. It does not by itself request a multi-round research workflow. Conversely,
+an explicit three-round process cannot be optimized away. A small diff can have
+serious consequences; assess the behavior and required evidence, not line count.
+Known high-consequence work needs adequate verification/review, not necessarily
+open-ended research. Never use a lighter route to skip a required acceptance gate.
+
+Consult [routing and cognitive branches](references/routing.md) only when the
+choice needs more detail. Start with available skill names/descriptions, then
+load selected instructions and necessary resources. Reuse active instructions;
+do not read the entire skill library or recursively reload mutually referring
+workflows. Prefer this collection's namespaced entry when duplicate names exist.
+When working from a development copy or a selected plugin version, resolve its
+peer skills from that same collection/version when available. Do not silently
+mix the new entry with an older installed cache of implement or test-behavior.
+Record a material version fallback and preserve the active task's requirements.
+
+## Use thinking skills at every task scale
+
+Small, medium and large tasks can all benefit from assumptions, verify, compare,
+challenge, prediction, test-idea, unknowns, prioritize or a reframing/explanation
+method. Choose the operation that resolves the current obstacle. A small task
+may need one premise and one check; larger work may need a recorded set of
+alternatives and several experiments. These are different depths of use, not
+permission to omit thinking on small work or run every operation on large work.
+
+Use any relevant available method, including explicitly requested skills outside
+this collection. Read its actual instructions when activating it. If an optional
+skill is absent, perform equivalent bounded reasoning and state a material limit;
+do not pretend it was loaded. Required unavailable capabilities remain a gap.
+Clarify/grill do not become routine interviews; ask only for consequential missing
+user choices or when an interview is requested.
+
+## Connect work to actual participants
+
+When useful authorized subtasks or user-assigned peer hosts exist, use the
+coordinate-dev branch and coordinate's participant protocol. Single-host children
+return to that primary; each peer host's children return to that peer. Inspect
+actual outputs before integration. Keep independent review and named-peer gates.
+Choose a subtask before choosing its worker. Method, agent, model and permission
+are separate choices; follow active routing rules rather than defaulting to the
+strongest model. Do not allocate one agent per skill.
+
+In ChatGPT or another host, first inspect available tools and accessible sources.
+A portable skill grants no local filesystem, shell, peer launch or external-app
+access. Continue the authorized work supported by actual tools; identify the
+specific missing execution/evidence boundary. Never claim local tests, independent
+agents or communication happened because the instructions mention them.
+
+## Reassess on evidence and stop when done
+
+Revisit the route for a new constraint, unresolved material uncertainty, a failing
+check, contradictory evidence or a handoff. Name what the heavier method will
+resolve before escalating. Return to the original task once that gap is closed;
+do not retain extra stages just because they were used earlier. Routine tool calls
+need no new routing ceremony. Repeat an action only when changed inputs or a
+specific new hypothesis make it useful.
+
+For a substantial or interrupted task, retain a compact goal/role, current stage,
+artifact, open questions, required evidence and remaining explicit budget. Reuse
+the task record or checkpoint; a tiny task needs no new JSON or report. Research
+quotas belong only to the requested research phase, not every workflow invocation.
+Finish with the actual result and relevant checks/limits. If a required gate is
+unavailable or the budget ends, preserve that gap and a useful resume point rather
+than silently replacing the gate or claiming completion.
