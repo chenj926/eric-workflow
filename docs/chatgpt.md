@@ -10,6 +10,35 @@ OpenAI 当前支持在 ChatGPT 插件中分发 skills，并可在 Chat 或 Work 
 [通用插件格式](https://developers.openai.com/plugins/build/plugins)、
 [ChatGPT skills](https://learn.chatgpt.com/docs/build-skills)。
 
+## 当前账号入口与发布包
+
+2026-10-25 已在本机核对一致的 ChatGPT 账号中创建并安装
+[Eric Skills 0.2.0](https://chatgpt.com/plugins/Plugin_73e8ec7aa51c8191a26daa5237d62652?open_in_app)。
+创建请求指定 PRIVATE、无共享对象；插件出现在个人 Created by me 目录，
+远端返回 installed/enabled，列出全部26个入口。下载回来的完整 skills 与
+维护源逐文件一致。这证明注册、安装和内容完整；新聊天中的实际调用仍应
+按文末场景检查。
+
+个人目录与 workspace 分享是不同路径。这个账号没有 active workspace，
+workspace 的分享列表和权限更新接口不能用于证明个人插件不存在或未安装。
+维护时应检查正确的个人目录，不为分享而更改账号或公开插件。
+
+本次上传含多个宿主兼容清单的整仓包时，服务端返回
+`Expected a single plugin archive`；只保留一个根 plugin.json 的通用包后
+上传成功，26个 skills 及其资源没有改变。因此，ChatGPT 发布副本只导出
+通用入口，不包含本地 marketplace 和宿主兼容清单。维护仓库仍保留它们。
+
+从已提交的仓库导出，例如：
+
+```bash
+git archive --format=zip --prefix=eric-skills/ \
+  --output=/tmp/eric-skills-chatgpt.zip HEAD -- \
+  plugin.json skills docs README.md LICENSES scripts tests AGENTS.md
+```
+
+这是打包命令，不会自行上传或安装。后续发布应更新同一个个人插件，
+并重新核对版本、26个技能和引用资源。不要重新创建一组同名插件。
+
 ## Ubuntu 本地安装与 ChatGPT 账号安装
 
 Codex 中安装 eric-skills 只建立本地安装状态；还应检查实际发现的技能列表，
