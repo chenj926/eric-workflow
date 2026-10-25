@@ -14,7 +14,10 @@ behavior or a general YAML/Markdown validator.
 
 Installer tests exercise real temporary directories and the CLI: selected copies,
 supporting resources, idempotence, dry-run behavior, conflict preflight, invalid
-names, symlinks, source/destination overlap and explicit backups during upgrades.
+names, symlinks, source/destination overlap, optional backups and no-backup
+replacement that removes stale files while preserving unselected siblings.
+Antigravity installer tests run the real CLI and shared installer, checking its
+host-specific manifest, intact references, replacement and failure preflight.
 Research-helper tests exercise configuration parsing, independent-review
 invariants, bounded iterations/calls, role inheritance and observed-host resolution.
 They do not establish model availability, a running scheduler, atomic
@@ -30,6 +33,11 @@ The Codex and Claude manifests expose the same root `skills/` directory under
 `eric-skills`. Keep their name and version aligned, and keep both marketplace
 entries pointing at the repository root. Do not add plugin prefixes to skill
 frontmatter or introduce duplicate skill trees.
+
+`scripts/install_antigravity.py` derives Google's manifest (name and description)
+from the root metadata and copies the same skills. Do not copy the portable
+OpenAI manifest unchanged into Google's plugin directory. The Python adapter is
+portable, but Linux tests do not prove Windows runtime or Antigravity GUI loading.
 
 With Claude Code installed, validate both manifests without starting a model:
 

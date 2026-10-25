@@ -63,11 +63,13 @@ claude plugin install eric-skills@eric-workflow --scope user
 根目录 `plugin.json` 提供 ChatGPT/Codex 通用插件格式；保留原有宿主兼容清单。
 ChatGPT 账号内的私有创建、调用与能力边界见[ChatGPT 使用说明](docs/chatgpt.md)。
 
-Antigravity 继续使用完整 skill 目录，并明确点名或给出路径；本机 IDE 的
-插件冒号入口尚未验证，不把 Codex 的调用语法视为三个工具都通用。
+Antigravity 使用 `scripts/install_antigravity.py` 安装为一个插件，在
+Customizations 中查看 eric-skills，聊天中按具体技能名调用 `/workflow`
+或 `/develop`。Windows 与 Ubuntu/WSL 命令见[安装说明](docs/local-install.md)。
 
 需要单独安装时，使用 Python 3.10+ 的 `scripts/install.py`。它复制完整目录，
-支持显式备份更新；单独安装不会添加 `eric-skills:` 前缀。插件与旧的独立
+使用 `--replace` 直接覆盖且不留备份；`--backup-dir` 仍是可选方式。
+单独安装不会添加 `eric-skills:` 前缀。插件与旧的独立
 入口可共存，显式选择命名空间可区分来源。所有入口与例句见
 [使用手册](docs/skill-guide.md)，角色提示词见[多工具协作](docs/multi-agent.md)。
 

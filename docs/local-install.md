@@ -1,131 +1,174 @@
-# 本地安装与更新
+# 安装、覆盖更新与各宿主调用
 
-`skills/` 是维护源。安装会复制每个完整目录，包括 reference、asset、脚本
-和 notice；直接复制单个 `SKILL.md` 会漏掉研究 skill 的配置与辅助资源。
-安装脚本需要 Python 3.10+，只用标准库。研究 skill 的可选配置 helper
-原目标为 Python 3.12，本次在 Python 3.13 验证；阅读与使用流程本身不依赖它。
+`skills/` 是唯一维护源。安装完整目录，才能保留研究配置、脚本和引用资源。
+以下命令安装 Eric Skills，假定对应的 Codex、Claude Code 或 Antigravity
+已经安装；目录安装脚本需要 Python 3.10+，只用标准库。
 
-## 统一插件入口：eric-skills
+## 先确定 agent 在哪里运行
 
-插件名为 `eric-skills`，私有 marketplace 为 `eric-workflow`。两个宿主的
-清单都指向仓库根目录，读取唯一的 `skills/`。冒号由宿主添加，不写进
-`SKILL.md` 的 `name`，也不改变技能目录名。
+Ubuntu workstation、Windows 原生和 WSL2 是三个独立环境。Windows 的
+`C:\Users\<用户名>` 与 WSL 的 `/home/<用户名>` 不自动共享 skills。
+工具在 WSL 中运行就在 WSL 安装；工具在 Windows 原生运行就在 PowerShell
+安装。IDE 的终端使用 WSL，不一定代表 agent 也在 WSL；以 agent 自己报告的
+运行系统和用户主目录为准。[Codex Windows / WSL 说明](https://learn.chatgpt.com/docs/app/windows)
 
-本机 Git 需要已经能读取 `https://github.com/chenj926/eric-workflow.git`。
-在终端安装，不需要 sudo，也不需要在仓库文件中放密码或 token：
+| 安装位置 | Ubuntu / WSL | Windows 原生 |
+| --- | --- | --- |
+| Codex 独立 skills | `~/.agents/skills/` | `%USERPROFILE%\.agents\skills\` |
+| Claude Code 独立 skills | `~/.claude/skills/` | `%USERPROFILE%\.claude\skills\` |
+| Antigravity App / IDE 插件 | `~/.gemini/config/plugins/eric-skills/` | `%USERPROFILE%\.gemini\config\plugins\eric-skills\` |
+| Antigravity 独立 skills（可选替代） | `~/.gemini/config/skills/` | `%USERPROFILE%\.gemini\config\skills\` |
+
+同一个宿主选一种主要安装方式。独立 skills 没有插件命名空间；插件已提供
+完整集合时，无需再复制一套同名独立 skills。Codex IDE 需要独立 skills 时可
+保留它们，但调用时分清来源。项目中另有旧同名 skill 时，检查实际加载路径。
+
+## Codex：个人插件或私有 Git marketplace 二选一
+
+已经登录同一 ChatGPT 账号时，可在个人插件目录使用
+[Eric Skills](https://chatgpt.com/plugins/Plugin_73e8ec7aa51c8191a26daa5237d62652?open_in_app)。
+在 Codex CLI 的 `/plugins` 中检查 Created by me；新会话中选
+`$eric-skills:workflow`、`$eric-skills:develop` 等入口。账号插件不要求在每台
+机器重新克隆仓库。[插件说明](https://learn.chatgpt.com/docs/plugins)
+
+需要由 Git 版本管理本机插件时，在当前环境的终端执行：
 
 ```bash
 codex plugin marketplace add https://github.com/chenj926/eric-workflow.git
 codex plugin add eric-skills@eric-workflow
-codex plugin list --marketplace eric-workflow --json
-
-claude plugin marketplace add https://github.com/chenj926/eric-workflow.git
-claude plugin install eric-skills@eric-workflow --scope user
-claude plugin list --json
 ```
 
-刷新或开启新会话后，在 Codex 的技能选择器中查找 `eric-skills:`；例如
-`$eric-skills:deep-research-planning`。Claude Code 使用
-`/eric-skills:deep-research-planning` 或 `/eric-skills:design-review`。
-完整插件 ID 中的 `@eric-workflow` 只用于安装管理，不是技能调用名称。
-
-私有 Git marketplace 只分发已提交的文件；不要把带 `.work/` 等临时材料的
-开发目录当作发布副本。插件安装不会删除旧的独立 skills 或其他插件；已有
-`compare` 与 `eric-skills:compare` 可共存，调用时选择所需来源。
-
-更新时先提交并推送维护源，两个插件清单的版本号应一致并递增。然后刷新
-marketplace 并重新安装或更新插件：
+更新同一 Git 安装：
 
 ```bash
 codex plugin marketplace upgrade eric-workflow
 codex plugin add eric-skills@eric-workflow
+```
+
+若个人插件和 Git 插件同时启用，可能出现相同的 `eric-skills:` 条目。保留
+个人插件时，可用以下命令移除本机 Git 安装；这不会删除个人账号插件：
+
+```bash
+codex plugin remove eric-skills@eric-workflow
+```
+
+Codex IDE 的插件界面与 CLI/desktop 不同。若当前 IDE 不暴露插件入口，使用
+下面的独立 skills 安装，再输入 `$workflow`，不要据此推断账号插件不存在。
+[支持的插件界面](https://learn.chatgpt.com/docs/plugins)
+
+## Claude Code：安装为命名空间插件
+
+以下命令在 PowerShell、Ubuntu 或 WSL 中相同；必须运行在 Claude 所在环境：
+
+```bash
+claude plugin marketplace add https://github.com/chenj926/eric-workflow.git
+claude plugin install eric-skills@eric-workflow --scope user
+```
+
+更新：
+
+```bash
 claude plugin marketplace update eric-workflow
 claude plugin update eric-skills@eric-workflow --scope user
 ```
 
-本地开发可用 `claude --plugin-dir /path/to/eric-workflow` 临时加载；这会启动
-Claude 会话。这里只给出命令，不代表已经替你运行模型。
+重启 Claude 会话后使用 `/eric-skills:workflow`、`/eric-skills:develop` 或
+`/eric-skills:code-review`。[Claude 插件命令与命名空间](https://code.claude.com/docs/en/plugins)
 
-格式依据：[OpenAI 插件包说明](https://developers.openai.com/plugins/build/plugins)、
-[Claude Code 插件说明](https://code.claude.com/docs/en/plugins/create)。
-Antigravity 官方已提供[插件目录](https://antigravity.google/docs/plugins)，
-但本机 IDE 的 `插件名:技能名` 展示与调用尚未验证；目前按下节安装完整
-skills，并在任务中点名所需技能，不承诺相同的冒号语法。
+## Antigravity：安装真正的插件目录
 
-## 按 skill 目录安装
+之前只复制到 `~/.gemini/antigravity/skills/` 的版本是独立技能，没有注册一个
+名为 eric-skills 的插件。现在的安装器会生成 Google 所需的最小 plugin.json，
+并从相同维护源复制全部技能和资源。OpenAI 与 Google 的 manifest 格式不同，
+不能假定整仓根 manifest 可直接在所有宿主使用。
 
-2026-10-24 再次核对时，Codex、Claude Code 和 Antigravity IDE 的用户
-skills 目录均已有当时版本的22个入口；当前0.2.0版新增 workflow、develop、coordinate-dev 和 code-review，共26个。项目内可能
-另有旧的同名入口；用户目录安装成功不代表项目级版本也已更新。
-
-以下是安装独立 skills 的方式，不会产生插件命名空间。更新时使用显式备份模式：
-不同内容的同名目录先移到指定备份位置，再安装；相同版本跳过；未选中的
-其他 skills 不参与。不要同时让另一个安装器或会话修改这些目录。
-
-从本仓库执行，`skill_backup_root` 每次更新使用新目录：
+Ubuntu workstation 或在 WSL 运行的 Antigravity：
 
 ```bash
-cd /home/wenhao/Documents/eric/eric-workflow
-skill_backup_root="$HOME/.local/share/eric-workflow/backups/$(date +%Y%m%d-%H%M%S)"
-
-python scripts/install.py --dest "$HOME/.agents/skills" --backup-dir "$skill_backup_root/codex" --dry-run
-python scripts/install.py --dest "$HOME/.claude/skills" --backup-dir "$skill_backup_root/claude" --dry-run
-python scripts/install.py --dest "$HOME/.gemini/antigravity/skills" --backup-dir "$skill_backup_root/antigravity" --dry-run
+mkdir -p ~/src
+git clone https://github.com/chenj926/eric-workflow.git ~/src/eric-workflow
+cd ~/src/eric-workflow
+python3 scripts/install_antigravity.py --dest "$HOME/.gemini/config/plugins/eric-skills" --replace
 ```
 
-确认预览目标后，安装当前全部26个：
+Windows 原生 Antigravity，在 PowerShell 中执行：
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\src" | Out-Null
+git clone https://github.com/chenj926/eric-workflow.git "$env:USERPROFILE\src\eric-workflow"
+Set-Location "$env:USERPROFILE\src\eric-workflow"
+py -3 scripts/install_antigravity.py --dest "$env:USERPROFILE\.gemini\config\plugins\eric-skills" --replace
+```
+
+已有仓库就进入它，执行 `git pull --ff-only`，然后重跑最后一条安装命令。
+不要对已有目录重复 clone。`--replace` 更新不同的同名技能，移除它们内部的
+过时文件，不留备份；其他插件不参与。可加 `--dry-run` 查看预检。
+
+重载窗口或新建会话，在 Agent 面板的 Customizations 中查看 eric-skills 及
+其技能；聊天调用具体技能，例如 `/workflow`、`/develop`、`/write-docs`。
+插件名本身不是一个名叫 `/eric skills` 的技能，也不承诺 Claude 的冒号语法
+会在 Antigravity 中出现。若当前版本未显示斜杠建议，先在 Customizations
+确认加载，再明确要求使用 workflow skill，或给出已安装的 SKILL.md 路径。
+[Google 插件目录](https://antigravity.google/docs/plugins)、
+[技能调用与目录](https://antigravity.google/docs/skills)
+
+旧的全局 `~/.gemini/antigravity/skills/` 仍是兼容路径，但不要同时在那里
+维护另一版本。迁移后只清理已经核对属于本集合的同名副本；其他技能保留。
+2026-10-19 后旧 workflow 目录已不再索引，新增 legacy workflow 包装并不能
+解决当前技能发现问题。[官方迁移说明](https://antigravity.google/docs/migration/workflows-to-skills/)
+
+## 需要独立 skills 时，直接覆盖安装
+
+例如 Codex IDE 或不采用插件的环境。从仓库目录执行，按实际宿主选择命令，
+不必三条都运行：
 
 ```bash
-python scripts/install.py --dest "$HOME/.agents/skills" --backup-dir "$skill_backup_root/codex"
-python scripts/install.py --dest "$HOME/.claude/skills" --backup-dir "$skill_backup_root/claude"
-python scripts/install.py --dest "$HOME/.gemini/antigravity/skills" --backup-dir "$skill_backup_root/antigravity"
+python3 scripts/install.py --dest "$HOME/.agents/skills" --replace
+python3 scripts/install.py --dest "$HOME/.claude/skills" --replace
+python3 scripts/install.py --dest "$HOME/.gemini/config/skills" --replace
 ```
 
-备份目录应位于同一文件系统，且在安装目录和源码之外。脚本拒绝已有备份
-同名冲突及不安全路径。保留终端输出中的实际备份路径。每个宿主分别执行，
-某个宿主失败不表示其他宿主也失败或全部完成。
+Windows PowerShell：
 
-这里使用 Antigravity IDE 的兼容用户目录。当前机器已发现
-`.antigravity-server` 的1.23.2组件；终端 PATH 中没有独立的 `agy` 命令。
-新版官方文档同时列出 `~/.gemini/config/skills/` 与兼容的
-`~/.gemini/antigravity/skills/`。两处选一处维护，安装后检查界面实际发现的
-目录，不把服务器文件存在当作模型调用成功。[Antigravity 官方路径说明](https://antigravity.google/docs/skills)
+```powershell
+py -3 scripts/install.py --dest "$env:USERPROFILE\.agents\skills" --replace
+py -3 scripts/install.py --dest "$env:USERPROFILE\.claude\skills" --replace
+py -3 scripts/install.py --dest "$env:USERPROFILE\.gemini\config\skills" --replace
+```
 
-独立 skills 的用户目录：Codex 使用 `~/.agents/skills/`；Claude Code 使用
-`~/.claude/skills/`。
-这些是本地用户目录，不代表云端会话已安装。
-[Codex 文档](https://developers.openai.com/codex/skills/)、[Claude Code 文档](https://code.claude.com/docs/en/skills)
+仅更新一个技能时加 `--skill workflow`，可以重复指定。安装器先检查全部选中
+来源和目标；相同内容跳过，其他未选中目录不变。`--replace` 与 `--backup-dir`
+互斥；不带任一选项时仍拒绝覆盖不同内容。需要自愿保留备份时才使用
+`--backup-dir <新备份目录>`，本人的日常更新采用 `--replace`。
 
-## 只安装几个或安装到项目
+这不是整批事务安装。若磁盘错误使某个目标缺失或只写了一部分，修复磁盘或
+权限问题后，从完好的维护仓库重跑 `--replace`。没有备份时不声称可以恢复
+被覆盖的本地定制；需要保留的改动先合回源码。
 
-例如只为 Claude 加两个审查入口，为 Antigravity 加写作入口：
+## 私有仓库与安装确认
+
+每个环境的 Git 都需要读取私有仓库。已有权限直接运行上面的命令；尚未
+登录时，可用 GitHub CLI 登录 chenj926，再让 Git 使用它：
 
 ```bash
-python scripts/install.py --dest "$HOME/.claude/skills" --skill design-review --skill state-review
-python scripts/install.py --dest "$HOME/.gemini/antigravity/skills" --skill write-docs
+gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git
 ```
 
-如已有不同版本，添加本次独立的 `--backup-dir`；未提供该选项时安装器会
-报冲突并停止。只在一个项目使用时，把 `--dest` 换成该项目的
-`.agents/skills` 或 `.claude/skills`。已有用户级同名版本时先解决来源选择，
-避免同时维护两份并误判宿主加载的是哪份。
+Windows/WSL 的登录也可能独立。GitHub 认证使用浏览器、token 或 SSH key，
+不把工作机 sudo 密码当作另一台机器的 GitHub 登录密码。
 
-## 发现与调用
+查看版本与入口：
 
-安装后开启新会话，确认列表里的 skill 来自刚安装的目录。Codex 输入
-`$deep-research-planning`；Claude Code 输入 `/deep-research-planning`。
-Antigravity 在 Customizations 中检查技能，然后明确要求“使用
-deep-research-planning skill”。也可以先给出完整 `SKILL.md` 路径。
+```bash
+codex plugin list --json
+claude plugin list --json
+```
 
-文件复制验证与宿主发现是两层检查；后者需要在对应应用确认。多轮研究还
-需要真实独立的评估会话和已核实的模型能力，安装不会自动建立跨厂商连接。
+Antigravity 当前没有可调用的本机 agy CLI，因此本次确认安装文件和 Google
+manifest；实际 GUI 加载需在 Customizations 中核对。安装文件存在、宿主
+发现技能和模型执行是三种不同证据。
 
-## 更新与恢复
-
-更新源码后，再以新的备份目录运行相同安装命令。先把需要保留的安装副本
-修改合回源码；不要让两个仓库同时更新同一份个人安装。
-
-磁盘/I/O 错误可能留下部分新副本，安装器不承诺整批事务回滚。需要恢复时，
-先停止使用该 skill，检查备份完整，把出错的新目录移到另一个临时位置，
-再把备份的整个同名目录移回原安装位置。不要把备份内容覆盖合并到半装目录，
-也不要直接删除备份。恢复后重新开启会话确认来源。
+官方路径参考：[Codex skills](https://developers.openai.com/codex/skills/)、
+[Claude skills](https://code.claude.com/docs/en/skills)、
+[Antigravity skills](https://antigravity.google/docs/skills)。

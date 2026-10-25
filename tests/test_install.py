@@ -131,6 +131,48 @@ class SkillInstallerTests(unittest.TestCase):
             (repository / "skills" / "alpha" / "SKILL.md").read_bytes(),
         )
 
+    def test_cli_replacement_option_conflicts_with_backup_dir(self) -> None:
+        repository = self.make_repository()
+        script = repository / "scripts" / "install.py"
+        script.parent.mkdir()
+        shutil.copy2(INSTALLER_PATH, script)
+
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(script),
+                "--dest",
+                str(self.temporary_root / "host" / "skills"),
+                "--backup-dir",
+                str(self.temporary_root / "backups"),
+                "--replace",
+            ],
+            cwd=self.temporary_root,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("not allowed with argument", result.stderr)
+
+    def test_api_replacement_option_conflicts_with_backup_directory(self) -> None:
+        repository = self.make_repository()
+        destination = self.temporary_root / "host-skills"
+        backup_directory = self.temporary_root / "backups"
+
+        with self.assertRaisesRegex(INSTALLER.InstallError, "mutually exclusive"):
+            INSTALLER.install(
+                repository,
+                destination,
+                ["alpha"],
+                backup_directory=backup_directory,
+                replace_existing=True,
+            )
+
+        self.assertFalse(destination.exists())
+        self.assertFalse(backup_directory.exists())
+
     def test_no_selection_installs_all_discovered_skills(self) -> None:
         repository = self.make_repository(("alpha", "beta"))
         destination = self.temporary_root / "all-skills"
@@ -172,6 +214,166 @@ class SkillInstallerTests(unittest.TestCase):
 
         self.assertEqual(existing_file.read_bytes(), b"user-owned version\x00\xff\n")
         self.assertFalse((destination / "alpha" / "new-extra.txt").exists())
+
+    def test_replace_existing_replaces_only_selected_tree_and_removes_stale_files(
+        self,
+    ) -> None:
+        repository = self.make_repository(("alpha", "beta"))
+        source = repository / "skills" / "alpha"
+        (source / "references").mkdir()
+        (source / "references" / "guide.md").write_text(
+            "new guide\n", encoding="utf-8"
+        )
+        destination = self.temporary_root / "host-skills"
+        alpha = destination / "alpha"
+        (alpha / "obsolete").mkdir(parents=True)
+        (alpha / "SKILL.md").write_text("old instructions\n", encoding="utf-8")
+        (alpha / "obsolete" / "stale.txt").write_text(
+            "remove me\n", encoding="utf-8"
+        )
+        beta = destination / "beta"
+        beta.mkdir(parents=True)
+        beta_file = beta / "SKILL.md"
+        beta_file.write_text("unselected sibling\n", encoding="utf-8")
+
+        plan = INSTALLER.install(
+            repository, destination, ["alpha"], replace_existing=True
+        )
+
+        self.assertTrue(plan[0].replace_existing)
+        self.assertFalse(plan[0].already_installed)
+        self.assertIsNone(plan[0].backup_destination)
+        installed_entries = {
+            path.relative_to(alpha).as_posix(): (
+                "directory" if path.is_dir() else "file",
+                None if path.is_dir() else path.read_bytes(),
+            )
+            for path in alpha.rglob("*")
+        }
+        source_entries = {
+            path.relative_to(source).as_posix(): (
+                "directory" if path.is_dir() else "file",
+                None if path.is_dir() else path.read_bytes(),
+            )
+            for path in source.rglob("*")
+        }
+        self.assertEqual(installed_entries, source_entries)
+        self.assertFalse((alpha / "obsolete").exists())
+        self.assertEqual(
+            beta_file.read_text(encoding="utf-8"), "unselected sibling\n"
+        )
+
+    def test_dry_run_identifies_replacement_without_mutating_tree(self) -> None:
+        repository = self.make_repository()
+        script = repository / "scripts" / "install.py"
+        script.parent.mkdir()
+        shutil.copy2(INSTALLER_PATH, script)
+        destination = self.temporary_root / "host-skills"
+        installed = destination / "alpha"
+        installed.mkdir(parents=True)
+        old_file = installed / "SKILL.md"
+        old_file.write_text("old version\n", encoding="utf-8")
+        stale_file = installed / "stale.txt"
+        stale_file.write_text("keep during dry run\n", encoding="utf-8")
+
+        plan = INSTALLER.install(
+            repository,
+            destination,
+            ["alpha"],
+            dry_run=True,
+            replace_existing=True,
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(script),
+                "--dest",
+                str(destination),
+                "--skill",
+                "alpha",
+                "--replace",
+                "--dry-run",
+            ],
+            cwd=self.temporary_root,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+
+        self.assertTrue(plan[0].replace_existing)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"Would replace: alpha -> {installed}", result.stdout)
+        self.assertEqual(old_file.read_text(encoding="utf-8"), "old version\n")
+        self.assertEqual(
+            stale_file.read_text(encoding="utf-8"), "keep during dry run\n"
+        )
+
+    def test_replacement_copy_failure_guides_rerun_from_package_source(self) -> None:
+        repository = self.make_repository()
+        destination = self.temporary_root / "host-skills"
+        installed = destination / "alpha"
+        installed.mkdir(parents=True)
+        (installed / "SKILL.md").write_text("old version\n", encoding="utf-8")
+
+        def fail_after_partial_copy(source: Path, target: Path, *, copy_function):
+            del source, copy_function
+            target.mkdir()
+            (target / "partial.txt").write_text(
+                "partial new tree\n", encoding="utf-8"
+            )
+            raise OSError("simulated disk error")
+
+        with mock.patch.object(
+            INSTALLER.shutil, "copytree", side_effect=fail_after_partial_copy
+        ):
+            with self.assertRaisesRegex(
+                INSTALLER.InstallError, "was removed, but replacement copy failed"
+            ) as raised:
+                INSTALLER.install(
+                    repository,
+                    destination,
+                    ["alpha"],
+                    replace_existing=True,
+                )
+
+        error_message = str(raised.exception)
+        self.assertIn("no backup was created", error_message)
+        self.assertIn("rerun with --replace", error_message)
+        self.assertIn(str(repository / "skills" / "alpha"), error_message)
+        self.assertIn("Restore an independent backup only if", error_message)
+        self.assertFalse((installed / "SKILL.md").exists())
+        self.assertEqual(
+            (installed / "partial.txt").read_text(encoding="utf-8"),
+            "partial new tree\n",
+        )
+
+    def test_invalid_later_target_prevents_earlier_replacement(self) -> None:
+        repository = self.make_repository(("alpha", "beta"))
+        destination = self.temporary_root / "host-skills"
+        alpha = destination / "alpha"
+        alpha.mkdir(parents=True)
+        alpha_file = alpha / "SKILL.md"
+        alpha_file.write_text("preserve before full preflight\n", encoding="utf-8")
+        outside = self.temporary_root / "outside"
+        outside.mkdir()
+        beta = destination / "beta"
+        try:
+            beta.symlink_to(outside, target_is_directory=True)
+        except OSError as error:
+            self.skipTest(f"this platform cannot create symlinks: {error}")
+
+        with self.assertRaisesRegex(INSTALLER.InstallError, "is a symlink"):
+            INSTALLER.install(
+                repository,
+                destination,
+                ["alpha", "beta"],
+                replace_existing=True,
+            )
+
+        self.assertEqual(
+            alpha_file.read_text(encoding="utf-8"), "preserve before full preflight\n"
+        )
+        self.assertTrue(beta.is_symlink())
 
     def test_opt_in_replacement_moves_complete_old_tree_and_installs_new_tree(
         self,
@@ -457,6 +659,14 @@ class SkillInstallerTests(unittest.TestCase):
         self.assertTrue(plan[0].already_installed)
         self.assertEqual(installed_markdown.stat().st_mtime_ns, original_mtime)
 
+        replacement_plan = INSTALLER.install(
+            repository, destination, ["alpha"], replace_existing=True
+        )
+
+        self.assertTrue(replacement_plan[0].already_installed)
+        self.assertFalse(replacement_plan[0].replace_existing)
+        self.assertEqual(installed_markdown.stat().st_mtime_ns, original_mtime)
+
     def test_dry_run_does_not_create_destination_directories(self) -> None:
         repository = self.make_repository()
         destination = self.temporary_root / "not-created" / "skills"
@@ -506,6 +716,22 @@ class SkillInstallerTests(unittest.TestCase):
         # The installer also explicitly rejects copying back to skills/<name>.
         with self.assertRaisesRegex(INSTALLER.InstallError, "overlaps its source"):
             INSTALLER.install(repository, repository / "skills", ["alpha"])
+
+    def test_replacement_target_ancestor_of_source_is_rejected(self) -> None:
+        repository = self.make_repository(("skills",))
+        source = repository / "skills" / "skills"
+        source_file = source / "SKILL.md"
+        original_source = source_file.read_text(encoding="utf-8")
+
+        with self.assertRaisesRegex(INSTALLER.InstallError, "overlaps its source"):
+            INSTALLER.install(
+                repository,
+                repository,
+                ["skills"],
+                replace_existing=True,
+            )
+
+        self.assertEqual(source_file.read_text(encoding="utf-8"), original_source)
 
     def test_destination_skill_symlinks_are_rejected_including_dangling_links(
         self,

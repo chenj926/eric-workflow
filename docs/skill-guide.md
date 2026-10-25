@@ -9,8 +9,9 @@
 
 按插件安装后，Codex 输入 `$eric-skills:skill-name`，Claude Code 输入
 `/eric-skills:skill-name`。独立目录安装仍用不带前缀的名称。
-Antigravity 可直接说“使用 skill-name skill”，并在 Customizations 中检查
-是否发现了它。下面的例句使用 Codex 写法，其他宿主只需换成对应调用方式。
+Antigravity 在 Customizations 中检查 eric-skills 插件，按具体技能名调用
+`/workflow` 等；也可直接说“使用 workflow skill”。下面的例句使用 Codex
+写法，其他宿主换成对应调用方式；插件名称本身不是 `/eric skills` 命令。
 
 ## 工程与研究入口
 

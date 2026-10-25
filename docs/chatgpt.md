@@ -12,7 +12,7 @@ OpenAI 当前支持在 ChatGPT 插件中分发 skills，并可在 Chat 或 Work 
 
 ## 当前账号入口与发布包
 
-2026-10-25 已在本机核对一致的 ChatGPT 账号中创建并安装
+2026-10-25 首次在本机核对一致的 ChatGPT 账号中创建并安装
 [Eric Skills 0.2.0](https://chatgpt.com/plugins/Plugin_73e8ec7aa51c8191a26daa5237d62652?open_in_app)。
 创建请求指定 PRIVATE、无共享对象；插件出现在个人 Created by me 目录，
 远端返回 installed/enabled，列出全部26个入口。下载回来的完整 skills 与

@@ -23,6 +23,7 @@ class InstallPlanItem:
     destination: Path
     already_installed: bool
     backup_destination: Path | None = None
+    replace_existing: bool = False
 
 
 def _validate_skill_name(name: str) -> None:
@@ -205,7 +206,7 @@ def _validate_no_source_overlap(
                 f"'{name}' at '{resolved_source}'; choose a destination outside "
                 "the selected skill"
             )
-        if _is_same_or_descendant(resolved_target, resolved_source):
+        if _paths_overlap(resolved_target, resolved_source):
             raise InstallError(
                 f"planned destination for skill '{name}' ('{resolved_target}') "
                 f"overlaps its source directory '{resolved_source}'; choose a "
@@ -298,6 +299,7 @@ def install(
     *,
     dry_run: bool = False,
     backup_directory: Path | None = None,
+    replace_existing: bool = False,
 ) -> list[InstallPlanItem]:
     """Preflight and install selected skills from ``package_root/skills``.
 
@@ -309,11 +311,18 @@ def install(
     differing existing skill trees are renamed there before new copies are
     written. Backups must be on the same filesystem as the destination, and
     failed copies leave the original trees recoverable in that directory.
+    ``replace_existing`` instead removes differing existing trees without
+    making a backup; use it only when those trees can be recreated or restored
+    from another source.
     """
     package_root = Path(package_root)
     destination = Path(destination)
     if backup_directory is not None:
         backup_directory = Path(backup_directory)
+    if replace_existing and backup_directory is not None:
+        raise InstallError(
+            "replace_existing and backup_directory are mutually exclusive"
+        )
     skills_directory = package_root / "skills"
     _validate_source_root(skills_directory)
 
@@ -371,10 +380,21 @@ def install(
             )
             if not _trees_are_identical(source_entries, destination_entries):
                 if backup_directory is None:
-                    raise InstallError(
-                        f"destination skill '{name}' already exists with different "
-                        f"contents at '{target}'; remove or move it before installing"
+                    if not replace_existing:
+                        raise InstallError(
+                            f"destination skill '{name}' already exists with different "
+                            f"contents at '{target}'; remove or move it before installing"
+                        )
+                    plan.append(
+                        InstallPlanItem(
+                            name,
+                            source,
+                            target,
+                            already_installed=False,
+                            replace_existing=True,
+                        )
                     )
+                    continue
                 backup_target = backup_directory / name
                 if backup_target.is_symlink() or backup_target.exists():
                     raise InstallError(
@@ -474,6 +494,47 @@ def install(
     for item in plan:
         if item.already_installed:
             continue
+        if item.replace_existing:
+            if item.destination.is_symlink() or not item.destination.is_dir():
+                raise InstallError(
+                    f"existing skill '{item.name}' at '{item.destination}' changed "
+                    "after preflight; it was not removed"
+                )
+            try:
+                _directory_manifest(
+                    item.destination, description=f"destination skill '{item.name}'"
+                )
+            except InstallError as error:
+                raise InstallError(
+                    f"existing skill '{item.name}' at '{item.destination}' became "
+                    f"invalid after preflight; it was not removed: {error}"
+                ) from error
+            try:
+                shutil.rmtree(item.destination)
+            except OSError as error:
+                raise InstallError(
+                    f"could not remove existing skill tree '{item.destination}' "
+                    f"for replacement; removal may be partial ({error}). Inspect "
+                    "the destination, which may be missing or partially removed. "
+                    "No backup was created. Fix the filesystem issue, then rerun "
+                    f"with --replace from the unchanged package source at "
+                    f"'{item.source}'. Restore an independent backup only if you "
+                    "need the original contents."
+                ) from error
+            try:
+                shutil.copytree(
+                    item.source, item.destination, copy_function=shutil.copy2
+                )
+            except OSError as error:
+                raise InstallError(
+                    f"existing skill tree '{item.destination}' was removed, but "
+                    f"replacement copy failed ({error}). The destination may be "
+                    "missing or contain a partial replacement, and no backup was "
+                    "created. Fix the filesystem issue, then rerun with --replace "
+                    f"from the unchanged package source at '{item.source}'. Restore "
+                    "an independent backup only if you need the original contents."
+                ) from error
+            continue
         if item.destination.is_symlink() or item.destination.exists():
             raise InstallError(
                 f"destination path '{item.destination}' changed after preflight; "
@@ -531,12 +592,21 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="show the preflighted actions without creating or copying anything",
     )
-    parser.add_argument(
+    replacement_options = parser.add_mutually_exclusive_group()
+    replacement_options.add_argument(
         "--backup-dir",
         metavar="PATH",
         help=(
             "preserve differing existing skill directories here before replacing "
             "them (opt-in; backup must be on the destination filesystem)"
+        ),
+    )
+    replacement_options.add_argument(
+        "--replace",
+        action="store_true",
+        help=(
+            "remove differing existing skill directories before installing their "
+            "replacement (no backup is created)"
         ),
     )
     return parser
@@ -553,6 +623,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             backup_directory=(
                 Path(arguments.backup_dir) if arguments.backup_dir is not None else None
             ),
+            replace_existing=arguments.replace,
         )
     except InstallError as error:
         print(f"error: {error}", file=sys.stderr)
@@ -572,7 +643,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(
                     f"{action}: {item.name} -> {item.backup_destination}"
                 )
-            if arguments.dry_run:
+            if item.replace_existing:
+                action = "Would replace" if arguments.dry_run else "Replaced"
+                print(f"{action}: {item.name} -> {item.destination}")
+            elif arguments.dry_run:
                 print(f"Would install: {item.name} -> {item.destination}")
             else:
                 print(f"Installed: {item.name} -> {item.destination}")

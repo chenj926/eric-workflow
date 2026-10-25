@@ -134,7 +134,8 @@ Codex/Claude 推荐安装 `eric-skills` 插件，调用分别为
 不要在多个路径维护不同版本后猜测加载来源。远程工作区要确认 agent 读取
 哪台机器，GUI 可用不表示当前终端有独立 CLI。
 
-Antigravity 当前用完整技能目录；本机 IDE 的插件冒号入口尚未直接验证。
+Antigravity App/IDE 由安装器复制到 `~/.gemini/config/plugins/eric-skills/`，
+生成 Google 的 manifest。聊天按具体技能名调用；不假定支持插件冒号入口。
 安装文件存在、宿主发现入口、实际模型执行是不同证据，不要互相替代。
 
 ## 版本与验收
