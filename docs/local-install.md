@@ -28,8 +28,10 @@ Ubuntu workstation、Windows 原生和 WSL2 是三个独立环境。Windows 的
 已经登录同一 ChatGPT 账号时，可在个人插件目录使用
 [Eric Skills](https://chatgpt.com/plugins/Plugin_73e8ec7aa51c8191a26daa5237d62652?open_in_app)。
 在 Codex CLI 的 `/plugins` 中检查 Created by me；新会话中选
-`$eric-skills:workflow`、`$eric-skills:develop` 等入口。账号插件不要求在每台
-机器重新克隆仓库。[插件说明](https://learn.chatgpt.com/docs/plugins)
+`$eric-skills:workflow`、`$eric-skills:develop` 等入口。先确认个人来源在本机
+启用，刷新插件列表并新建会话。账号目录的 installed 状态不能代替实际加载
+检查；本机完成目录同步和显式启用后，已确认只有一套26个个人插件技能。
+[插件说明](https://learn.chatgpt.com/docs/plugins)
 
 需要由 Git 版本管理本机插件时，在当前环境的终端执行：
 
@@ -45,8 +47,16 @@ codex plugin marketplace upgrade eric-workflow
 codex plugin add eric-skills@eric-workflow
 ```
 
-若个人插件和 Git 插件同时启用，可能出现相同的 `eric-skills:` 条目。保留
-个人插件时，可用以下命令移除本机 Git 安装；这不会删除个人账号插件：
+若个人插件和 Git 插件同时启用，可能出现相同的 `eric-skills:` 条目。
+本机保留个人插件，并在本机 `~/.codex/config.toml` 明确启用：
+
+```toml
+[plugins."eric-skills@created-by-me-remote"]
+enabled = true
+```
+
+这只设置本机 Codex 的加载策略。确认个人插件的技能能加载后，可移除重复
+的本机 Git 安装；这不会卸载 ChatGPT 账号里的个人插件：
 
 ```bash
 codex plugin remove eric-skills@eric-workflow
