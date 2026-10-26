@@ -76,9 +76,14 @@ When useful authorized subtasks or user-assigned peer hosts exist, use the
 coordinate-dev branch and coordinate's participant protocol. Single-host children
 return to that primary; each peer host's children return to that peer. Inspect
 actual outputs before integration. Keep independent review and named-peer gates.
-Choose a subtask before choosing its worker. Method, agent, model and permission
-are separate choices; follow active routing rules rather than defaulting to the
-strongest model. Do not allocate one agent per skill.
+Choose a subtask before choosing its worker. The head remains the user's current
+selection. Use latest available Luna/max for only the simplest direct children;
+use latest Terra/max or latest Sol/xhigh interchangeably for complex work. Extreme
+assurance may use both independently, followed by bounded adversarial subagents.
+Resolve actual versions and effort support from observed host capabilities; pin
+each pair in the handoff. Do not silently lower effort, change the head, or allocate
+one agent per skill. Coordinate-dev supplies the detailed collaboration method
+when available; the same bounds apply when working directly.
 
 In ChatGPT or another host, first inspect available tools and accessible sources.
 A portable skill grants no local filesystem, shell, peer launch or external-app

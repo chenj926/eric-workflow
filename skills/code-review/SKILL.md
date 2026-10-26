@@ -25,6 +25,13 @@ label this a self-review and leave the independent gate to the assigned reviewer
 Stay read-only unless repair is assigned separately. If you author a repair, a
 non-author must verify it when independent acceptance is required.
 
+When authorized to delegate review, preserve the user's head and peer assignments.
+Use latest Luna/max only for the simplest direct evidence extraction; complex
+judgment uses latest Terra/max or latest Sol/xhigh. For extreme assurance, both
+may judge independently before bounded adversarial subagents test material claims.
+Resolve actual supported pairs, keep all calls within the task budget, and do not
+equate a model change with independent acceptance or a broad review.
+
 ## Inspect the relevant contracts in one complete pass
 
 | Dimension | What to establish |

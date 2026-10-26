@@ -10,7 +10,11 @@ The authorized primary keeps the task contract, architecture and integration.
 Keep a small coupled change local. When permitted and useful, send a bounded
 independent task to an internal worker: source investigation, a component with
 clear contracts, or tests in separate owned files. Give goal, inputs, paths,
-output, checks and stop condition. Follow the actual user/host model routing.
+output, checks and stop condition. Keep the user's current head model. Use latest
+Luna/max only for the simplest direct children, latest Terra/max or Sol/xhigh for
+complex ones, and both plus bounded adversarial children only for extreme
+assurance. Resolve actual IDs from available host evidence and pin each effort
+with its model; do not lower unsupported effort silently or alter peer roles.
 Do not allocate a worker per skill or parallelize overlapping edits.
 
 A non-author evaluator checks the combined artifact when independent evaluation

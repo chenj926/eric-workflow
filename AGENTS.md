@@ -16,8 +16,12 @@ research or development phase. Keep all other public skills independent.
 
 Keep entrypoints focused. Put substantial conditional detail in linked resources
 inside the same skill. Do not create required dependencies between peer skills,
-duplicate a research orchestrator, or hardcode host/model selection into skills.
-Use task configuration for actual owner and provider assignments.
+duplicate a research orchestrator, or freeze changing model versions into skills.
+Preserve the user's routing policy: the head is their currently selected agent;
+the simplest direct child tasks use latest Luna/max; complex children use latest
+Terra/max or latest Sol/xhigh. Extreme assurance may use both, then bounded
+adversarial checks. Resolve actual IDs from observed host capabilities and pin
+model/effort together in the task configuration. Peer roles remain user-assigned.
 
 Preserve user intent, existing authority, exact artifact review, and proportional
 checks. A skill revision should improve a demonstrated decision or outcome, not

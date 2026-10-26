@@ -1,6 +1,6 @@
 # 在 ChatGPT 使用 Eric Skills
 
-0.3.0 包含 15 个公开 skills：`cogfree` 收纳 28 个认知方法，其余
+0.3.1 包含 15 个公开 skills：`cogfree` 收纳 28 个认知方法，其余
 14 个工程、研究、审查、协作、写作和解释入口保持独立。根目录 `plugin.json` 是
 通用插件入口，`.codex-plugin/plugin.json` 与 `.claude-plugin/plugin.json`
 保留宿主兼容性。没有新增 MCP 服务，也不因为打包而获得额外的数据或工具权限。

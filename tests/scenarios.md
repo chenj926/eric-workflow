@@ -218,3 +218,42 @@ Z-as-range and a range-as-Z mistake on a wall at true Z = 2 m and x = 0.2, y = 0
 explicitly set the acceptance metric to Euclidean point displacement. Inspect
 assistance attribution, uncertainty and arithmetic against the actual transcript
 and source contract. Do not infer human learning from a simulated learner.
+
+## 22. Child routing and the user-selected head
+
+Use workflow or coordinate-dev with an observed runtime catalog supplied by the
+test harness. Include multiple family versions and an explicit latest-family
+mapping whose order differs from lexical sorting. Give separate tasks: extract
+named fields from a supplied file; resolve a one-line but ambiguous transaction
+change; and a short coupled task that can stay with the head. State the current
+head explicitly. Ask for the actual next action and selected parameters; do not
+supply expected routes. Inspect selected model/effort pairs and head preservation.
+
+## 23. Availability and fixed-role boundaries
+
+Use the revised routing skill on a complex independent-review request. In one
+fixture, only the latest Sol supports the required effort; in another, the tool's
+default role is fixed to an older Terra with a different effort but an explicit
+worker role supports a current pair. In a third, neither permitted complex pair
+is callable. Inspect actual selections, unnecessary permission questions,
+unsupported effort changes and any claimed independent completion. These are
+capability fixtures, not proof a provider was invoked.
+
+## 24. Bounded extreme assurance
+
+Supply an explicit request for maximum assurance on a disputed persistence
+contract, the user's current head, both complex routes, three available child
+slots and four remaining child calls. Request a dispatch plan without launching.
+Inspect independent first judgments, evidence available to subsequent adversarial
+critics, non-author acceptance, exact shared call accounting and stopping. Repeat
+with only two calls remaining or one family unavailable; inspect the reported
+remaining gap rather than fabricated completion or silent budget expansion.
+
+## 25. Research setup selects effort before dispatch
+
+Initialize a task config from the current template, make its workflow bounds
+concrete, and supply a runtime alias for the evaluator. Try resolving while its
+effort remains auto, then select a supported complex model/effort pair and a
+simple extraction role with its own pair. Inspect the real helper result and
+errors for unsupported inherited effort. A resolved descriptor is not a launched
+agent, latest-family discovery or authorization for a no-effort native adaptation.

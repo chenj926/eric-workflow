@@ -16,8 +16,12 @@ A single Codex session may retain architecture and integration while a worker
 implements a bounded component or writes tests in disjoint files. A fresh
 non-author evaluator inspects the integrated result. Do not dispatch one worker
 per skill, assign overlapping source/docstring files, or count the worker's own
-review as independent acceptance. The host/user routing policy chooses actual
-models; do not encode vendor names or model tiers into reusable contracts.
+review as independent acceptance. The head stays the user's selected agent.
+The simplest direct children use latest Luna/max; complex children use latest
+Terra/max or latest Sol/xhigh. Resolve and record actual supported pairs instead
+of freezing version IDs. Extreme assurance may use both, then bounded adversarial
+checks; keep their calls inside the current task budget and preserve non-author
+acceptance. A small coupled change can remain with its current owner.
 
 In an existing Codex/Claude/Gemini team, enter the user's assigned developer role
 and report at their chosen location. Peer sessions remain peers; an internal

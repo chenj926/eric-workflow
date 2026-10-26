@@ -30,6 +30,23 @@ If the assignment or communication path is missing and affects the work, recover
 it from current instructions or ask for only the essential missing detail. Do
 not silently appoint a coordinator, reassign a peer, or substitute a provider.
 
+## Choose child models without changing the head
+
+The head stays the agent/model the user selected for this session. For authorized
+children, use the latest available Luna at max only for the simplest, direct
+tasks; use latest Terra at max or latest Sol at xhigh for complex work. Terra and
+Sol are interchangeable options at that level: select by task fit and observed
+availability, not a mandatory escalation ladder. A short dependent task may stay
+with the head instead of creating a child.
+
+For extreme assurance, use both families in independent contexts, then bounded
+adversarial checks of their claims. This is conditional, not the default for all
+complex work. Read [model routing and adversarial review](references/model-routing.md)
+when selecting actual model/effort pairs or arranging that mode. Resolve current
+versions from the host's observed catalog, record the chosen pair, and never
+silently reduce max/xhigh or switch the user's head. Unavailable independent
+capabilities remain a reported gap.
+
 ## Bound work and hand it off
 
 Delegate a subtask only when it has a clear outcome, bounded ownership and a
@@ -49,8 +66,8 @@ A useful handoff identifies:
 - deliverable, recipient and canonical record;
 - checks and evidence expected, including real components versus substitutes;
 - a stop condition and whether further delegation is prohibited;
-- for internal Codex workers, the model/reasoning route required by the active
-  `AGENTS.md`, configuration and available tools.
+- for internal workers, the observed model/effort pair, why that task needs it,
+  and the available dispatch mechanism, within current user/host authority.
 
 Do not allocate one worker per skill or let children recursively dispatch unless
 orchestration was explicitly assigned. Do not assume that an unsupported CLI,

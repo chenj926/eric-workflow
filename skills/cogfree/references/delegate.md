@@ -11,6 +11,10 @@ when it is not already delegated. Distinguish a prepared brief from one actually
 delivered through an available authorized channel. Preserve known
 negative evidence without supplying a desired review conclusion. Tell workers
 they share the codebase and must preserve others' changes. Resolve overlapping
-ownership before concurrent edits. Follow host/user routing when execution is
-actually authorized. Preparing a brief does not itself launch workers or permit
+ownership before concurrent edits. For an authorized child, keep the user's
+head unchanged: simplest direct work uses latest Luna/max; complex work uses
+latest Terra/max or Sol/xhigh; extreme assurance may use both independently and
+then bounded adversarial checks. Record the actual supported model/effort pair
+from current host evidence, without silently lowering effort. Preparing a brief
+does not itself launch workers or permit
 recursive delegation. Short dependent work can stay with its current owner.

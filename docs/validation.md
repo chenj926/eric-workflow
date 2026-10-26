@@ -19,7 +19,8 @@ replacement that removes stale files while preserving unselected siblings.
 Antigravity installer tests run the real CLI and shared installer, checking its
 host-specific manifest, intact references, replacement and failure preflight.
 Research-helper tests exercise configuration parsing, independent-review
-invariants, bounded iterations/calls, role inheritance and observed-host resolution.
+invariants, bounded iterations/calls, role inheritance, rejection of unresolved
+effort and supported model/effort pair resolution against declared host data.
 They do not establish model availability, a running scheduler, atomic
 rollback after disk failure or safety against concurrent filesystem mutation.
 
@@ -122,6 +123,18 @@ Acceptance checks:
   only after their ownership and contents are checked against the previous release
   and the new installation is verified. The generic --replace installer does not
   automatically prune retired names.
+- Child routing preserves the user's selected head. Only simplest direct tasks
+  use latest Luna/max; complex work selects latest Terra/max or Sol/xhigh without
+  requiring one to fail first. Current availability resolves concrete versions;
+  a fixed older worker role does not satisfy a different requested pair.
+- Extreme assurance uses independent judgments before bounded adversarial checks
+  of actual evidence. Calls share the current allowance, no child silently spawns
+  more agents, and agreement alone is not acceptance. Missing families, effort
+  controls or required independent review remain visible gaps.
+- A default research config cannot resolve while a selected role's effort is auto.
+  Setting a model alone must not silently reduce effort or inherit an unsupported
+  effort from another family. The helper validates declarations; behavioral
+  checks assess route selection, and neither proves comparative model quality.
 
 The cases check decisions, not wording or heading counts. Scenario success does
 not establish lower token cost, faster delivery or fewer production defects.

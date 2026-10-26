@@ -7,10 +7,10 @@ CLI:
 
 ``init`` creates a default template and refuses to overwrite. ``validate`` checks
 the portable v1 contract, including cross-field invariants. ``resolve`` requires
-concrete workflow bounds and host-supplied capability evidence, resolves exact
-aliases to pinned model IDs, and prints a JSON descriptor. It never launches an
-agent, guesses which model an alias means, or silently substitutes unsupported
-settings.
+concrete workflow bounds, selected-role efforts, and host-supplied capability
+evidence, resolves exact aliases to pinned model IDs, and prints a JSON
+descriptor. It never launches an agent, guesses which model an alias means, or
+silently substitutes unsupported settings.
 
 Python API:
     load_json(path) -> object
@@ -393,6 +393,12 @@ def resolve_config(
                 f"model {requested_model!r} for role {role!r} is unavailable; provide an exact runtime alias or concrete model id"
             )
         effort_value = effective["reasoning_effort"]
+        if effort_value == "auto":
+            raise ConfigError(
+                f"agents.profiles.{role}.reasoning_effort is 'auto'; "
+                "select a concrete supported effort, or null only for an explicitly "
+                "authorized native no-control adaptation, before resolving"
+            )
         effort = None if effort_value is None else _string(
             effort_value, f"agents.profiles.{role}.reasoning_effort"
         )

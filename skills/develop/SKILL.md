@@ -27,6 +27,13 @@ its children return to that peer for inspection and integration. Keep the user's
 peer assignments, review ownership and communication location intact. If that
 skill is unavailable, use the mode guidance below without inventing runtime tools.
 
+Keep the head model the user selected. Route only the simplest direct child work
+to latest Luna/max; use latest Terra/max or latest Sol/xhigh for complex children,
+including subtle independent review. Either complex route is permitted. Extreme
+assurance may use both independently, then bounded adversarial checks, within the
+same task budget. Resolve each model/effort pair from observed host capabilities;
+the method does not change peer roles or silently lower unsupported effort.
+
 For substantial work, keep a compact task contract: expected behavior, architecture
 boundaries and reasons, important assumptions, required unit/integration evidence,
 remaining external checks, ownership and acceptance. Reuse a current research

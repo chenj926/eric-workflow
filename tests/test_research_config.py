@@ -50,13 +50,15 @@ def temp_directory() -> WorkspaceTemporaryDirectory:
 
 
 def ready_config() -> dict[str, Any]:
-    # This fixture intentionally remains dynamic so tests can inject invalid JSON values.
+    # Generic tests use an explicit effort; the actual template remains unresolved.
+    # This fixture stays dynamic so tests can inject invalid JSON values.
     config = copy.deepcopy(cast(dict[str, Any], workflow_config.DEFAULT_CONFIG))
     config["workflow"].update(
         max_iterations=8,
         max_agent_calls=11,
         acceptance_criteria=["all required checks pass", "reviewer confirms evidence"],
     )
+    config["agents"]["profiles"]["evaluate"]["reasoning_effort"] = "high"
     return config
 
 
@@ -70,6 +72,29 @@ def runtime_descriptor() -> dict[str, Any]:
         "aliases": {
             "latest_available_sol": "sol-v2",
             "recommended_evaluator": "sol-v2",
+        },
+        "capabilities": {
+            "fresh_context": True,
+            "independent_agents": True,
+            "max_concurrent_agents": 3,
+            "max_delegation_depth": 1,
+        },
+    }
+
+
+def routing_runtime_descriptor() -> dict[str, Any]:
+    # Invented IDs and catalog evidence exercise routing without asserting availability.
+    return {
+        "host": "fictional-routing-test-host",
+        "models": [
+            {"id": "fictional-simple-alpha", "reasoning_efforts": ["max"]},
+            {"id": "fictional-complex-beta", "reasoning_efforts": ["max"]},
+            {"id": "fictional-complex-gamma", "reasoning_efforts": ["xhigh"]},
+        ],
+        "aliases": {
+            "latest_luna": "fictional-simple-alpha",
+            "latest_terra": "fictional-complex-beta",
+            "latest_sol": "fictional-complex-gamma",
         },
         "capabilities": {
             "fresh_context": True,
@@ -138,6 +163,7 @@ class ConfigValidationTests(unittest.TestCase):
     def test_default_template_validates_with_auto_fields(self):
         template = workflow_config.load_json(workflow_config.DEFAULT_CONFIG_PATH)
         self.assertEqual(template, workflow_config.DEFAULT_CONFIG)
+        self.assertEqual(template["agents"]["profiles"]["evaluate"]["reasoning_effort"], "auto")
         workflow_config.validate_config(workflow_config.DEFAULT_CONFIG)
 
     def test_rejects_unknown_keys_and_boolean_in_integer_fields(self):
@@ -207,6 +233,63 @@ class ConfigValidationTests(unittest.TestCase):
 
 
 class ConfigResolutionTests(unittest.TestCase):
+    def test_default_effort_must_be_selected_before_dispatch(self):
+        config = copy.deepcopy(cast(dict[str, Any], workflow_config.DEFAULT_CONFIG))
+        config["workflow"].update(
+            max_iterations=8,
+            max_agent_calls=11,
+            acceptance_criteria=["review evidence"],
+        )
+        workflow_config.validate_config(config)
+        runtime = runtime_descriptor()
+        # Even an advertised string named auto cannot turn the sentinel into an effort.
+        runtime["models"][0]["reasoning_efforts"].append("auto")
+        with self.assertRaisesRegex(
+            workflow_config.ConfigError, r"agents\.profiles\.evaluate\.reasoning_effort is 'auto'.*concrete"
+        ):
+            workflow_config.resolve_config(config, runtime)
+
+    def test_selected_profile_effort_must_be_selected_before_dispatch(self):
+        config = ready_config()
+        config["agents"]["profiles"]["explore"] = {"reasoning_effort": "auto"}
+        runtime = runtime_descriptor()
+        runtime["models"][0]["reasoning_efforts"].append("auto")
+        self.assertEqual(
+            list(output_object(workflow_config.resolve_config(config, runtime), "resolution", "roles")),
+            ["evaluate"],
+        )
+        with self.assertRaisesRegex(
+            workflow_config.ConfigError, r"agents\.profiles\.explore\.reasoning_effort is 'auto'"
+        ):
+            workflow_config.resolve_config(config, runtime, ["explore"])
+
+    def test_complex_profiles_resolve_either_supported_family_and_effort(self):
+        for alias, effort, expected in (
+            ("latest_terra", "max", "fictional-complex-beta"),
+            ("latest_sol", "xhigh", "fictional-complex-gamma"),
+        ):
+            with self.subTest(alias=alias, effort=effort):
+                config = ready_config()
+                config["agents"]["profiles"]["evaluate"].update(model=alias, reasoning_effort=effort)
+                output = workflow_config.resolve_config(config, routing_runtime_descriptor())
+                profile = output_object(output, "resolution", "roles", "evaluate", "resolved_profile")
+                self.assertEqual((profile["model"], profile["reasoning_effort"]), (expected, effort))
+
+    def test_simple_role_selects_its_own_pair_instead_of_inheriting_sol_effort(self):
+        config = ready_config()
+        config["agents"]["profiles"]["evaluate"].update(model="latest_sol", reasoning_effort="xhigh")
+        config["agents"]["profiles"]["explore"] = {"model": "latest_luna", "reasoning_effort": "max"}
+        runtime = routing_runtime_descriptor()
+        output = workflow_config.resolve_config(config, runtime, ["explore"])
+        profile = output_object(output, "resolution", "roles", "explore", "resolved_profile")
+        self.assertEqual(
+            (profile["model"], profile["reasoning_effort"]), ("fictional-simple-alpha", "max")
+        )
+
+        del config["agents"]["profiles"]["explore"]["reasoning_effort"]
+        with self.assertRaisesRegex(workflow_config.ConfigError, "xhigh.*unsupported.*fictional-simple-alpha"):
+            workflow_config.resolve_config(config, runtime, ["explore"])
+
     def test_resolves_exact_alias_and_field_by_field_inheritance(self):
         config = ready_config()
         config["agents"]["profiles"]["explore"] = {

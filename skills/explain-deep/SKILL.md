@@ -139,6 +139,10 @@ available, give a fresh evaluator the sources and the user's purpose first, then
 the explanation and questions, and ask for factual errors, misleading
 simplifications or analogies, missing steps and questions that fail to
 discriminate. Report whether a check was independent or a self-check.
+Keep the user's head unchanged. Only the simplest direct extraction belongs to
+latest Luna/max; complex evaluation uses latest Terra/max or Sol/xhigh, resolved
+from actual host capabilities. Extreme assurance may use both independently and
+bounded adversarial checks; it is not routine overhead for every explanation.
 
 For understanding: seek converging evidence from different question types when
 the user wants practice, for example prediction and transfer. One right answer

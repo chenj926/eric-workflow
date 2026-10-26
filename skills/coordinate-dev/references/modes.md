@@ -20,10 +20,12 @@ both deliverables and rechecks their interaction. If policy requires independent
 review, a non-author reviews the integrated candidate; worker self-review and
 the primary's inspection do not replace that gate.
 
-The primary selects the actual worker model and reasoning effort from current
-project policy and available tools. State the parent/recipient and chosen route
-in the handoff. Never hard-code a changing model default into this skill or infer
-that a particular CLI or agent API is available.
+The head remains the user's selected agent. For children, use latest Luna/max
+only for the simplest direct work, or latest Terra/max or Sol/xhigh for complex
+work. Extreme assurance may use both independently, then adversarial checks.
+Read [model routing](model-routing.md) for concrete selection and limits. State
+the parent/recipient and actual resolved pair in the handoff; do not freeze a
+changing version or assume a particular CLI or agent API is available.
 
 ## User-assigned peer hosts
 
@@ -64,7 +66,8 @@ Read-only paths:
 Dependencies, interface and ownership transfers:
 Expected output and canonical return location:
 Validation commands, environment and evidence boundary:
-Model/reasoning route from active policy and tool capability:
+Task difficulty / resolved model and effort / capability source:
+Shared call allowance and current head (unchanged):
 Stop condition / further delegation allowed?:
 Acceptance owner and remaining independent gates:
 ```

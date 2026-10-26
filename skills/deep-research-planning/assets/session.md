@@ -14,7 +14,9 @@ Use sections when applicable. Never fill unknown evidence with a claimed success
 | Field | Value | Source: user / existing / inferred / default | Reason |
 | --- | --- | --- | --- |
 
-- Config path; runtime observations and source/date; pinned profiles:
+- Config path; primary's chosen model; runtime observations and source/date;
+  selected role model/effort pairs, aliases, and pinned concrete profiles:
+- Any explicitly authorized native adaptation and its host evidence:
 - Changes requested by later prompts and their impact:
 - Shared limits; attempted / valid iterations; agent calls used / reserved:
 - Current tasks, dependencies, owners, logical depth, and remaining allowance:
@@ -24,7 +26,8 @@ Use sections when applicable. Never fill unknown evidence with a claimed success
 - Attempt number and question; expected observation:
 - Tasks, selected role or local owner, and why:
 - Actual work and source/artifact pointers:
-- Independent evaluator: identity/session, fresh context, initial criteria:
+- Independent non-author evaluator: identity/session, fresh context, initial criteria:
+- If used, independent second context and adversarial tasks, reservations, and evidence:
 - Reviewed result version; findings, negative evidence, and limitations:
 - Verification actually performed; disposition of material objections:
 - Diff in evidence, assumptions, decisions, or artifacts; relation to goal:

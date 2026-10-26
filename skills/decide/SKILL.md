@@ -94,6 +94,13 @@ for collaboration or appoint yourself to that role. Internal worker dispatch
 follows the user's routing and task authority; peer-host assignments remain
 unchanged. Ask only for a missing choice that actually blocks the dependent work.
 
+For child selection, retain the user's head. The simplest direct tasks use latest
+available Luna/max; complex tasks use latest Terra/max or latest Sol/xhigh as
+interchangeable options. Choose both plus bounded adversarial subagents only when
+extreme assurance is warranted. Pin actual supported model/effort pairs from the
+host catalog, preserve shared budgets, and never confuse choosing a route with
+permission to launch or replace an assigned peer.
+
 During deep research, its configured primary owns iteration and shared-call
 accounting. This skill helps choose the next branch inside that workflow; it does
 not create another scheduler. After research, hand its accepted design, remaining

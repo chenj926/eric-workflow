@@ -19,7 +19,7 @@
     "profiles": {
       "evaluate": {
         "model": "recommended_evaluator",
-        "reasoning_effort": "high",
+        "reasoning_effort": "auto",
         "local_max_iterations": 2
       },
       "explore": {},
