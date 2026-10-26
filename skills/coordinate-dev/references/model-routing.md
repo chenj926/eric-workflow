@@ -4,7 +4,15 @@ This policy selects children. It does not change the user's current head model,
 their assigned peer hosts, or who has final acceptance authority. A later explicit
 user assignment takes precedence; tools and permissions still bound execution.
 
-## Route by the actual work
+## Apply the default route automatically
+
+The primary selects from these defaults; the user does not need to specify or
+confirm a pair for every child. Within explicit user constraints, a one-dispatch
+override takes precedence over a task profile, which takes precedence over this
+table. The primary may revise its inferred model/effort choice for later work
+as task complexity or evidence changes. Keep an override local to that dispatch
+unless the task defaults are deliberately updated. Record consequential changes
+and their reason in the existing handoff, without creating an approval ritual.
 
 | Work | Child route | Examples |
 | --- | --- | --- |
@@ -25,7 +33,8 @@ ordinary complex tasks. Do not launch both merely because both are installed.
    strings, invent a `latest` API ID, or treat an old documentation example as
    current discovery. If several versions exist and their order is unknown,
    resolve that uncertainty before claiming a latest selection.
-2. Set the concrete model and effort together: Luna/max, Terra/max, Sol/xhigh.
+2. Resolve the concrete model and effort together, normally Luna/max, Terra/max,
+   or Sol/xhigh; apply any supported task or dispatch override within user constraints.
    Record their source and date in the existing task brief. Do not inherit an
    evaluator's xhigh into a Luna task or retain high from an old template.
 3. Use a dispatch interface that actually supports both parameters. A fixed
@@ -39,8 +48,10 @@ ordinary complex tasks. Do not launch both merely because both are installed.
    useful, preserving any unmet independent-review gate. Ask only for a missing
    choice needed for the remaining work.
 
-Pin the selected pair for that child run. Re-resolve on a new assignment, a real
-catalog change or a dispatch failure, not before every tool call. Child task
+Pin the selected pair for that child invocation. Re-resolve when the next
+dispatch changes, a real catalog change occurs or dispatch fails, not before
+every tool call. A new choice cannot change an already-running child; replacing
+it requires a new call within the same budget. Child task
 profiles do not configure the head; never change global model settings to apply
 this policy. Claude/Gemini peers can use these routes only if their real tools
 expose them. Otherwise report the limitation and honor an already approved native

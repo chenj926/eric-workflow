@@ -31,6 +31,8 @@ judgment uses latest Terra/max or latest Sol/xhigh. For extreme assurance, both
 may judge independently before bounded adversarial subagents test material claims.
 Resolve actual supported pairs, keep all calls within the task budget, and do not
 equate a model change with independent acceptance or a broad review.
+Apply routing defaults automatically; a primary-selected override affects only
+that dispatch unless deliberately persisted, and must respect user constraints.
 
 ## Inspect the relevant contracts in one complete pass
 

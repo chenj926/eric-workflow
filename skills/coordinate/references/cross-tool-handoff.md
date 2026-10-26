@@ -15,6 +15,8 @@ Luna/max only for the simplest direct children, latest Terra/max or Sol/xhigh fo
 complex ones, and both plus bounded adversarial children only for extreme
 assurance. Resolve actual IDs from available host evidence and pin each effort
 with its model; do not lower unsupported effort silently or alter peer roles.
+Apply defaults automatically. The primary may override a later dispatch within
+user constraints; a one-call override leaves task defaults intact.
 Do not allocate a worker per skill or parallelize overlapping edits.
 
 A non-author evaluator checks the combined artifact when independent evaluation

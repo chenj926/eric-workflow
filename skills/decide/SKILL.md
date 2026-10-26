@@ -100,6 +100,9 @@ interchangeable options. Choose both plus bounded adversarial subagents only whe
 extreme assurance is warranted. Pin actual supported model/effort pairs from the
 host catalog, preserve shared budgets, and never confuse choosing a route with
 permission to launch or replace an assigned peer.
+Apply routing defaults automatically and adjust inferred choices when evidence
+changes. A one-dispatch override stays local to that call unless the task profile
+is deliberately updated; explicit user pins and constraints still apply.
 
 During deep research, its configured primary owns iteration and shared-call
 accounting. This skill helps choose the next branch inside that workflow; it does

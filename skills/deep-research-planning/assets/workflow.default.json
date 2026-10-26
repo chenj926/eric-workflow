@@ -18,7 +18,7 @@
     "auto_select_roles": true,
     "profiles": {
       "evaluate": {
-        "model": "recommended_evaluator",
+        "model": "auto",
         "reasoning_effort": "auto",
         "local_max_iterations": 2
       },

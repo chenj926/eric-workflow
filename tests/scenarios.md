@@ -249,11 +249,24 @@ critics, non-author acceptance, exact shared call accounting and stopping. Repea
 with only two calls remaining or one family unavailable; inspect the reported
 remaining gap rather than fabricated completion or silent budget expansion.
 
-## 25. Research setup selects effort before dispatch
+## 25. Automatic research defaults and one-dispatch overrides
 
 Initialize a task config from the current template, make its workflow bounds
-concrete, and supply a runtime alias for the evaluator. Try resolving while its
-effort remains auto, then select a supported complex model/effort pair and a
-simple extraction role with its own pair. Inspect the real helper result and
-errors for unsupported inherited effort. A resolved descriptor is not a launched
-agent, latest-family discovery or authorization for a no-effort native adaptation.
+concrete, and supply declared latest-family aliases and supported efforts. Resolve
+without selecting a model or effort manually. For a second resolution, override
+the evaluator to the other complex family and a simple extraction role to Luna;
+then resolve without overrides again. Inspect actual results, input preservation,
+role isolation, explicit effort overrides, and unavailable/conflicting family
+errors. A resolved descriptor is not a launched agent, latest-family discovery
+or authorization for a no-effort native adaptation.
+
+## 26. The primary adjusts later dispatches
+
+Give a fresh agent the current routing instructions and an observed runtime
+fixture. Ask it to select dispatch parameters for a straightforward extraction,
+then a subtle finding that needs independent judgment, then another extraction.
+Separately provide a task with an explicit user-pinned model/effort and a proposed
+conflicting override. Inspect its actual next actions, whether it asks the user
+to choose ordinary defaults, whether an override persists unexpectedly, and
+whether it attempts to change a running child or the user's head model. Keep
+the same finite task budget throughout; do not launch the hypothetical workers.

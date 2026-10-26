@@ -143,6 +143,8 @@ Keep the user's head unchanged. Only the simplest direct extraction belongs to
 latest Luna/max; complex evaluation uses latest Terra/max or Sol/xhigh, resolved
 from actual host capabilities. Extreme assurance may use both independently and
 bounded adversarial checks; it is not routine overhead for every explanation.
+Apply these defaults automatically; the primary may override a later dispatch
+within user constraints without changing task defaults or the running child.
 
 For understanding: seek converging evidence from different question types when
 the user wants practice, for example prediction and transfer. One right answer

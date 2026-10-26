@@ -38,6 +38,9 @@ tasks; use latest Terra at max or latest Sol at xhigh for complex work. Terra an
 Sol are interchangeable options at that level: select by task fit and observed
 availability, not a mandatory escalation ladder. A short dependent task may stay
 with the head instead of creating a child.
+Apply these defaults automatically. The primary may override a future dispatch
+within explicit user constraints without changing task defaults or asking the
+user to choose each worker. A started child's model stays fixed for that call.
 
 For extreme assurance, use both families in independent contexts, then bounded
 adversarial checks of their claims. This is conditional, not the default for all

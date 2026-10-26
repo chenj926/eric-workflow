@@ -22,6 +22,8 @@ Terra/max or latest Sol/xhigh. Resolve and record actual supported pairs instead
 of freezing version IDs. Extreme assurance may use both, then bounded adversarial
 checks; keep their calls inside the current task budget and preserve non-author
 acceptance. A small coupled change can remain with its current owner.
+Apply these defaults automatically; the primary may override a later dispatch
+within user constraints without changing the task defaults or the running child.
 
 In an existing Codex/Claude/Gemini team, enter the user's assigned developer role
 and report at their chosen location. Peer sessions remain peers; an internal

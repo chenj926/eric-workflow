@@ -3,19 +3,19 @@
 CLI:
     python config.py init PATH
     python config.py validate PATH
-    python config.py resolve PATH --runtime RUNTIME.json [--roles explore implement]
+    python config.py resolve PATH --runtime RUNTIME.json [--roles explore implement] [--overrides OVERRIDES.json]
 
 ``init`` creates a default template and refuses to overwrite. ``validate`` checks
 the portable v1 contract, including cross-field invariants. ``resolve`` requires
-concrete workflow bounds, selected-role efforts, and host-supplied capability
-evidence, resolves exact aliases to pinned model IDs, and prints a JSON
-descriptor. It never launches an agent, guesses which model an alias means, or
-silently substitutes unsupported settings.
+concrete workflow bounds and host-supplied capability evidence, resolves exact
+aliases and automatic family defaults to model IDs and efforts, and prints a
+JSON descriptor. It never launches an agent, guesses which model an alias means,
+or silently substitutes unsupported settings.
 
 Python API:
     load_json(path) -> object
     validate_config(config) -> None
-    resolve_config(config, runtime, roles=None) -> descriptor
+    resolve_config(config, runtime, roles=None, *, dispatch_overrides=None) -> descriptor
     init_config(path) -> None
 
 Resolution output has ``config``, ``runtime_evidence``, and ``resolution`` keys.
@@ -37,6 +37,8 @@ from typing import TypeAlias, TypedDict, cast
 ROLE_NAMES = ("evaluate", "explore", "implement", "reproduce")
 OPTIONAL_ROLE_NAMES = ("explore", "implement", "reproduce")
 PROFILE_KEYS = ("model", "reasoning_effort", "local_max_iterations")
+FAMILY_DEFAULT_EFFORTS = {"latest_luna": "max", "latest_terra": "max", "latest_sol": "xhigh"}
+COMPLEX_FAMILIES = ("latest_terra", "latest_sol")
 JsonObject: TypeAlias = dict[str, object]
 
 
@@ -164,6 +166,20 @@ def _string_mapping(value: object, path: str) -> dict[str, str]:
     return result
 
 
+def _validate_profile(value: object, path: str, *, required: set[str]) -> JsonObject:
+    profile = _object(value, path, required, set(PROFILE_KEYS))
+    for key, field_value in profile.items():
+        field_path = f"{path}.{key}"
+        if key == "model":
+            _string(field_value, field_path)
+        elif key == "reasoning_effort":
+            if field_value is not None:
+                _string(field_value, field_path)
+        elif key == "local_max_iterations":
+            _integer(field_value, field_path, 1)
+    return profile
+
+
 def validate_config(config: object) -> None:
     """Validate the v1 configuration structure and cross-field invariants."""
     root = _object(config, "config", {"version", "workflow", "agents"})
@@ -218,18 +234,9 @@ def validate_config(config: object) -> None:
     profiles = _object(agents["profiles"], "agents.profiles", set(ROLE_NAMES))
     for role in ROLE_NAMES:
         required_profile_fields: set[str] = set(PROFILE_KEYS) if role == "evaluate" else set()
-        profile = _object(
-            profiles[role], f"agents.profiles.{role}", required_profile_fields, set(PROFILE_KEYS)
+        _validate_profile(
+            profiles[role], f"agents.profiles.{role}", required=required_profile_fields
         )
-        for key, value in profile.items():
-            field_path = f"agents.profiles.{role}.{key}"
-            if key == "model":
-                _string(value, field_path)
-            elif key == "reasoning_effort":
-                if value is not None:
-                    _string(value, field_path)
-            elif key == "local_max_iterations":
-                _integer(value, field_path, 1)
 
     delegation = _object(
         agents["delegation"],
@@ -281,6 +288,17 @@ def _validate_runtime(
             raise ConfigError(f"runtime alias {alias!r} conflicts with a concrete model id")
         if target not in models:
             raise ConfigError(f"runtime alias {alias!r} points to unavailable model id {target!r}")
+    family_by_model: dict[str, str] = {}
+    for family in FAMILY_DEFAULT_EFFORTS:
+        target = aliases.get(family)
+        if target is not None:
+            previous_family = family_by_model.get(target)
+            if previous_family is not None:
+                raise ConfigError(
+                    f"conflicting family aliases {previous_family!r} and {family!r} identify "
+                    f"the same model {target!r}; canonical family aliases must map to distinct model IDs"
+                )
+            family_by_model[target] = family
 
     capabilities = _object(
         root["capabilities"],
@@ -326,10 +344,49 @@ def _runtime_ready_workflow(workflow: JsonObject) -> RuntimeWorkflow:
     }
 
 
+def _automatic_model(
+    role: str, models: dict[str, RuntimeModel], aliases: dict[str, str], effort_value: object
+) -> tuple[str, str]:
+    """Choose a declared supported complex pair, using family order only as a tie-break."""
+    has_complex_pair = False
+    for family in COMPLEX_FAMILIES:
+        model_id = aliases.get(family)
+        effort = FAMILY_DEFAULT_EFFORTS[family]
+        if model_id is not None and effort in models[model_id]["reasoning_efforts"]:
+            has_complex_pair = True
+            if effort_value in ("auto", None) or effort_value in models[model_id]["reasoning_efforts"]:
+                return model_id, effort
+    if has_complex_pair:
+        raise ConfigError(
+            f"reasoning effort {effort_value!r} for role {role!r} is unsupported by the available "
+            "automatic complex models; select a supported model and effort"
+        )
+    raise ConfigError(
+        f"automatic model for role {role!r} requires a supported latest_terra/max "
+        "or latest_sol/xhigh pair in runtime.aliases and runtime.models; neither pair is available"
+    )
+
+
+def _automatic_effort(requested_model: str, model_id: str, role: str, aliases: dict[str, str]) -> str:
+    """Infer the family effort from declared alias targets, never from an ID's spelling."""
+    for family, effort in FAMILY_DEFAULT_EFFORTS.items():
+        if aliases.get(family) == model_id:
+            return effort
+    raise ConfigError(
+        f"cannot determine the family for model {requested_model!r} in role {role!r}; "
+        "declare its concrete ID using a latest_luna, latest_terra, or latest_sol runtime alias, "
+        "or set a supported explicit reasoning effort"
+    )
+
+
 def resolve_config(
-    config: object, runtime: object, roles: list[str] | tuple[str, ...] | None = None
+    config: object,
+    runtime: object,
+    roles: list[str] | tuple[str, ...] | None = None,
+    *,
+    dispatch_overrides: object | None = None,
 ) -> JsonObject:
-    """Resolve selected config profiles against explicit runtime evidence."""
+    """Resolve selected profiles and optional role-local overrides against runtime evidence."""
     validate_config(config)
     config_root = _object(config, "config", {"version", "workflow", "agents"})
     workflow_config = _object(
@@ -377,14 +434,35 @@ def resolve_config(
     selected_roles = ["evaluate"]
     selected_roles.extend(role for role in required_roles if role != "evaluate")
     selected_roles.extend(role for role in selected_optional if role not in selected_roles)
+    raw_overrides = _object(
+        {} if dispatch_overrides is None else dispatch_overrides,
+        "dispatch_overrides",
+        set(),
+        set(ROLE_NAMES),
+    )
+    overrides: dict[str, JsonObject] = {}
+    for role, value in raw_overrides.items():
+        if role not in selected_roles:
+            raise ConfigError(f"dispatch override for role {role!r} is not selected")
+        profile = _validate_profile(value, f"dispatch_overrides.{role}", required=set())
+        overrides[role] = dict(profile)
     profiles = _object(agents["profiles"], "agents.profiles", set(ROLE_NAMES))
     base = _object(profiles["evaluate"], "agents.profiles.evaluate", set(PROFILE_KEYS))
     resolved_roles: dict[str, object] = {}
     for role in selected_roles:
         requested = _object(profiles[role], f"agents.profiles.{role}", set(), set(PROFILE_KEYS))
         effective = {**base, **requested}
+        override = overrides.get(role, {})
+        if "model" in override and "reasoning_effort" not in override:
+            # An invocation's model choice must not carry a different family's inherited effort.
+            effective["reasoning_effort"] = "auto"
+        effective.update(override)
         requested_model = _string(effective["model"], f"agents.profiles.{role}.model")
-        if requested_model in models:
+        effort_value = effective["reasoning_effort"]
+        automatic_model_effort: str | None = None
+        if requested_model == "auto":
+            model_id, automatic_model_effort = _automatic_model(role, models, aliases, effort_value)
+        elif requested_model in models:
             model_id = requested_model
         elif requested_model in aliases:
             model_id = aliases[requested_model]
@@ -392,21 +470,19 @@ def resolve_config(
             raise ConfigError(
                 f"model {requested_model!r} for role {role!r} is unavailable; provide an exact runtime alias or concrete model id"
             )
-        effort_value = effective["reasoning_effort"]
         if effort_value == "auto":
-            raise ConfigError(
-                f"agents.profiles.{role}.reasoning_effort is 'auto'; "
-                "select a concrete supported effort, or null only for an explicitly "
-                "authorized native no-control adaptation, before resolving"
+            effort: str | None = automatic_model_effort or _automatic_effort(
+                requested_model, model_id, role, aliases
             )
-        effort = None if effort_value is None else _string(
-            effort_value, f"agents.profiles.{role}.reasoning_effort"
-        )
+        else:
+            effort = None if effort_value is None else _string(
+                effort_value, f"agents.profiles.{role}.reasoning_effort"
+            )
         if effort is not None and effort not in models[model_id]["reasoning_efforts"]:
             raise ConfigError(
                 f"reasoning effort {effort!r} for role {role!r} is unsupported by runtime model {model_id!r}"
             )
-        resolved_profile: JsonObject = {**effective, "model": model_id}
+        resolved_profile: JsonObject = {**effective, "model": model_id, "reasoning_effort": effort}
         resolved_roles[role] = {
             "requested_profile": dict(requested),
             "effective_profile": effective,
@@ -444,6 +520,7 @@ def resolve_config(
         "runtime_evidence": runtime_root,
         "resolution": {
             "workflow": workflow,
+            "dispatch_overrides": overrides,
             "roles": resolved_roles,
             "delegation": {
                 "shared_task_budget": delegation["shared_task_budget"],
@@ -484,6 +561,7 @@ def main(argv: list[str] | None = None) -> int:
     resolve_parser.add_argument("path")
     resolve_parser.add_argument("--runtime", required=True, help="JSON runtime descriptor path")
     resolve_parser.add_argument("--roles", nargs="+", choices=OPTIONAL_ROLE_NAMES)
+    resolve_parser.add_argument("--overrides", help="JSON role-profile overrides for this resolution")
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
@@ -496,7 +574,10 @@ def main(argv: list[str] | None = None) -> int:
             print("valid")
             return 0
         runtime = load_json(args.runtime)
-        output = resolve_config(config, runtime, args.roles)
+        dispatch_overrides = load_json(args.overrides) if args.overrides is not None else None
+        if args.overrides is not None and dispatch_overrides is None:
+            raise ConfigError("dispatch_overrides must be an object")
+        output = resolve_config(config, runtime, args.roles, dispatch_overrides=dispatch_overrides)
         json.dump(output, sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write("\n")
         return 0

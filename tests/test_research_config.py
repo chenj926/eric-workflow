@@ -50,7 +50,7 @@ def temp_directory() -> WorkspaceTemporaryDirectory:
 
 
 def ready_config() -> dict[str, Any]:
-    # Generic tests use an explicit effort; the actual template remains unresolved.
+    # Generic tests retain a legacy explicit profile against a small runtime.
     # This fixture stays dynamic so tests can inject invalid JSON values.
     config = copy.deepcopy(cast(dict[str, Any], workflow_config.DEFAULT_CONFIG))
     config["workflow"].update(
@@ -58,7 +58,15 @@ def ready_config() -> dict[str, Any]:
         max_agent_calls=11,
         acceptance_criteria=["all required checks pass", "reviewer confirms evidence"],
     )
-    config["agents"]["profiles"]["evaluate"]["reasoning_effort"] = "high"
+    config["agents"]["profiles"]["evaluate"].update(
+        model="recommended_evaluator", reasoning_effort="high"
+    )
+    return config
+
+
+def automatic_config() -> dict[str, Any]:
+    config = ready_config()
+    config["agents"]["profiles"]["evaluate"].update(model="auto", reasoning_effort="auto")
     return config
 
 
@@ -163,6 +171,7 @@ class ConfigValidationTests(unittest.TestCase):
     def test_default_template_validates_with_auto_fields(self):
         template = workflow_config.load_json(workflow_config.DEFAULT_CONFIG_PATH)
         self.assertEqual(template, workflow_config.DEFAULT_CONFIG)
+        self.assertEqual(template["agents"]["profiles"]["evaluate"]["model"], "auto")
         self.assertEqual(template["agents"]["profiles"]["evaluate"]["reasoning_effort"], "auto")
         workflow_config.validate_config(workflow_config.DEFAULT_CONFIG)
 
@@ -233,35 +242,177 @@ class ConfigValidationTests(unittest.TestCase):
 
 
 class ConfigResolutionTests(unittest.TestCase):
-    def test_default_effort_must_be_selected_before_dispatch(self):
-        config = copy.deepcopy(cast(dict[str, Any], workflow_config.DEFAULT_CONFIG))
-        config["workflow"].update(
-            max_iterations=8,
-            max_agent_calls=11,
-            acceptance_criteria=["review evidence"],
-        )
-        workflow_config.validate_config(config)
-        runtime = runtime_descriptor()
-        # Even an advertised string named auto cannot turn the sentinel into an effort.
-        runtime["models"][0]["reasoning_efforts"].append("auto")
-        with self.assertRaisesRegex(
-            workflow_config.ConfigError, r"agents\.profiles\.evaluate\.reasoning_effort is 'auto'.*concrete"
-        ):
+    def test_automatic_complex_default_prefers_supported_terra_then_sol(self):
+        config = automatic_config()
+        runtime = routing_runtime_descriptor()
+        output = workflow_config.resolve_config(config, runtime)
+        profile = output_object(output, "resolution", "roles", "evaluate", "resolved_profile")
+        self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-complex-beta", "max"))
+
+        runtime["models"][1]["reasoning_efforts"] = ["high", "auto"]
+        output = workflow_config.resolve_config(config, runtime)
+        profile = output_object(output, "resolution", "roles", "evaluate", "resolved_profile")
+        self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-complex-gamma", "xhigh"))
+
+        del runtime["aliases"]["latest_terra"]
+        output = workflow_config.resolve_config(config, runtime)
+        self.assertEqual(output_value(output, "resolution", "roles", "evaluate", "resolved_profile", "model"), "fictional-complex-gamma")
+
+        runtime["models"][2]["reasoning_efforts"] = ["high"]
+        with self.assertRaisesRegex(workflow_config.ConfigError, "latest_terra/max.*latest_sol/xhigh.*neither"):
             workflow_config.resolve_config(config, runtime)
 
-    def test_selected_profile_effort_must_be_selected_before_dispatch(self):
-        config = ready_config()
-        config["agents"]["profiles"]["explore"] = {"reasoning_effort": "auto"}
-        runtime = runtime_descriptor()
-        runtime["models"][0]["reasoning_efforts"].append("auto")
-        self.assertEqual(
-            list(output_object(workflow_config.resolve_config(config, runtime), "resolution", "roles")),
-            ["evaluate"],
-        )
-        with self.assertRaisesRegex(
-            workflow_config.ConfigError, r"agents\.profiles\.explore\.reasoning_effort is 'auto'"
+    def test_auto_effort_uses_declared_family_for_aliases_and_concrete_ids(self):
+        for alias, model_id, effort in (
+            ("latest_luna", "fictional-simple-alpha", "max"),
+            ("latest_terra", "fictional-complex-beta", "max"),
+            ("latest_sol", "fictional-complex-gamma", "xhigh"),
         ):
-            workflow_config.resolve_config(config, runtime, ["explore"])
+            for model in (alias, model_id):
+                with self.subTest(model=model):
+                    config = automatic_config()
+                    config["agents"]["profiles"]["evaluate"]["model"] = model
+                    output = workflow_config.resolve_config(config, routing_runtime_descriptor())
+                    profile = output_object(output, "resolution", "roles", "evaluate", "resolved_profile")
+                    self.assertEqual((profile["model"], profile["reasoning_effort"]), (model_id, effort))
+
+        config = automatic_config()
+        config["agents"]["profiles"]["evaluate"]["model"] = "recommended_evaluator"
+        runtime = routing_runtime_descriptor()
+        runtime["aliases"]["recommended_evaluator"] = "fictional-complex-gamma"
+        profile = output_object(
+            workflow_config.resolve_config(config, runtime),
+            "resolution", "roles", "evaluate", "resolved_profile",
+        )
+        self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-complex-gamma", "xhigh"))
+
+    def test_auto_effort_fails_for_unknown_or_unsupported_family(self):
+        config = automatic_config()
+        runtime = routing_runtime_descriptor()
+        config["agents"]["profiles"]["evaluate"]["model"] = "fictional-simple-alpha"
+        del runtime["aliases"]["latest_luna"]
+        with self.assertRaisesRegex(workflow_config.ConfigError, "cannot determine the family.*explicit reasoning effort"):
+            workflow_config.resolve_config(config, runtime)
+
+        # A model ID that happens to look like an alias does not declare a family.
+        runtime["models"][0]["id"] = "latest_luna"
+        config["agents"]["profiles"]["evaluate"]["model"] = "latest_luna"
+        with self.assertRaisesRegex(workflow_config.ConfigError, "cannot determine the family"):
+            workflow_config.resolve_config(config, runtime)
+
+        runtime = routing_runtime_descriptor()
+        runtime["models"][2]["reasoning_efforts"] = ["high"]
+        config["agents"]["profiles"]["evaluate"]["model"] = "latest_sol"
+        with self.assertRaisesRegex(workflow_config.ConfigError, "xhigh.*unsupported.*fictional-complex-gamma"):
+            workflow_config.resolve_config(config, runtime)
+
+    def test_runtime_rejects_canonical_family_aliases_targeting_the_same_model(self):
+        for first, second in (
+            ("latest_luna", "latest_terra"),
+            ("latest_luna", "latest_sol"),
+            ("latest_terra", "latest_sol"),
+        ):
+            runtime = routing_runtime_descriptor()
+            model_id = runtime["aliases"][first]
+            runtime["aliases"][second] = model_id
+            # Exercise auto model selection as well as both alias and concrete-ID
+            # requests. Luna and Terra remain conflicting even though both use max.
+            for model in ("auto", first, second, model_id):
+                with self.subTest(first=first, second=second, model=model):
+                    config = automatic_config()
+                    config["agents"]["profiles"]["evaluate"]["model"] = model
+                    with self.assertRaisesRegex(
+                        workflow_config.ConfigError,
+                        f"conflicting family aliases.*{first}.*{second}.*same model.*distinct model IDs",
+                    ):
+                        workflow_config.resolve_config(config, runtime)
+
+    def test_noncanonical_alias_can_share_a_canonical_family_target(self):
+        runtime = routing_runtime_descriptor()
+        runtime["aliases"]["recommended_evaluator"] = runtime["aliases"]["latest_terra"]
+        config = automatic_config()
+        for model in ("auto", "latest_terra", "recommended_evaluator", "fictional-complex-beta"):
+            with self.subTest(model=model):
+                config["agents"]["profiles"]["evaluate"]["model"] = model
+                output = workflow_config.resolve_config(config, runtime)
+                profile = output_object(output, "resolution", "roles", "evaluate", "resolved_profile")
+                self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-complex-beta", "max"))
+
+    def test_selected_simple_profile_inherits_automatic_effort(self):
+        config = automatic_config()
+        config["agents"]["profiles"]["explore"] = {"model": "latest_luna"}
+        output = workflow_config.resolve_config(config, routing_runtime_descriptor(), ["explore"])
+        profile = output_object(output, "resolution", "roles", "explore", "resolved_profile")
+        self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-simple-alpha", "max"))
+
+    def test_dispatch_model_override_is_role_local_and_reverts_on_next_resolution(self):
+        config = ready_config()
+        config["agents"]["profiles"]["evaluate"].update(model="latest_sol", reasoning_effort="xhigh")
+        runtime = routing_runtime_descriptor()
+        overrides = {"explore": {"model": "latest_luna"}}
+        before = copy.deepcopy((config, runtime, overrides))
+        output = workflow_config.resolve_config(config, runtime, ["explore"], dispatch_overrides=overrides)
+        profile = output_object(output, "resolution", "roles", "explore", "resolved_profile")
+        self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-simple-alpha", "max"))
+        self.assertEqual(output_value(output, "resolution", "dispatch_overrides"), overrides)
+        self.assertEqual((config, runtime, overrides), before)
+
+        output = workflow_config.resolve_config(config, runtime, ["explore"])
+        profile = output_object(output, "resolution", "roles", "explore", "resolved_profile")
+        self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-complex-gamma", "xhigh"))
+        self.assertEqual(output_value(output, "resolution", "dispatch_overrides"), {})
+
+        output = workflow_config.resolve_config(
+            config, runtime, ["explore"], dispatch_overrides={"evaluate": {"model": "latest_luna"}}
+        )
+        self.assertEqual(output_value(output, "resolution", "roles", "evaluate", "resolved_profile", "model"), "fictional-simple-alpha")
+        self.assertEqual(output_value(output, "resolution", "roles", "explore", "resolved_profile", "model"), "fictional-complex-gamma")
+
+    def test_dispatch_explicit_effort_wins_and_null_remains_supported(self):
+        config = automatic_config()
+        runtime = routing_runtime_descriptor()
+        runtime["models"][2]["reasoning_efforts"].append("high")
+        output = workflow_config.resolve_config(
+            config, runtime, dispatch_overrides={"evaluate": {"model": "latest_sol", "reasoning_effort": "high"}}
+        )
+        profile = output_object(output, "resolution", "roles", "evaluate", "resolved_profile")
+        self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-complex-gamma", "high"))
+        output = workflow_config.resolve_config(
+            config, runtime, dispatch_overrides={"evaluate": {"model": "latest_sol", "reasoning_effort": None}}
+        )
+        self.assertIsNone(output_value(output, "resolution", "roles", "evaluate", "resolved_profile", "reasoning_effort"))
+        with self.assertRaisesRegex(workflow_config.ConfigError, "unsupported"):
+            workflow_config.resolve_config(
+                config, runtime, dispatch_overrides={"evaluate": {"model": "latest_sol", "reasoning_effort": "max"}}
+            )
+
+        # With an automatic model, an explicit effort selects an available complex
+        # family that supports it instead of failing on the first candidate.
+        output = workflow_config.resolve_config(
+            config, runtime, dispatch_overrides={"evaluate": {"reasoning_effort": "xhigh"}}
+        )
+        profile = output_object(output, "resolution", "roles", "evaluate", "resolved_profile")
+        self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-complex-gamma", "xhigh"))
+        with self.assertRaisesRegex(workflow_config.ConfigError, "ultra.*unsupported.*automatic complex models"):
+            workflow_config.resolve_config(
+                config, runtime, dispatch_overrides={"evaluate": {"reasoning_effort": "ultra"}}
+            )
+
+    def test_dispatch_overrides_reject_inactive_unknown_and_invalid_fields(self):
+        config = automatic_config()
+        runtime = routing_runtime_descriptor()
+        for overrides, message in (
+            ({"explore": {"model": "latest_luna"}}, "not selected"),
+            ({"unknown": {}}, "unknown key"),
+            ({"evaluate": {"effort": "max"}}, "unknown key"),
+            ({"evaluate": {"model": ""}}, "nonempty string"),
+            ({"evaluate": {"local_max_iterations": True}}, "positive integer"),
+            ({"evaluate": []}, "must be an object"),
+            ([], "must be an object"),
+        ):
+            with self.subTest(overrides=overrides):
+                with self.assertRaisesRegex(workflow_config.ConfigError, message):
+                    workflow_config.resolve_config(config, runtime, dispatch_overrides=overrides)
 
     def test_complex_profiles_resolve_either_supported_family_and_effort(self):
         for alias, effort, expected in (
@@ -454,6 +605,45 @@ class ConfigResolutionTests(unittest.TestCase):
 
 
 class CommandLineTests(unittest.TestCase):
+    def test_cli_applies_json_overrides_for_one_resolution(self):
+        with temp_directory() as temporary:
+            config_path = temporary / "config.json"
+            runtime_path = temporary / "runtime.json"
+            override_path = temporary / "overrides.json"
+            config = automatic_config()
+            runtime = routing_runtime_descriptor()
+            overrides = {"explore": {"model": "latest_luna", "local_max_iterations": 3}}
+            config_path.write_text(json.dumps(config), encoding="utf-8")
+            runtime_path.write_text(json.dumps(runtime), encoding="utf-8")
+            override_path.write_text(json.dumps(overrides), encoding="utf-8")
+            command = [
+                sys.executable, str(Path(workflow_config.__file__)), "resolve", str(config_path),
+                "--runtime", str(runtime_path), "--roles", "explore", "--overrides", str(override_path),
+            ]
+            result = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            output = json.loads(result.stdout)
+            self.assertEqual(output["resolution"]["dispatch_overrides"], overrides)
+            profile = output["resolution"]["roles"]["explore"]["resolved_profile"]
+            self.assertEqual(
+                (profile["model"], profile["reasoning_effort"], profile["local_max_iterations"]),
+                ("fictional-simple-alpha", "max", 3),
+            )
+            self.assertEqual(json.loads(config_path.read_text(encoding="utf-8")), config)
+            self.assertEqual(json.loads(runtime_path.read_text(encoding="utf-8")), runtime)
+
+            # The same JSON is rejected if its role is not selected, not ignored.
+            command.remove("--roles")
+            command.remove("explore")
+            result = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("not selected", result.stderr)
+
+            override_path.write_text("null", encoding="utf-8")
+            result = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("dispatch_overrides must be an object", result.stderr)
+
     def test_cli_preserves_non_english_criteria_with_legacy_console_encoding(self):
         with temp_directory() as temporary:
             config_path = temporary / "config.json"

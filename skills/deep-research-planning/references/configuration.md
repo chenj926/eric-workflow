@@ -9,8 +9,8 @@ helper owns configuration validation. The installed template stays read-only.
 Use the latest explicit user choice, then previously explicit task settings,
 then inferred task choices, then template defaults. Explicit per-role fields
 override inherited evaluate fields. Keep a short table in the session record:
-field, value, source (`user`, `existing`, `inferred`, `default`), reason. A new
-prompt may change any supported setting; show the consequential changes and
+field, value, source (`user`, `existing`, `inferred`, `default`, `dispatch`), reason.
+A new prompt may change any supported setting; show the consequential changes and
 validate again before dispatch. Never lower a user-set model, effort, budget,
 or acceptance criterion merely to bypass a failure. An inferred choice can be
 revised transparently as evidence changes.
@@ -25,26 +25,28 @@ Examples:
 - “Independently reproduce the key result every round” → add `reproduce` to
   `required_roles_per_iteration`; select its model and effort, while an unset
   local attempt limit still inherits from evaluate.
-- “I don't know which settings to use” → recommend available choices in ordinary
-  language. Ask a single material first-round question if needed, such as whether
+- “I don't know which settings to use” → apply the routing defaults automatically.
+  Ask a single material first-round question if needed, such as whether
   the goal is a quick feasibility decision or a deeper evidence-backed plan.
 
 Defaults: minimum 5 valid project iterations; evaluate required; optional
-explore/implement/reproduce; a host-appropriate evaluator; at most 2 local
+explore/implement/reproduce; automatic complex-role routing; at most 2 local
 attempts; delegation depth 2; shared budget; runtime-bounded concurrency.
-`recommended_evaluator` is a selection policy, not a callable model ID. Use
-[model-selection.md](model-selection.md) to choose an available native model:
-the primary keeps the user's chosen model, and setup chooses both model and effort
-for every selected delegated role according to the current user policy and host
-capabilities. Resolve latest-family names from observed catalog evidence or an
-explicit verified runtime alias; record and pin the concrete pair. The template's
-effort is `auto`, not a dispatchable default. Never silently lower an effort or
-relabel one provider's run as another provider's execution. A permitted Terra/Sol
-alternative for a complex task does not require renewed permission.
+The template uses `model: auto` and `reasoning_effort: auto`. The primary applies
+[model-selection.md](model-selection.md) without asking the user to select every
+worker. The helper resolves `auto` to an available `latest_terra/max` or
+`latest_sol/xhigh` pair. If both are available and no preference is supplied, it
+uses Terra as a deterministic tie-break, not a quality ranking or escalation
+ladder. Select `latest_sol` for a complex task when it fits better, or
+`latest_luna` for a simplest direct role; `effort: auto` supplies that family's
+default. These aliases must come from observed host capabilities. The helper
+does not infer task complexity. Legacy `recommended_evaluator` aliases with an
+explicit effort still work. The head remains the user's selected model.
 
 `auto` values must become concrete before work is dispatched: acceptance criteria,
-maximum attempted iterations, maximum agent calls, and the effort of every
-selected role. An explicitly authorized native no-control adaptation selects
+maximum attempted iterations, and maximum agent calls. Model and effort may stay
+`auto` in the task config; resolution supplies concrete dispatch parameters.
+An explicitly authorized native no-control adaptation selects
 `null` for effort. Choose finite limits from the task, explain the choice briefly,
 and reserve capacity for evaluation and repairs. If extreme verification uses
 two independent contexts and adversarial follow-ups, reserve their calls, slots,
@@ -56,15 +58,45 @@ do not claim automated token or cost enforcement.
 
 Only `model`, `reasoning_effort`, and `local_max_iterations` inherit by field;
 roles, write permissions, independence, and responsibilities do not. The helper
-retains inheritance for existing configs, but setup selects both model and effort
-for each selected role; do not accidentally carry another model's effort into an
-override. It validates each effective pair against the host descriptor. `null`
+retains field inheritance for existing configs and validates every effective pair
+against the host descriptor. For an explicit model with `effort: auto`, its
+canonical family alias determines the default. An unknown family needs a
+canonical alias or explicit supported effort; conflicting canonical aliases must
+be corrected in the runtime mapping, regardless of the requested effort. `null`
 means do not request an effort control and is allowed only for an explicitly
 authorized native adaptation, recorded with its host evidence. It is not a silent
 replacement for an explicit `max` or `xhigh`. Do not map another vendor's
 settings to OpenAI labels without documented support. Required independent
 evaluation and shared budgeting are workflow invariants; removing them defines
 a different, explicitly limited mode.
+
+## Task defaults and one-dispatch overrides
+
+The primary may change an inferred choice for the next dispatch as the task or
+evidence changes. No routine user confirmation is needed. Explicit user pins,
+budgets, permissions and acceptance requirements still constrain that choice.
+Within those constraints, a dispatch override takes precedence over the task
+profile, which takes precedence over the routing default. An override is local
+to that call; change the task profile only when the new choice should persist.
+
+Use `dispatch_overrides` in the Python API or `--overrides <path>` in the CLI.
+The JSON maps selected roles to profile fields, for example:
+
+```json
+{"evaluate": {"model": "latest_sol"}, "explore": {"model": "latest_luna"}}
+```
+
+A model-only override resets that role's effort to `auto`, so it gets the chosen
+family's default. Include `reasoning_effort` when explicitly overriding it, or
+when an existing user constraint requires retaining it. Overrides never mutate
+the task config or runtime descriptor, and an evaluate override does not flow
+into other roles. Unknown/unselected roles and unsupported pairs fail visibly.
+Without overrides, the next resolution returns to the task defaults. Record
+consequential overrides and their reason in the existing session record.
+
+Each started child uses its resolved pair for that invocation. Changing the next
+dispatch does not switch a running child's model; replacing it requires another
+call and consumes the same shared budget.
 
 ## Small optional helper
 
@@ -80,8 +112,8 @@ python scripts/config.py resolve <task-dir>/config.json --runtime <task-dir>/run
 `init` refuses to overwrite. After initialization, the agent fills the config from
 the prompt and records its sources. `validate` checks shape and invariants; it
 allows unresolved `auto` placeholders. `resolve` requires concrete bounds and
-acceptance, rejects unresolved selected-role efforts, checks supported model and
-effort pairs, and prints pinned profiles and effective limits.
+acceptance, resolves automatic model/effort defaults, checks supported pairs,
+and prints concrete profiles, dispatch overrides and effective limits.
 Add `--roles explore implement` when those additional roles are selected. Record
 the chosen profiles and effective limits in the session; a separate resolved
 JSON file is unnecessary.
@@ -101,9 +133,15 @@ uses deliberately fictional model IDs and must not be copied as capability proof
 {
   "host": "example-only",
   "models": [
-    {"id": "observed-review-model-id", "reasoning_efforts": ["high", "max"]}
+    {"id": "observed-terra-id", "reasoning_efforts": ["max"]},
+    {"id": "observed-sol-id", "reasoning_efforts": ["xhigh"]},
+    {"id": "observed-luna-id", "reasoning_efforts": ["max"]}
   ],
-  "aliases": {"recommended_evaluator": "observed-review-model-id"},
+  "aliases": {
+    "latest_terra": "observed-terra-id",
+    "latest_sol": "observed-sol-id",
+    "latest_luna": "observed-luna-id"
+  },
   "capabilities": {
     "fresh_context": true,
     "independent_agents": true,
@@ -127,9 +165,9 @@ Concurrency is the number of child agents that may run simultaneously, excluding
 the primary. Account for any other agents consuming the host's slots. Effective
 depth is bounded by both config and host; depth 0 cannot satisfy evaluation.
 No role may spend more than the remaining shared allowance. The resolved profile
-is pinned for the run; resolve again only for a recorded config/runtime change or
-a newly selected role. Nested work also consumes that allowance and the applicable
-slots and logical depth; no child makes hidden calls or receives unassigned
+is pinned for that invocation; resolve again for a changed dispatch, task profile,
+runtime or selected role, not for every tool call. Nested work also consumes that
+allowance and the applicable slots and logical depth; no child makes hidden calls or receives unassigned
 orchestration authority.
 
 ## Host adaptation

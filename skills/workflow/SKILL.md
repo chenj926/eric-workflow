@@ -81,7 +81,9 @@ selection. Use latest available Luna/max for only the simplest direct children;
 use latest Terra/max or latest Sol/xhigh interchangeably for complex work. Extreme
 assurance may use both independently, followed by bounded adversarial subagents.
 Resolve actual versions and effort support from observed host capabilities; pin
-each pair in the handoff. Do not silently lower effort, change the head, or allocate
+each pair in the handoff. Apply these defaults automatically; the primary may
+override later dispatches within user constraints without changing task defaults
+or asking the user to select each worker. Do not silently lower effort, change the head, or allocate
 one agent per skill. Coordinate-dev supplies the detailed collaboration method
 when available; the same bounds apply when working directly.
 

@@ -33,6 +33,9 @@ including subtle independent review. Either complex route is permitted. Extreme
 assurance may use both independently, then bounded adversarial checks, within the
 same task budget. Resolve each model/effort pair from observed host capabilities;
 the method does not change peer roles or silently lower unsupported effort.
+Apply these defaults automatically. The primary may override a future dispatch
+within user constraints without persisting it to task defaults or asking the user
+to select each worker.
 
 For substantial work, keep a compact task contract: expected behavior, architecture
 boundaries and reasons, important assumptions, required unit/integration evidence,

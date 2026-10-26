@@ -15,7 +15,8 @@ Use sections when applicable. Never fill unknown evidence with a claimed success
 | --- | --- | --- | --- |
 
 - Config path; primary's chosen model; runtime observations and source/date;
-  selected role model/effort pairs, aliases, and pinned concrete profiles:
+  task-default role profiles, aliases, and resolved model/effort pairs:
+- Consequential one-dispatch overrides, their reason and affected invocation:
 - Any explicitly authorized native adaptation and its host evidence:
 - Changes requested by later prompts and their impact:
 - Shared limits; attempted / valid iterations; agent calls used / reserved:

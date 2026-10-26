@@ -15,6 +15,8 @@ ownership before concurrent edits. For an authorized child, keep the user's
 head unchanged: simplest direct work uses latest Luna/max; complex work uses
 latest Terra/max or Sol/xhigh; extreme assurance may use both independently and
 then bounded adversarial checks. Record the actual supported model/effort pair
-from current host evidence, without silently lowering effort. Preparing a brief
+from current host evidence, without silently lowering effort. Apply defaults
+automatically; the primary may override a later dispatch within user constraints
+without changing task defaults. Preparing a brief
 does not itself launch workers or permit
 recursive delegation. Short dependent work can stay with its current owner.

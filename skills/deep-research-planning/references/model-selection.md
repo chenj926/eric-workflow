@@ -1,9 +1,10 @@
 # Selecting models for delegated research
 
-The primary keeps the model the user already chose. Select a model and effort
-for each delegated role based on the bounded task, the user's current routing
-policy, and the host's observed capabilities. `recommended_evaluator` is a
-selection placeholder, not a callable model or a claim of model quality.
+The primary keeps the model the user already chose and applies the routing
+defaults automatically. The user need not choose each worker's model or effort.
+Use the bounded task and observed host capabilities to resolve the default pair.
+The task config may keep model and effort as `auto`; the dispatch uses the
+concrete resolved values.
 
 Under the current user policy, use the latest available Luna family at `max`
 for the simplest, most direct delegated tasks. For complex tasks, choose either
@@ -19,8 +20,15 @@ Resolve each family's latest member from the host's observed catalog or a
 verified explicit runtime alias. Do not sort model names as strings, invent a
 provider or model, or treat today's concrete IDs as evergreen. Verify the
 selected model supports the requested effort, then record the source/date and
-pin that pair for the run. The helper checks declared capabilities; it neither
-discovers models nor proves the declaration or invocation is real.
+pin that pair for the child invocation. The helper checks declared capabilities;
+it neither discovers models nor proves the declaration or invocation is real.
+
+The primary may override the next dispatch's model or effort and revise its own
+inferred choices as evidence changes, without a new confirmation question.
+Explicit user task pins, permissions, budgets and acceptance requirements still
+apply. A one-call override leaves the task defaults intact; edit the task profile
+only to persist a change. A running child's model does not change retroactively.
+See [configuration.md](configuration.md) for automatic resolution and overrides.
 
 For unusually demanding verification, the primary may use both complex options
 in separate fresh independent contexts and then assign bounded adversarial

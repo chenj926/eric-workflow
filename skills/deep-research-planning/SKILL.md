@@ -25,9 +25,11 @@ assigned implementation owner; this skill remains the research workflow.
    tradeoff, budget, or unavailable model would materially change the work. A
    user who does not know the options can choose a concrete recommendation.
 3. **Check the host.** Verify available delegation, independent contexts, models,
-   and effort controls. Select a model and effort for each delegated role and
-   resolve the config before dispatch; missing capabilities are visible
-   limitations. Keep the user's chosen primary model, do not silently replace
+   and effort controls. Apply automatic routing defaults to each delegated role;
+   resolve concrete model/effort pairs before dispatch without asking the user
+   to select each worker. The primary may override later dispatches within the
+   task's constraints; one-call overrides leave task defaults intact. Missing
+   capabilities are visible limitations. Keep the user's chosen primary model, do not silently replace
    an explicit model or lower an explicit effort, and do not call a self-review
    independent evaluation.
 4. **Define acceptance and bounds.** Record observable acceptance criteria before
