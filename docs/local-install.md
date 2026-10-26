@@ -1,6 +1,8 @@
 # 安装、覆盖更新与各宿主调用
 
-`skills/` 是唯一维护源。安装完整目录，才能保留研究配置、脚本和引用资源。
+`skills/` 是唯一维护源。0.3.0 包含 15 个公开入口：`cogfree` 收纳
+28 个认知方法，另外 14 个技能保持独立。安装完整目录，才能保留研究配置、
+脚本和引用资源。
 以下命令安装 Eric Skills，假定对应的 Codex、Claude Code 或 Antigravity
 已经安装；目录安装脚本需要 Python 3.10+，只用标准库。
 
@@ -28,9 +30,12 @@ Ubuntu workstation、Windows 原生和 WSL2 是三个独立环境。Windows 的
 已经登录同一 ChatGPT 账号时，可在个人插件目录使用
 [Eric Skills](https://chatgpt.com/plugins/Plugin_73e8ec7aa51c8191a26daa5237d62652?open_in_app)。
 在 Codex CLI 的 `/plugins` 中检查 Created by me；新会话中选
-`$eric-skills:workflow`、`$eric-skills:develop` 等入口。先确认个人来源在本机
+`$eric-skills:workflow`、`$eric-skills:develop` 等入口，或用
+`$eric-skills:cogfree compare ...` 调用一个认知方法。先确认个人来源在本机
 启用，刷新插件列表并新建会话。账号目录的 installed 状态不能代替实际加载
-检查；本机完成目录同步和显式启用后，已确认只有一套26个个人插件技能。
+检查。此前 2026-10-25 的 0.2.1 核对记录是：完成目录同步和显式启用后，确认
+只有一套包含26个公开技能的个人插件。这是旧版本的历史证据，不表示
+后续版本已安装或实际发现15个预期入口。
 [插件说明](https://learn.chatgpt.com/docs/plugins)
 
 需要由 Git 版本管理本机插件时，在当前环境的终端执行：
@@ -83,7 +88,10 @@ claude plugin update eric-skills@eric-workflow --scope user
 ```
 
 重启 Claude 会话后使用 `/eric-skills:workflow`、`/eric-skills:develop` 或
-`/eric-skills:code-review`。[Claude 插件命令与命名空间](https://code.claude.com/docs/en/plugins)
+`/eric-skills:code-review`。调用 CogFree 内部方法时写成
+`/eric-skills:cogfree compare ...`；`compare` 是 `cogfree` 的参数，不假定有
+嵌套命令 `/eric-skills:cogfree:compare`。
+[Claude 插件命令与命名空间](https://code.claude.com/docs/en/plugins)
 
 ## Antigravity：安装真正的插件目录
 
@@ -115,7 +123,8 @@ py -3 scripts/install_antigravity.py --dest "$env:USERPROFILE\.gemini\config\plu
 过时文件，不留备份；其他插件不参与。可加 `--dry-run` 查看预检。
 
 重载窗口或新建会话，在 Agent 面板的 Customizations 中查看 eric-skills 及
-其技能；聊天调用具体技能，例如 `/workflow`、`/develop`、`/write-docs`。
+其技能；聊天调用具体技能，例如 `/workflow`、`/develop`、`/write-docs`，或
+调用内部方法 `/cogfree compare ...`。
 插件名本身不是一个名叫 `/eric skills` 的技能，也不承诺 Claude 的冒号语法
 会在 Antigravity 中出现。若当前版本未显示斜杠建议，先在 Customizations
 确认加载，再明确要求使用 workflow skill，或给出已安装的 SKILL.md 路径。
@@ -154,6 +163,13 @@ py -3 scripts/install.py --dest "$env:USERPROFILE\.gemini\config\skills" --repla
 这不是整批事务安装。若磁盘错误使某个目标缺失或只写了一部分，修复磁盘或
 权限问题后，从完好的维护仓库重跑 `--replace`。没有备份时不声称可以恢复
 被覆盖的本地定制；需要保留的改动先合回源码。
+
+`install.py --replace` 只覆盖当前源码中选中的同名技能，不会删除已从源码
+移除的旧独立目录。迁移到 `cogfree` 后，先更新安装并确认宿主发现预期的
+15 个公开入口、能读取 `cogfree` 方法资源，再逐个检查旧目录是否确实属于
+该 Eric Skills 安装，之后才清理这些已确认的旧副本。目录名相似本身不是
+归属证据；不要删除其他 CogFree 安装、其他项目副本或任何未核实目录，也
+不要用通配符做整批清理。
 
 ## 私有仓库与安装确认
 

@@ -2,7 +2,8 @@
 
 Eric 的个人工程 skills：把职责、可维护性审查、行为测试和清楚的技术写作
 变成可独立调用的方法。插件名是 **`eric-skills`**，维护仓库是
-`chenj926/eric-workflow`。所有入口平级放在 `skills/`，每个目录仍可单独安装。
+`chenj926/eric-workflow`。0.3.0 包含 15 个公开入口：`cogfree` 收纳
+28 个认知方法，其余 14 个工程、研究、审查、协作、写作和解释技能保持独立。
 
 通常从 **workflow** 开始，让 agent 选择足够的方法并完成任务。你也可以明确
 指定 **deep-research-planning** 研究并收敛方案，或 **develop** 完成软件交付。
@@ -11,10 +12,11 @@ Eric 的个人工程 skills：把职责、可维护性审查、行为测试和�
 涉及 subagents 或多个工具会话时，develop 接入 `coordinate-dev` 协作开发流程；
 你也可以单独调用它，接手已有团队任务。
 
-## 常用入口
+## 15 个公开入口
 
 | Skill | 用途 |
 | --- | --- |
+| [cogfree](skills/cogfree/SKILL.md) | 一组按需选择的 28 个认知方法；保留 14 个本地适配，不要求依次使用所有方法或因此增加 agent。 |
 | [workflow](skills/workflow/SKILL.md) | 通用任务入口：按目标、证据、后果和职责，选择直接处理、专项方法、开发或深度研究。 |
 | [deep-research-planning](skills/deep-research-planning/SKILL.md) | 多轮证据调查、独立评估与方案收敛；产出结论或可执行计划。 |
 | [develop](skills/develop/SKILL.md) | 从任务和架构到实现、unit/integration 测试、独立评估与文档的完整交付入口。 |
@@ -27,20 +29,19 @@ Eric 的个人工程 skills：把职责、可维护性审查、行为测试和�
 | [state-review](skills/state-review/SKILL.md) | 审查状态、表示、生命周期、并发和资源增长。 |
 | [test-behavior](skills/test-behavior/SKILL.md) | 调用真实 unit 并组合真实模块组件，覆盖功能、边界、失败和异步行为。 |
 | [write-docs](skills/write-docs/SKILL.md) | 写清楚 docstring、注释、README 和设计文档，保留技术含义。 |
+| [explain-concise](skills/explain-concise/SKILL.md) | 高层解释：先给答案，保留承重观点、会改变决策的限制和证据状态；在有帮助时说明重要省略。 |
+| [explain-deep](skills/explain-deep/SKILL.md) | 深度精讲：先核对内容，再按你的要求选择一次性说明或互动辅导；直接要答案时直接回答。 |
 
-其余 14 个入口按需使用：
+`cogfree` 有 28 个内部方法，按问题选一个或少数几个即可；完整索引和宿主
+调用例子见[使用手册](docs/skill-guide.md)。方法不会自动启动 agent，也不会
+重开研究或开发阶段。`decide` 与 `coordinate-dev` 仍是独立入口。
 
-| 问题 | Skills |
-| --- | --- |
-| 假设、盲区、反例和证据 | `assumptions`、`unknowns`、`challenge`、`verify` |
-| 多个选项或下一步 | `compare`、`prioritize` |
-| 需要可观察的验证 | `prediction`、`test-idea` |
-| 分工、续接、回到目标 | `delegate`、`checkpoint`、`anchor` |
-| 上下文太长 | `compress` |
-| 缺必要答案或明确需要追问 | `clarify`、`grill` |
-
-`test-idea` 检验想法；软件回归测试用 `test-behavior`。`delegate` 产出任务
-brief，本身不会启动 agent。`clarify`、`grill` 不默认插入每个任务。
+`cogfree test`（兼容本地旧名 `cogfree test-idea`）检验想法；软件回归测试用
+`test-behavior`。`cogfree delegate` 产出任务 brief，本身不会启动 agent。
+`cogfree clarify`、`cogfree grill` 不默认插入每个任务。
+`explain-*` 解释给对话中的你；写给其他读者的文档用 `write-docs`。
+`cogfree grill` 追问你正在形成的方案；只有符合你的偏好时，`explain-deep` 才用辅导式追问
+检查当前理解。一次互动中的表现不证明长期掌握。
 
 ## 安装与调用
 
@@ -57,6 +58,10 @@ claude plugin install eric-skills@eric-workflow --scope user
 
 安装后刷新宿主或开启新会话。Codex 中选择 `$eric-skills:deep-research-planning`、
 `$eric-skills:develop`；Claude Code 中用 `/eric-skills:code-review`。
+调用 CogFree 方法时，Codex 使用 `$eric-skills:cogfree compare ...`，Claude
+Code 使用 `/eric-skills:cogfree compare ...`，Antigravity 使用
+`/cogfree compare ...`。`compare` 是传给 `cogfree` 的方法参数；不假定宿主
+提供 `eric-skills:cogfree:compare` 这样的嵌套命令。
 `deep-research-planning` 是实际技能名，不使用 `&`。各宿主插件清单读取同一份
 `skills/`，不维护两套技能内容。[插件与本地安装说明](docs/local-install.md)
 
@@ -65,12 +70,14 @@ ChatGPT 账号内的私有创建、调用与能力边界见[ChatGPT 使用说明
 
 Antigravity 使用 `scripts/install_antigravity.py` 安装为一个插件，在
 Customizations 中查看 eric-skills，聊天中按具体技能名调用 `/workflow`
-或 `/develop`。Windows 与 Ubuntu/WSL 命令见[安装说明](docs/local-install.md)。
+或 `/develop`；CogFree 示例为 `/cogfree compare ...`。Windows 与 Ubuntu/WSL
+命令见[安装说明](docs/local-install.md)。
 
 需要单独安装时，使用 Python 3.10+ 的 `scripts/install.py`。它复制完整目录，
 使用 `--replace` 直接覆盖且不留备份；`--backup-dir` 仍是可选方式。
-单独安装不会添加 `eric-skills:` 前缀。插件与旧的独立
-入口可共存，显式选择命名空间可区分来源。所有入口与例句见
+单独安装不会添加 `eric-skills:` 前缀；`cogfree` 内部方法通过该入口加方法参数调用。
+`--replace` 不会自动删除已退役的独立方法目录；升级与精确清理步骤见
+[本地安装说明](docs/local-install.md)。所有入口与例句见
 [使用手册](docs/skill-guide.md)，角色提示词见[多工具协作](docs/multi-agent.md)。
 
 ## 常用分工
@@ -114,9 +121,9 @@ Red flags 是调查信号，需要具体复杂度或变更成本证据。文件�
 ## 致谢与来源
 
 - [Humanive / CogFree](https://github.com/Humanive/cogfree)：认知操作的拆分思路。
-  14 个思考入口在其短指令基础上增加了工程边界；个人 fork 的完整研究 skill
-  也已导入，并改用本集合的任务目录和宿主选择规则。对应目录与移入的配置
-  测试保留原 [MIT notice](LICENSES/MIT-Humanive.txt)。
+  `cogfree` 收纳 28 个认知操作，其中 14 个保留了本地工程化适配；个人 fork
+  的完整研究 skill 也已导入，并改用本集合的任务目录和宿主选择规则。对应
+  目录与移入的配置测试保留原 [MIT notice](LICENSES/MIT-Humanive.txt)。
   本次本地参考版本为 `ad9e86f5ebd983be150f60f980fbfa6ea242f9a9`。
 - David 提供的 `lean-agent-workflow.zip`：职责分工、双视角审查和节制的
   工程流程。这里重写为平级 skills，调整文档生命周期和证据交接；原包未带
@@ -130,6 +137,8 @@ Red flags 是调查信号，需要具体复杂度或变更成本证据。文件�
   [obra writing-clearly-and-concisely](https://github.com/obra/the-elements-of-style)、
   [blader humanizer](https://github.com/blader/humanizer)：写作方法参考，采用范围见
   [写作来源评估](docs/writing-sources.md)。未将这些上游技能原文整体打包。
+- 认知负荷、解释深度错觉、ICAP、对比案例与反驳文本等学习科学研究，以及
+  AI tutor 的实验结果：两个解释技能的设计依据，见[解释依据与取舍](docs/explanation-sources.md)。
 
 本仓库作为私有个人集合维护，未为整包声明统一开源许可证。已有第三方
 notice 随对应材料保留。

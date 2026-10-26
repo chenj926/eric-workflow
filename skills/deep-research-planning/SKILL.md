@@ -84,8 +84,11 @@ participant enter that role rather than appointing a new manager.
 
 Do not start a second scheduler or count normal delivery work as research rounds.
 Use cognitive branches such as assumptions, verify and compare when a concrete
-gap calls for them. They can be reasoning operations without invoking another
-skill. None is required to read or run this self-contained research workflow.
+gap calls for them. They are grouped under the optional `cogfree` entry in this
+collection, but equivalent bounded reasoning works when that entry is absent.
+Use only the relevant operation; it does not create another scheduler, expand
+authority, restart the active phase, or change its iteration and call counters.
+None is required to read or run this self-contained research workflow.
 
 ## Finish or checkpoint
 

@@ -30,6 +30,7 @@ existing user authorization. A read-only review stays a review even when complex
 | --- | --- |
 | Clear, low-impact action with enough evidence | Perform it directly with appropriate checks. |
 | A bounded fact gap or one focused deliverable | Inspect/verify, or use the matching writing, testing, review or thinking method. |
+| The user needs to understand a result, concept or artifact | explain-concise for the gist; explain-deep when they must reason with it or a misunderstanding matters. |
 | Authorized software delivery involving behavior and composition | Use develop; select its focused branches as needed. |
 | Several consequential coupled unknowns need iterative investigation | Use deep-research-planning with its own resolved bounds and independent evaluation. |
 | Explicit named workflow or research/review process | Honor that process even if the task looks small. |
@@ -53,19 +54,21 @@ Record a material version fallback and preserve the active task's requirements.
 
 ## Use thinking skills at every task scale
 
-Small, medium and large tasks can all benefit from assumptions, verify, compare,
-challenge, prediction, test-idea, unknowns, prioritize or a reframing/explanation
-method. Choose the operation that resolves the current obstacle. A small task
-may need one premise and one check; larger work may need a recorded set of
-alternatives and several experiments. These are different depths of use, not
-permission to omit thinking on small work or run every operation on large work.
+Small, medium and large tasks can all benefit from focused operations such as
+assumptions, verify, compare, challenge, prediction, test, unknowns, prioritize
+or a reframing/explanation method. These cognitive operations are grouped under
+the optional `cogfree` entry in this collection. Choose only the operation that
+resolves the current obstacle; a small task may need one premise and one check,
+while a larger task may need a recorded set of alternatives and several
+experiments. Do not load all operations or turn them into a fixed sequence.
 
 Use any relevant available method, including explicitly requested skills outside
-this collection. Read its actual instructions when activating it. If an optional
-skill is absent, perform equivalent bounded reasoning and state a material limit;
-do not pretend it was loaded. Required unavailable capabilities remain a gap.
-Clarify/grill do not become routine interviews; ask only for consequential missing
-user choices or when an interview is requested.
+this collection. Read its actual instructions when activating it. If `cogfree`,
+one of its references, or another optional skill is absent, perform equivalent
+bounded reasoning and state a material limit; do not pretend it was loaded.
+Required unavailable capabilities remain a gap. Clarify/grill do not become
+routine interviews; ask only for consequential missing user choices or when an
+interview is requested.
 
 ## Connect work to actual participants
 
@@ -96,6 +99,8 @@ For a substantial or interrupted task, retain a compact goal/role, current stage
 artifact, open questions, required evidence and remaining explicit budget. Reuse
 the task record or checkpoint; a tiny task needs no new JSON or report. Research
 quotas belong only to the requested research phase, not every workflow invocation.
-Finish with the actual result and relevant checks/limits. If a required gate is
+Finish with the actual result and relevant checks/limits, shaped for the user's
+working memory: result first, the few load-bearing points and unmet gates. Name
+omissions only when useful, as explain-concise describes when available. If a required gate is
 unavailable or the budget ends, preserve that gap and a useful resume point rather
 than silently replacing the gate or claiming completion.

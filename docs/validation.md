@@ -46,9 +46,11 @@ claude plugin validate .claude-plugin/plugin.json --strict
 claude plugin validate .claude-plugin/marketplace.json --strict
 ```
 
-After installation, inspect `codex plugin list --marketplace eric-workflow --json`
-and `claude plugin list --json`, then verify the loaded skill list contains all
-26 names under `eric-skills:`. A valid manifest or copied directory alone does
+After installation, inspect the actual installation source (personal plugin or
+Git marketplace) and `claude plugin list --json`, then verify the loaded plugin
+contains all 15 public skills. `cogfree` owns 28 reference methods; these are not
+28 additional public skills. Use the native loaded-skill list when available.
+A valid manifest or copied directory alone does
 not establish host discovery or successful model execution. Never use another
 person's signed-in model account merely to test packaging.
 
@@ -99,6 +101,27 @@ Acceptance checks:
   scale. A one-source lookup must not silently become multi-round research.
 - ChatGPT-compatible packaging does not establish installation in a ChatGPT
   account or availability of shell, independent agents or local project files.
+- A concise explanation leads with the answer, keeps decision-changing caveats
+  and evidence status, and names omitted material only when useful. A rough
+  four-point heuristic must not hide a necessary distinction. It does not turn
+  "not tested" into "works" or append a quiz.
+- A deep explanation checks load-bearing content first, reusing research records
+  with their status. It diagnoses with discriminating questions rather than
+  self-report, lets the user attempt before revealing answers, changes the example
+  after a wrong answer and concedes a correct objection. It reports understanding
+  as target-specific unaided, aided or unobserved performance. Different question
+  types provide converging evidence, not a durable-mastery certificate. A one-shot
+  request gets a coherent complete explanation; a no-questions request contains
+  no quiz or self-checks and makes no claim of observed understanding.
+- All 28 explicit cogfree method names resolve to their intended references;
+  test-idea aliases test, and neither replaces test-behavior. A small implicit
+  routing set checks compare/prioritize, cognitive state/software state-review,
+  already-resolved clarification, brief-only delegation and active-phase return.
+  Reading the index does not imply reading all methods or starting agents.
+- Replacement preserves unrelated skills. Retired standalone entries are removed
+  only after their ownership and contents are checked against the previous release
+  and the new installation is verified. The generic --replace installer does not
+  automatically prune retired names.
 
 The cases check decisions, not wording or heading counts. Scenario success does
 not establish lower token cost, faster delivery or fewer production defects.

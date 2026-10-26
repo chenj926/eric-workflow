@@ -1,8 +1,18 @@
 # Maintaining this skill collection
 
-`skills/` is the canonical source. Every immediate child is a self-contained
-skill whose folder and frontmatter name match. Keep skill names independent of
-upstream brands; record provenance and notices in README and relevant licenses.
+`skills/` is the canonical source. The 15 public
+entries are `cogfree` and 14 independent engineering, research, review,
+coordination, writing and explanation skills. Each immediate child is
+a self-contained skill whose folder and frontmatter name match. The user-selected
+`cogfree` entry groups 28 cognitive operations in its internal references; those
+operations are method arguments, not separately installed skills. Preserve the
+14 local adaptations within that group. Record provenance and notices in README
+and relevant licenses.
+
+Grouping does not change user intent, role, authority, permissions, budget or
+acceptance requirements. Select only the operation or few operations needed;
+do not require every method, create an agent per method, or restart an active
+research or development phase. Keep all other public skills independent.
 
 Keep entrypoints focused. Put substantial conditional detail in linked resources
 inside the same skill. Do not create required dependencies between peer skills,

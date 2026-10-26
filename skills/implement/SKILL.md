@@ -33,9 +33,12 @@ a few sentences and the existing architecture are enough.
 
 If a central assumption or boundary is unresolved, investigate that question
 before proliferating code. Use a bounded check or, when genuine research is
-needed, a research handoff. Do not launch a full research cycle for every bug.
-The design is an acceptance criterion alongside functionality, not a report
-written after tests pass. No process can promise a defect-free first attempt.
+needed, a research handoff. Focused cognitive operations such as assumptions or
+compare are available under optional `cogfree` in this collection; if absent,
+reason directly. They do not change the assigned role or add authority. Do not
+launch a full research cycle for every bug. The design is an acceptance criterion
+alongside functionality, not a report written after tests pass. No process can
+promise a defect-free first attempt.
 
 ## Choose the next execution branch
 

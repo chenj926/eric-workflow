@@ -20,11 +20,13 @@ not. Do not impose research rounds, a team, or a design report on a tiny task.
 ## Use the research tree without duplicating it
 
 During research, use its task-first tree and budget as the owner of scheduling.
-Invoke a cognitive skill only when its output changes that branch: assumptions
+The cognitive-operation names below are methods grouped under optional `cogfree`
+in this collection. Use one only when its output changes the branch: assumptions
 identifies an unproven premise; verify disposes of a claim; compare selects among
-real alternatives. These can be reasoning operations without loading every
-named skill. `test-idea` tests explanations; `test-behavior` tests software units
-and composition. They are not interchangeable.
+real alternatives. If the grouped entry is absent, reason directly. Do not load
+every reference or turn the methods into a required chain. Cognitive `test` (also
+called `test-idea`) tests explanations; `test-behavior` tests software units and
+composition. They are not interchangeable.
 
 Research hands over the task/architecture contract, rejected alternatives and
 reasons, resolved/open assumptions, ordered implementation work and unit/module

@@ -1,6 +1,8 @@
 # 每个 skill 做什么、怎么调用
 
-本集合有 26 个平级入口。通常调用 `workflow`，让 agent 按当前需要选择
+0.3.0 包含 15 个公开入口：`cogfree` 与另外 14 个独立技能。
+`cogfree` 内有 28 个认知方法，它们是按需选择的方法参数，不是单独安装的入口。
+通常调用 `workflow`，让 agent 按当前需要选择
 方法；也可直接指定 `deep-research-planning` 或 `develop`。工作流在内部按需选择
 小分支；也可以直接调用某个小分支，让 `decide` 判断下一步需要哪种方法。一个 agent 可以在同一任务中使用多个 skills；加载技能不会
 自动启动其他宿主或增加新的角色。
@@ -8,10 +10,15 @@
 单独调用 coordinate-dev 接手已有的协作开发任务。
 
 按插件安装后，Codex 输入 `$eric-skills:skill-name`，Claude Code 输入
-`/eric-skills:skill-name`。独立目录安装仍用不带前缀的名称。
-Antigravity 在 Customizations 中检查 eric-skills 插件，按具体技能名调用
-`/workflow` 等；也可直接说“使用 workflow skill”。下面的例句使用 Codex
-写法，其他宿主换成对应调用方式；插件名称本身不是 `/eric skills` 命令。
+`/eric-skills:skill-name`。独立目录安装仍用不带前缀的名称，例如
+`cogfree compare ...`。
+调用 CogFree 内部方法时，Codex 用 `$eric-skills:cogfree compare ...`，Claude
+Code 用 `/eric-skills:cogfree compare ...`，Antigravity 用
+`/cogfree compare ...`。方法名是传给 `cogfree` 的参数，不假定存在
+`$eric-skills:cogfree:compare` 这样的嵌套命令。只选当前需要的一个或少数方法；
+不要求跑完整套方法，也不因方法选择而新增 agent。下方其他例句使用 Codex 写法。
+Antigravity 在 Customizations 中检查 eric-skills 插件，也可直接说“使用
+workflow skill”；插件名称本身不是 `/eric skills` 命令。
 
 ## 工程与研究入口
 
@@ -35,28 +42,61 @@ Antigravity 在 Customizations 中检查 eric-skills 插件，按具体技能名
 两位 reviewer。广义代码审查用 `code-review`。此前采用的高影响团队流程仍
 要求两位不同的非作者 broad reviewer 做一轮初审，具体用户/项目要求优先。
 
-## 思考与交接入口
+## 解释入口
 
 | Skill | 功能与适用时机 | 示例 |
 | --- | --- | --- |
-| `assumptions` | 找出方案依赖的关键假设及其失效后果。 | `$eric-skills:assumptions 这个方案依赖哪些未经验证的数据库行为？` |
-| `unknowns` | 尚不清楚缺什么材料时，整理事实、未知和下一项调查。 | `$eric-skills:unknowns 开始迁移前，还缺哪些会影响决策的信息？` |
-| `challenge` | 用有后果的反例挑战候选方案，允许没有实质 finding。 | `$eric-skills:challenge 找出这个 revision 检查方案可能失效的事件序列。` |
-| `verify` | 核对重要说法与源码、测试、运行证据是否一致。 | `$eric-skills:verify 现有证据是否真的证明了并发保存正确？` |
-| `compare` | 有多个可行选项时，按同一组真实标准比较取舍。 | `$eric-skills:compare 比较锁住整张地图和按 region 控制版本的方案。` |
-| `prioritize` | 多个问题或行动竞争时，按影响、依赖和成本排序。 | `$eric-skills:prioritize 这些 findings 中哪些应先修，哪些可以明确延期？` |
-| `prediction` | 把一个解释转为能观察、能区分替代解释的预测。 | `$eric-skills:prediction 如果问题是重复重建索引，延迟和日志应出现什么变化？` |
-| `test-idea` | 用反例或小实验检验解释是否成立，并据结果更新判断。 | `$eric-skills:test-idea 设计最小实验区分数据库延迟与Python缓存失效。` |
-| `delegate` | 把可独立工作整理成有输入、范围、交付和验收标准的 brief。 | `$eric-skills:delegate 把SQLite契约测试拆成可以交给另一个agent的任务。` |
-| `checkpoint` | 暂停、换会话或交接时，保存可恢复的任务状态。 | `$eric-skills:checkpoint 记录现在的决定、版本、未决问题和下一步。` |
-| `anchor` | 当讨论或评审不断扩大时，回到最新用户目标与范围。 | `$eric-skills:anchor 我们现在的改动哪些是本次迁移必须做的？` |
-| `compress` | 上下文过长时压缩重复内容，保留约束、证据与未决事项。 | `$eric-skills:compress 把交接记录压缩到下一位agent需要的内容。` |
-| `clarify` | 缺少无法从材料确认的关键答案时，只问最重要的问题。 | `$eric-skills:clarify 找出现在最影响方案选择、需要我回答的问题。` |
-| `grill` | 用户明确想被连续追问时，用少量问题逐轮暴露盲区。 | `$eric-skills:grill 围绕这份迁移计划追问我，重点检查遗漏的假设。` |
+| `explain-concise` | 想先抓住要点，或长研究、长审查结果需要压到能记住的程度。先给答案，保留承重要点、会改变决策的限制和证据状态；需要时说明重要省略。 | `$eric-skills:explain-concise 用我能记住的方式讲这份 RGB-D 研究的结论，我要决定是否开始修复。` |
+| `explain-deep` | 需要真正弄懂、能拿来推理。先核对内容并复用已有研究结论；按你的要求选择一次性解释或辅导式对话。 | `$eric-skills:explain-deep 讲透这个传感器为什么用光轴 Z 表示 depth；我想先通过几个问题找出哪里没懂。` |
 
-`prediction` 先说应该观察到什么；`test-idea` 设计或执行区分性的检查；
-`test-behavior` 建立软件行为的回归证据。`checkpoint` 保留续接状态，
-`compress` 缩短已有上下文；二者可以结合，但并非每次都需要。
+`explain-concise` 不附测验；只有有帮助时才问一个检查问题。`explain-deep`
+可以一次讲清，不要求练习题；只有符合你的偏好时才采用辅导式追问。你说
+“直接告诉我”时直接给答案和理由。帮助下的表现和当次无帮助作答都只是当前
+观察，不能证明延迟保持或迁移，也不能据此断言长期掌握。
+两者都写给对话中的你；写给其他读者的文档用 `write-docs`。设计依据见
+[解释依据与取舍](explanation-sources.md)。
+
+## CogFree 的 28 个认知方法
+
+这些是 `cogfree` 入口内部的操作名和参考，不是额外的公开 skill。调用示例：
+`$eric-skills:cogfree compare 比较两个方案`。其余宿主按上方的原生语法调用。
+
+| 类别 | 方法 | 适用时机 |
+| --- | --- | --- |
+| 理解 | [restate](../skills/cogfree/references/restate.md) | 继续前先复述并确认当前意图。 |
+| 理解 | [clarify](../skills/cogfree/references/clarify.md) | 必要答案无法从上下文或来源找回时，只问一个影响最大的澄清问题。 |
+| 理解 | [grill](../skills/cogfree/references/grill.md) | 用户想进行访谈式追问或持续挑战提案时，逐轮探查。 |
+| 理解 | [reconstruct](../skills/cogfree/references/reconstruct.md) | 通过重建一个概念为何被发明来学习它。 |
+| 检查 | [state](../skills/cogfree/references/state.md) | 恢复当前讨论的状态。 |
+| 检查 | [unknowns](../skills/cogfree/references/unknowns.md) | 还不清楚缺什么材料或证据时，整理决策相关的未知。 |
+| 检查 | [assumptions](../skills/cogfree/references/assumptions.md) | 找出提案或结论的重要假设，并选择需要核验的部分。 |
+| 检查 | [open](../skills/cogfree/references/open.md) | 找出当前思路中仍未解决的重要问题。 |
+| 检查 | [timeline](../skills/cogfree/references/timeline.md) | 按有意义的阶段重建思路如何演变。 |
+| 检查 | [diff](../skills/cogfree/references/diff.md) | 识别讨论中的想法有哪些变化。 |
+| 转换 | [abstract](../skills/cogfree/references/abstract.md) | 从当前思路找出有用的一般模式或原则。 |
+| 转换 | [ground](../skills/cogfree/references/ground.md) | 用机制、例子或情境让抽象想法具体化。 |
+| 转换 | [compress](../skills/cogfree/references/compress.md) | 缩短过长上下文，同时保留目标、决定、版本和证据。 |
+| 转换 | [reframe](../skills/cogfree/references/reframe.md) | 从不同表示或视角探索当前问题。 |
+| 转换 | [compare](../skills/cogfree/references/compare.md) | 按用户限制和具体标准比较多个可行方案。 |
+| 转换 | [synthesize](../skills/cogfree/references/synthesize.md) | 把重要想法综合成连贯模型。 |
+| 转换 | [transfer](../skills/cogfree/references/transfer.md) | 把当前洞见迁移到其他问题、领域或情境。 |
+| 评估 | [challenge](../skills/cogfree/references/challenge.md) | 为候选设计、计划或结论寻找强反例和具体失效案例。 |
+| 评估 | [prediction](../skills/cogfree/references/prediction.md) | 把解释或设计假设转为能与替代解释区分的观察。 |
+| 评估 | [test](../skills/cogfree/references/test.md)（别名：`test-idea`） | 用有区分力的例子或实验检验假设或心智模型；软件回归测试使用独立公开入口 `test-behavior`。 |
+| 评估 | [verify](../skills/cogfree/references/verify.md) | 用源码、测试或运行证据核对重要说法，并说明证据实际能证明什么。 |
+| 续接 | [branch](../skills/cogfree/references/branch.md) | 识别继续探索当前思路的有意义方向。 |
+| 续接 | [anchor](../skills/cogfree/references/anchor.md) | 将漂移的工作或扩大的审查拉回用户已同意的结果和约束。 |
+| 续接 | [checkpoint](../skills/cogfree/references/checkpoint.md) | 长任务暂停、换上下文或换负责人时，保存可恢复的交接。 |
+| 执行 | [next](../skills/cogfree/references/next.md) | 找出继续当前思路的候选下一步。 |
+| 执行 | [prioritize](../skills/cogfree/references/prioritize.md) | 按对当前目标的价值和依赖关系排序竞争问题或行动。 |
+| 执行 | [act](../skills/cogfree/references/act.md) | 把当前回答转成清楚、可立即执行的下一步。 |
+| 执行 | [delegate](../skills/cogfree/references/delegate.md) | 为独立工作准备有明确职责、输入、交付物和验证方式的 brief；本身不启动 agent。 |
+
+`cogfree test`（也可用原本地名 `cogfree test-idea`）检验假设；软件行为测试
+使用 `test-behavior`。`cogfree prediction` 提出可观察的区分标准。
+`cogfree delegate` 只准备交接 brief；实际是否分工、由谁执行以及共享记录位置
+仍由用户授权和项目角色决定。`cogfree clarify` 与 `cogfree grill` 也不会自动
+插入每个任务。
 
 ## Deep Research & Planning 的轮数
 

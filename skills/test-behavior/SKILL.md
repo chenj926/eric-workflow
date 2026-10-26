@@ -5,6 +5,10 @@ description: Design, write, or review unit tests and module integration tests fo
 
 # Unit and module integration test design
 
+This workflow tests software behavior and regression claims. Cognitive `test`
+(also called `test-idea`) examines a hypothesis or mental model; it does not
+replace the unit and module integration evidence described here.
+
 Follow this path for each changed behavior:
 
 1. **Name the claim and owner.** Read the request, changed code, callers and

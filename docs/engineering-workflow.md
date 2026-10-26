@@ -32,7 +32,7 @@ flowchart TD
     F -->|有| X[修复具体问题并复查受影响部分]
     X --> E
     F -->|无| W[文档与交付；复核变化的技术承诺]
-    D -. 有具体不确定性时 .-> Q[assumptions / verify / compare / prioritize]
+    D -. 有具体不确定性时 .-> Q[cogfree 方法：assumptions / verify / compare / prioritize]
 ```
 
 图表达依赖关系，不要求每个节点另建一个 agent、报告或审批。研究阶段沿用
@@ -66,7 +66,9 @@ Module integration 调用真实操作链，例如创建→部分更新→全量�
 不要依赖 sleep 碰运气。fake DB 可证明应用组合，不能证明真实数据库隔离、
 锁或 SQL 行为；这些声明需要对应真实边界的证据。
 
-`test-idea` 检验解释与假设；软件 unit/integration 使用 `test-behavior`。
+`cogfree test`（别名 `cogfree test-idea`）检验解释与假设；软件
+unit/integration 使用独立公开入口 `test-behavior`。CogFree 内部方法是认知操作，
+不会创建 agent，也不会另起一轮研究或开发阶段；交回当前工作流的阶段与计数。
 
 ## 架构和代码质量一起验收
 

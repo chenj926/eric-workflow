@@ -26,16 +26,22 @@ needed merely to use these relationships.
 
 ## Cognitive methods across small, medium and large tasks
 
+The operation names below are methods in the optional `cogfree` entry of this
+collection. Use a relevant method when it changes the current branch; if the
+entry is unavailable, do the bounded reasoning directly. These methods do not
+require a sequence or a separate document for ordinary reasoning.
+
 | Current obstacle | Useful operation | Small application / deeper application |
 | --- | --- | --- |
 | Goal or framing drifting | anchor; restate/state if available | Reconnect one change to the request / recover an interrupted task and evidence. |
 | Important unknown premise | assumptions, unknowns | Identify one default assumption / map interacting unknowns and consequences. |
 | Claim needs support | verify | Read the relevant contract / reproduce a consequential result at its real boundary. |
-| Explanation needs a discriminating check | prediction, test-idea | Predict one observable result / run competing hypotheses against evidence. |
+| Explanation needs a discriminating check | prediction, test or test-idea | Predict one observable result / run competing hypotheses against evidence. |
 | Several viable options | compare | Compare two concrete choices / compare architecture tradeoffs on shared criteria. |
 | Competing next actions | prioritize | Choose the blocking check / order work by impact and dependencies. |
 | Possible omission or bias | challenge | Try one counterexample / test the strongest alternative interpretation. |
 | Mechanism or abstraction unclear | reconstruct, abstract, ground when available | Explain why a boundary exists / derive a general rule and test it on a real case. |
+| User must understand a result or concept | explain-concise, explain-deep | Give the gist with its decision-changing caveat / diagnose the misunderstanding and teach with examples and follow-up questions. |
 | Framing cannot explain evidence | reframe, branch when available | Try another interpretation / build genuinely distinct candidate approaches. |
 | Missing user choice | clarify; grill for requested probing | Ask one necessary question / conduct the requested interview. |
 | Context or handoff too long | compress, checkpoint | Retain the current decision / preserve state, evidence, limits and resume point. |
@@ -45,7 +51,8 @@ Use the current catalog as the source of available names; the optional operation
 above are not hidden package dependencies. No row requires separate activation,
 an agent, or a document just to perform a small piece of reasoning. If the user
 explicitly names a skill, honor that request and load its available instructions.
-Software correctness tests use test-behavior; test-idea examines explanations.
+Software correctness tests use test-behavior; cognitive `test` (also called
+`test-idea`) examines a hypothesis or explanation.
 
 ## Scale changes depth, not the available thinking methods
 

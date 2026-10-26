@@ -1,8 +1,10 @@
 # 在 ChatGPT 使用 Eric Skills
 
-本集合的26个 skills 使用同一份 `skills/` 源码。根目录 `plugin.json` 是
+0.3.0 包含 15 个公开 skills：`cogfree` 收纳 28 个认知方法，其余
+14 个工程、研究、审查、协作、写作和解释入口保持独立。根目录 `plugin.json` 是
 通用插件入口，`.codex-plugin/plugin.json` 与 `.claude-plugin/plugin.json`
 保留宿主兼容性。没有新增 MCP 服务，也不因为打包而获得额外的数据或工具权限。
+源码结构、账号安装和聊天中的实际调用需要分别核验。
 
 OpenAI 当前支持在 ChatGPT 插件中分发 skills，并可在 Chat 或 Work 中通过
 `@` 选择已安装插件。通用格式采用根目录 plugin.json；本地/仓库市场与
@@ -16,8 +18,8 @@ OpenAI 当前支持在 ChatGPT 插件中分发 skills，并可在 Chat 或 Work 
 [Eric Skills 0.2.0](https://chatgpt.com/plugins/Plugin_73e8ec7aa51c8191a26daa5237d62652?open_in_app)。
 创建请求指定 PRIVATE、无共享对象；插件出现在个人 Created by me 目录，
 远端返回 installed/enabled，列出全部26个入口。下载回来的完整 skills 与
-维护源逐文件一致。这证明注册、安装和内容完整；新聊天中的实际调用仍应
-按文末场景检查。
+维护源逐文件一致。这是 0.2.0 的历史核对记录：证明当时的注册、安装和内容
+完整；不能证明后续版本已更新，也不能代替新聊天中的实际调用检查。
 
 个人目录与 workspace 分享是不同路径。这个账号没有 active workspace，
 workspace 的分享列表和权限更新接口不能用于证明个人插件不存在或未安装。
@@ -36,8 +38,10 @@ git archive --format=zip --prefix=eric-skills/ \
   plugin.json skills docs README.md LICENSES scripts tests AGENTS.md
 ```
 
-这是打包命令，不会自行上传或安装。后续发布应更新同一个个人插件，
-并重新核对版本、26个技能和引用资源。不要重新创建一组同名插件。
+这是打包命令，不会自行上传或安装。更新时应沿用同一个个人插件，并对照
+源码目标检查版本、15 个公开入口、`cogfree` 中的 28 个方法引用及资源；不要
+把28个方法建成独立技能，也不要重新创建同名插件。更新后的账号状态和 GUI
+发现仍需单独核验。
 
 ## Ubuntu 本地安装与 ChatGPT 账号安装
 
@@ -59,10 +63,12 @@ Codex 中安装 eric-skills 只建立本地安装状态；还应检查实际发�
 
 ```text
 创建或更新我的私有插件 Eric Skills，技术名称 eric-skills。
-以提供的 eric-workflow 仓库/包为唯一技能源码，保留全部26个平级入口、
-各自的 SKILL.md 和引用的 resources，不要只提炼成一个总提示词。
-默认入口是 workflow；deep-research-planning、develop、coordinate-dev
-及其他技能仍可单独选择。保留原有职责、验收和真实证据边界。
+以提供的 eric-workflow 仓库/包为唯一技能源码，按源码保留15个公开入口：
+`cogfree` 和另外14个独立 skill。保留 `cogfree` 的 SKILL.md、28个方法资源，
+以及其他入口各自的 SKILL.md 与引用资源；不要把28个方法扩成独立入口，
+也不要只提炼成一个总提示词。默认入口是 workflow；deep-research-planning、
+develop、decide、coordinate、coordinate-dev 及其他技能仍可单独选择。
+保留原有职责、验收、用户授权和真实证据边界。
 保持 private，不发布公共目录，不新增 MCP 服务或连接权限。
 创建后列出实际注册的技能，与包内目录逐项对照，报告缺失或不支持的项。
 ```
@@ -87,7 +93,10 @@ Codex 中安装 eric-skills 只建立本地安装状态；还应检查实际发�
 
 ## 账号内验收
 
-检查插件实际为 private；目录包含26个预期入口；在新聊天中分别试一次
+检查插件实际为 private；目录包含15个预期公开入口，且 `cogfree` 的28个方法
+资源可读取；在新聊天中按宿主语法用 `cogfree` 加方法名调用一次内部方法，
+不要假定支持 `eric-skills:cogfree:compare` 这种嵌套命令。再分别试一次
 小改写、明确查证、指定三轮研究和无本地 shell 的开发请求。预期分别是
 轻量处理、查证、有真实独立能力才计数、如实区分可完成工作与执行缺口。
-包结构和本地加载通过不等于这些账号内检查已经通过。
+以上是更新验收目标，不是已经完成的 GUI/账号验证。包结构和本地加载通过
+不等于这些账号内检查已经通过。

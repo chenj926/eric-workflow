@@ -4,6 +4,9 @@ Skill 描述方法，角色定义这次负责什么，宿主/模型决定在哪�
 `develop` 提供完整交付流程；`coordinate-dev` 把阶段工作接到实际参与的
 agents/subagents；`coordinate` 让每位参与者进入用户指定的角色，到指定
 位置交流。这三个职责互相配合。通常只调用 develop，它会按需要进入协作分支。
+CogFree 的 `delegate` 操作只准备一份任务 brief；它不会创建 agent。是否分工、
+参与者、权限和交流位置仍按用户指定的角色与授权决定；内部操作也不会重开
+正在进行的研究或开发阶段。
 
 ## 单个 Codex 会话
 
@@ -126,6 +129,11 @@ Codex/Claude 推荐安装 `eric-skills` 插件，调用分别为
 | Gemini CLI | `.agents/skills/`，兼容 `.gemini/skills/` | `~/.agents/skills/`，兼容 `.gemini/skills/` | `/skills list`、`/skills reload` |
 | Antigravity App / IDE | `.agents/skills/` | `~/.gemini/config/skills/`；IDE 兼容 `~/.gemini/antigravity/skills/` | App 支持 `/skill-name`；IDE 可检查 Customizations 并点名 |
 | Antigravity CLI | `.agents/skills/` | `~/.gemini/antigravity-cli/skills/` | `/skill-name` |
+
+CogFree 内部方法使用所属入口加方法参数，而不是以独立的 `$skill-name` 调用：
+Codex 输入 `$eric-skills:cogfree compare ...`，Claude Code 输入
+`/eric-skills:cogfree compare ...`，Antigravity 输入 `/cogfree compare ...`。
+不要假设存在 `eric-skills:cogfree:compare` 这样的嵌套命令。
 
 路径依据：[Codex](https://developers.openai.com/codex/skills/)、
 [Claude Code](https://code.claude.com/docs/en/skills)、

@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "eric-skills",
-      "description": "Eric's skills for research, planning, development, independent review and clear technical writing.",
+      "description": "Eric's skills for research, planning, development, independent review, clear technical writing and explanation.",
       "source": "./"
     }
   ]

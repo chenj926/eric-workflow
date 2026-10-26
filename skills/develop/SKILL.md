@@ -83,8 +83,10 @@ defects or eliminate independent feedback.
 Use decide or equivalent reasoning when the next action changes: uncertainty,
 new evidence, a test failure, a handoff or a review finding. Use assumptions for
 consequential premises, verify for claims, compare for real alternatives and
-prioritize for competing gaps. Do not ask the user to choose each skill, run every
-method, or load a skill before every tool call.
+prioritize for competing gaps. These cognitive methods are grouped under optional
+`cogfree` in this collection; if it is absent, reason directly. Use only the
+method that matters to this branch. Do not ask the user to choose each skill, run
+every method, or load a skill before every tool call.
 
 Functional work normally establishes relevant unit behavior, then real module
 composition with only external dependencies substituted. Add multi-module/system

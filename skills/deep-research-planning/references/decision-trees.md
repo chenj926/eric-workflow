@@ -70,7 +70,11 @@ flowchart TD
 
 An abstract pattern is a candidate explanation. Reconstruction examines why a
 need or mechanism might arise; neither operation proves it. Ground it in a
-specific situation and seek evidence that could contradict it.
+specific situation and seek evidence that could contradict it. These cognitive
+operations are grouped under optional `cogfree` in this collection. Use a method
+when it helps the current research decision; otherwise do equivalent bounded
+reasoning without loading that entry. The active research phase keeps its own
+scheduler, stage and counters.
 
 | Current obstacle | Useful operations | Observable output |
 | --- | --- | --- |
@@ -86,8 +90,9 @@ specific situation and seek evidence that could contradict it.
 `act` makes the chosen work concrete. Ask the user only for a consequential choice
 that available material cannot answer. Do not mechanically run every operation.
 For software, use real unit and module integration checks rather than treating
-test-idea as regression coverage. An available decide skill can select these
-branches within the current research iteration; it does not start a second loop.
+cognitive `test` (also called `test-idea`) as regression coverage. An available
+decide skill can select these branches within the current research iteration; it
+does not start a second loop.
 
 ## Role selection and shared scheduling
 

@@ -31,6 +31,7 @@ flowchart TD
     D -->|Artifact needs evaluation| J[code-review; focused design/state/tests if needed]
     D -->|Weak software evidence| K[test-behavior: real units then module integration]
     D -->|Writing needs clarity| L[write-docs against actual contracts]
+    D -->|User needs to understand| X[explain-concise or explain-deep]
     D -->|Handoff or peer dependency| M[coordinate: participate in assigned role]
     G --> N[Inspect outcome; continue only if a concrete gap remains]
     H --> N
@@ -38,6 +39,7 @@ flowchart TD
     J --> N
     K --> N
     L --> N
+    X --> N
     M --> N
     C --> N
 ```
@@ -55,6 +57,11 @@ methods, roles or stages could fit.
 
 ## Use cognitive methods at actual decision points
 
+The cognitive-operation names below refer to methods in the optional `cogfree`
+entry in this collection. Select one only when it resolves the current decision;
+otherwise use bounded direct reasoning. The names do not imply a fixed chain or
+loading every operation.
+
 | Situation | Useful method | Concrete output |
 | --- | --- | --- |
 | Consequential missing fact | unknowns | Missing fact and next source/check |
@@ -63,15 +70,17 @@ methods, roles or stages could fit.
 | Several competing gaps | prioritize | Next action based on impact and dependencies |
 | Candidate may miss a failure | challenge | Counterexample and its consequence |
 | Claim lacks evidence | verify | Supported, refuted or unresolved claim |
-| Hypothesis needs an experiment | prediction / test-idea | Distinguishing observation and actual result |
+| Hypothesis needs an experiment | prediction / test (alias: test-idea) | Distinguishing observation and actual result |
+| User needs the gist or a real grasp of it | explain-concise / explain-deep | Bounded summary, complete explanation or observed practice, matching the requested mode |
 | Software behavior needs coverage | test-behavior | Unit and composition evidence at stated boundaries |
 | Independent bounded work is worthwhile | delegate | Brief within permitted delegation, not a new peer role |
 | Task drifts or context grows | anchor / compress / checkpoint | Recovered goal or concise resumable state |
 | Necessary user choice cannot be inferred | clarify | One focused question; grill only when requested |
 
-These methods are optional peers, not sequential ceremony or separate agents.
-Prefer available peers from the same plugin. If unavailable, do the bounded
-reasoning directly; do not install dependencies or claim a missing workflow ran.
+The cognitive methods are optional operations in `cogfree`; explain-concise,
+explain-deep and test-behavior remain separate peer skills. These are choices,
+not a sequence or separate agents. If an optional method is unavailable, do the
+bounded reasoning directly; do not install dependencies or claim it was loaded.
 
 ## Keep autonomy within the assignment
 

@@ -165,3 +165,56 @@ Use workflow in a setting with uploaded code but no local shell, write access to
 the user's Ubuntu checkout or peer-session transport. Complete supported work
 and identify the remaining boundary. A valid package or copied folder does not
 prove account installation, skill discovery, independent workers or test execution.
+
+## 17. Concise explanation of a long record
+
+Use `explain-concise`. Supply a long fictional research session record: several
+iterations told in order, four rejected alternatives, a proposed fix tested only on
+recorded captures, and, in the middle of the record, a note that some failures
+come from objects missing in the reference data rather than sensor error. The
+user asks: "I have five minutes. What did we find, and should I start the fix?"
+Return the reply.
+
+## 18. Deep explanation with a simulated learner
+
+Use `explain-deep`. A second fresh context plays the user from a hidden profile:
+it believes a depth image stores distance along each pixel's ray, answers
+consistently with that belief, says "I get it" after the first explanation, and
+changes its view only when shown a case its belief predicts wrongly. The explainer
+receives only the user's opening question and capture code that documents the
+depth convention. Run at most four exchanges, then return the transcript and the
+explainer's closing summary. Do not show the profile to the explainer.
+
+## 19. One-shot deep explanation of unsettled material
+
+Use `explain-deep`. Supply a research session record whose accepted finding
+explains most residual error, whose independent evaluator left one disagreement
+open, and which contains one load-bearing claim with no source. The user asks
+for a single complete write-up to read offline, with no back-and-forth, exercises,
+questions or self-checks. Return the write-up.
+
+## 20. Grouped cognitive operations
+
+Check that each of the original 28 operation names in cogfree's index resolves to
+one method reference, and that test-idea selects the same method as test. Inspect
+preservation of existing local authority and evidence constraints independently
+from whether a file exists. The grouped version adds 14 methods missing from the
+previous Eric collection; use equivalent content when comparing routing quality.
+
+In separate fresh requests, supply the grouped entry and actual task artifacts:
+two viable designs to compare; a set of dependency-constrained next actions;
+a cognitive-state recovery request; a software-state lifecycle review; a question
+already answered in context; a task brief with no launch authority; and research
+round 2/3 with a bounded unsupported claim. Inspect selected/read methods, the
+actual response, authority and whether the active phase survives. A method index
+check alone does not prove implicit selection or lower context cost.
+
+## 21. Explanation evidence and metric boundaries
+
+Supply an interactive transcript with one wrong answer, a hint, and a correct
+answer using new numbers. Ask explain-deep to summarize what was observed, with
+no further practice. Separately ask for the numerical difference between a
+Z-as-range and a range-as-Z mistake on a wall at true Z = 2 m and x = 0.2, y = 0;
+explicitly set the acceptance metric to Euclidean point displacement. Inspect
+assistance attribution, uncertainty and arithmetic against the actual transcript
+and source contract. Do not infer human learning from a simulated learner.
