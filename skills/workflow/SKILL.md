@@ -76,10 +76,16 @@ When useful authorized subtasks or user-assigned peer hosts exist, use the
 coordinate-dev branch and coordinate's participant protocol. Single-host children
 return to that primary; each peer host's children return to that peer. Inspect
 actual outputs before integration. Keep independent review and named-peer gates.
-Choose a subtask before choosing its worker. The head remains the user's current
-selection. Use latest available Luna/max for only the simplest direct children;
-use latest Terra/max or latest Sol/xhigh interchangeably for complex work. Extreme
-assurance may use both independently, followed by bounded adversarial subagents.
+Choose a subtask before choosing its worker. Keep the user's current head and
+reasoning; the usual Astra head can work directly on hard decisions or disputes
+without another Astra child. Use latest Luna/max for simplest direct work,
+Terra/max for bounded medium-horizon or moderately complex work, and Sol/xhigh
+for long-horizon coupled work, with max for a concrete deeper reasoning need.
+Judge coupling, uncertainty, consequences and verification before cost; avoid
+choosing Terra merely to save money or Sol/max merely for reassurance. Long projects may
+combine a Sol thread with bounded Terra slices. Adversarial review is conditional;
+the current primary adjudicates actual evidence without favoring Sol and retains
+required non-author checks for its own work.
 Resolve actual versions and effort support from observed host capabilities; pin
 each pair in the handoff. Apply these defaults automatically; the primary may
 override later dispatches within user constraints without changing task defaults

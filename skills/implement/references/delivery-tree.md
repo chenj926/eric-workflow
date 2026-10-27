@@ -16,12 +16,15 @@ A single Codex session may retain architecture and integration while a worker
 implements a bounded component or writes tests in disjoint files. A fresh
 non-author evaluator inspects the integrated result. Do not dispatch one worker
 per skill, assign overlapping source/docstring files, or count the worker's own
-review as independent acceptance. The head stays the user's selected agent.
-The simplest direct children use latest Luna/max; complex children use latest
-Terra/max or latest Sol/xhigh. Resolve and record actual supported pairs instead
-of freezing version IDs. Extreme assurance may use both, then bounded adversarial
-checks; keep their calls inside the current task budget and preserve non-author
-acceptance. A small coupled change can remain with its current owner.
+review as independent acceptance. Keep the user's head model and reasoning.
+The usual Astra head may directly handle a hard contract or dispute without
+another Astra child. Use latest Luna/max for simplest direct children,
+Terra/max for bounded medium-horizon or moderately complex work, and Sol/xhigh
+for long-horizon coupled work, with max for a concrete deeper reasoning need.
+Judge task fit before cost; avoid choosing Terra merely to save money or Sol/max
+merely for reassurance. Resolve supported pairs. For adversarial work, the primary judges
+evidence without favoring Sol, preserves required non-author acceptance for its own work,
+and keeps all calls within the current budget. A coupled change may stay local.
 Apply these defaults automatically; the primary may override a later dispatch
 within user constraints without changing the task defaults or the running child.
 

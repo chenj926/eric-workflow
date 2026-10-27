@@ -347,7 +347,11 @@ def _runtime_ready_workflow(workflow: JsonObject) -> RuntimeWorkflow:
 def _automatic_model(
     role: str, models: dict[str, RuntimeModel], aliases: dict[str, str], effort_value: object
 ) -> tuple[str, str]:
-    """Choose a declared supported complex pair, using family order only as a tie-break."""
+    """Resolve the bounded-work default; the primary selects other task routes.
+
+    This helper has no task semantics or cost model. Long-horizon coupled work
+    selects latest_sol and its justified effort in a profile or dispatch override.
+    """
     has_complex_pair = False
     for family in COMPLEX_FAMILIES:
         model_id = aliases.get(family)

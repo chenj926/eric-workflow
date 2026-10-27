@@ -17,14 +17,19 @@ research or development phase. Keep all other public skills independent.
 Keep entrypoints focused. Put substantial conditional detail in linked resources
 inside the same skill. Do not create required dependencies between peer skills,
 duplicate a research orchestrator, or freeze changing model versions into skills.
-Apply the user's routing defaults automatically. The head is their currently
-selected agent; the simplest direct child tasks use latest Luna/max; complex children use latest
-Terra/max or latest Sol/xhigh. Extreme assurance may use both, then bounded
-adversarial checks. Resolve actual IDs from observed host capabilities and record
-model/effort together for each dispatch. The primary may override a dispatch or
-revise inferred task choices within explicit user constraints; one-call overrides
-leave task defaults intact. Do not ask the user to choose every pair. Peer roles
-remain user-assigned.
+Apply routing defaults automatically. Keep the user's current head and reasoning
+setting; the user usually selects Astra. References to Astra helping or judging
+mean that current primary works directly, not that another Astra must be spawned.
+Use latest Luna/max for the simplest direct children, latest Terra/max for
+bounded medium-horizon or moderately complex work, and latest Sol/xhigh for
+long-horizon coupled work. Use Sol/max when a concrete unresolved difficulty or
+costly failure warrants more reasoning. Judge fit from coupling, uncertainty,
+failure consequences and verification difficulty before cost; do not default to
+Terra for cheapness or Sol/max for reassurance. For adversarial reviews, the
+primary adjudicates actual evidence without favoring Sol or treating agreement
+as proof. Preserve required non-author review when the primary authored the candidate.
+Resolve actual model/effort pairs from host evidence. Scoped dispatch overrides
+leave task defaults intact; explicit user constraints and peer roles still apply.
 
 Preserve user intent, existing authority, exact artifact review, and proportional
 checks. A skill revision should improve a demonstrated decision or outcome, not

@@ -20,9 +20,14 @@ both deliverables and rechecks their interaction. If policy requires independent
 review, a non-author reviews the integrated candidate; worker self-review and
 the primary's inspection do not replace that gate.
 
-The head remains the user's selected agent. For children, use latest Luna/max
-only for the simplest direct work, or latest Terra/max or Sol/xhigh for complex
-work. Extreme assurance may use both independently, then adversarial checks.
+The head retains the user's selected model and reasoning. It may work directly
+on difficult contracts or disputes; the user's usual Astra head does not imply
+an extra Astra child. Use latest Luna/max for simplest direct children,
+Terra/max for bounded medium-horizon or moderately complex work, and Sol/xhigh
+for long-horizon coupled work, with max for a concrete deeper reasoning need.
+Adversarial children first judge independently; the primary settles consequential
+disputes against evidence without preferring Sol. Preserve required non-author
+review when the head authors the candidate.
 Read [model routing](model-routing.md) for concrete selection and limits. State
 the parent/recipient and actual resolved pair in the handoff; do not freeze a
 changing version or assume a particular CLI or agent API is available.
@@ -66,8 +71,8 @@ Read-only paths:
 Dependencies, interface and ownership transfers:
 Expected output and canonical return location:
 Validation commands, environment and evidence boundary:
-Task difficulty / resolved model and effort / capability source:
-Shared call allowance and current head (unchanged):
+Task coupling, uncertainty, consequences / model and effort / capability source:
+Shared call allowance and current head model/reasoning (unchanged):
 Stop condition / further delegation allowed?:
 Acceptance owner and remaining independent gates:
 ```

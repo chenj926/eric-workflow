@@ -1,20 +1,32 @@
 # Selecting models for delegated research
 
-The primary keeps the model the user already chose and applies the routing
-defaults automatically. The user need not choose each worker's model or effort.
+The primary keeps the model and reasoning setting the user already chose and
+applies routing defaults automatically. The user need not choose each worker's model or effort.
 Use the bounded task and observed host capabilities to resolve the default pair.
 The task config may keep model and effort as `auto`; the dispatch uses the
 concrete resolved values.
 
-Under the current user policy, use the latest available Luna family at `max`
-for the simplest, most direct delegated tasks. For complex tasks, choose either
-the latest available Terra family at `max` or the latest available Sol family at
-`xhigh`, according to fit and availability. These are permitted alternatives,
-not a mandatory escalation ladder or a random choice. If one complex option is
-unavailable, use the other supported option without seeking renewed permission;
-respect any more specific task assignment. A simple task can remain with the
-primary when no suitable worker is available and the scope permits it, but a
-required independent evaluation cannot be replaced by the author's self-review.
+Use latest Luna/max for simplest direct children, latest Terra/max for bounded
+medium-horizon or moderately complex work, and latest Sol/xhigh for long-horizon
+coupled work. Use Sol/max when a concrete unresolved difficulty or costly failure
+warrants deeper reasoning. Consider coupling, uncertainty, consequences and
+verification difficulty before cost. Do not habitually choose Terra for cheapness
+or Sol/max for reassurance. A long mechanical task may stay with Luna/Terra;
+a shorter but demanding coupled problem may need Sol. No prior failure or model
+quota is required. Reassess at meaningful changes of evidence or scope.
+
+The primary usually is the user's selected Astra. References to Astra helping
+or judging mean direct work by that current primary, with its current reasoning
+setting. Do not spawn an Astra child or alter the head to implement that wording.
+The primary may resolve a difficult premise, investigate a counterexample or
+integrate the results while children handle independent work. Sol can retain
+the coupled research thread while Terra handles stable bounded slices.
+
+If Terra is unavailable, a supported Sol route may take bounded work within the
+budget. If Sol is unavailable for demanding coupled work, the primary can retain
+that thread and delegate suitable bounded parts; do not silently substitute
+Terra for the entire unresolved problem. Preserve any unmet independent-review
+requirement: an author's self-review cannot fulfill it.
 
 Resolve each family's latest member from the host's observed catalog or a
 verified explicit runtime alias. Do not sort model names as strings, invent a
@@ -30,14 +42,18 @@ apply. A one-call override leaves the task defaults intact; edit the task profil
 only to persist a change. A running child's model does not change retroactively.
 See [configuration.md](configuration.md) for automatic resolution and overrides.
 
-For unusually demanding verification, the primary may use both complex options
-in separate fresh independent contexts and then assign bounded adversarial
-subagents to investigate consequential points. Reserve all calls, concurrency
-slots, and logical depth against the same shared task budget; no child may make
-hidden nested calls. The primary resolves disagreements against evidence, not
-by vote. Independent evaluators must inspect the actual candidate and must not
-review their own work. A different model label alone does not establish
-independence.
+For demanding verification, the primary may use Terra and Sol in fresh independent
+contexts, then bounded adversarial follow-ups challenging both sides' material
+claims and investigating disputes.
+Extra critics are optional, not a fixed stage. Reserve all calls and follow-ups,
+slots and depth against the same shared budget; no hidden nested calls.
+The current primary adjudicates against the raw artifact and acceptance criteria
+without favoring Sol, a longer response or its own initial view. Compare claims
+without model labels when practical, retaining attribution separately. Reproduce
+disputed behavior or identify a discriminating check when evidence is insufficient.
+Either side, a supported combination or an unresolved result may be appropriate.
+The primary may repair the candidate, but its work still needs required non-author
+review. A different model label alone does not establish independence.
 
 Only request effort levels supported by the actual invocation. Never silently
 lower an explicit effort or translate `max` or `xhigh` to `null`. `null` means

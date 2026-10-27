@@ -14,9 +14,10 @@ Use sections when applicable. Never fill unknown evidence with a claimed success
 | Field | Value | Source: user / existing / inferred / default | Reason |
 | --- | --- | --- | --- |
 
-- Config path; primary's chosen model; runtime observations and source/date;
+- Config path; primary's chosen model and reasoning (unchanged); runtime observations and source/date;
   task-default role profiles, aliases, and resolved model/effort pairs:
 - Consequential one-dispatch overrides, their reason and affected invocation:
+- Consequential route choices: coupling, uncertainty, failure impact and available verification:
 - Any explicitly authorized native adaptation and its host evidence:
 - Changes requested by later prompts and their impact:
 - Shared limits; attempted / valid iterations; agent calls used / reserved:

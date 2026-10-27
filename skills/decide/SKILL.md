@@ -94,12 +94,28 @@ for collaboration or appoint yourself to that role. Internal worker dispatch
 follows the user's routing and task authority; peer-host assignments remain
 unchanged. Ask only for a missing choice that actually blocks the dependent work.
 
-For child selection, retain the user's head. The simplest direct tasks use latest
-available Luna/max; complex tasks use latest Terra/max or latest Sol/xhigh as
-interchangeable options. Choose both plus bounded adversarial subagents only when
-extreme assurance is warranted. Pin actual supported model/effort pairs from the
-host catalog, preserve shared budgets, and never confuse choosing a route with
-permission to launch or replace an assigned peer.
+Keep the user's head model and reasoning setting. The usual Astra head can
+investigate, design, run checks or adjudicate directly; no extra Astra or effort
+increase is implied. For children, use latest Luna/max for simplest direct work,
+Terra/max for bounded medium-horizon or moderately complex work, and Sol/xhigh
+for long-horizon coupled work. Choose Sol/max when a concrete unresolved
+difficulty or costly failure warrants deeper reasoning. Neither task length nor
+file count alone determines the route.
+
+First assess dependency coupling, uncertainty, failure consequences and the
+available verification. Then consider cost and latency within the user's budget.
+Do not repeatedly select Terra merely for cheapness or Sol/max for reassurance.
+Give a brief task-specific reason for consequential choices; no scorecard,
+mandatory escalation ladder or model-use quota is needed. Sol may own a coupled
+thread while Terra handles stable slices. Reassess when evidence changes; later
+bounded work can return to Terra or Luna.
+
+Use adversarial children only for a concrete need. The primary compares their
+claims against raw evidence and acceptance criteria, without favoring Sol for
+its model tier or confident presentation. An unresolved dispute can require a
+discriminating check instead of a winner. Preserve non-author review for the
+primary's own work. Resolve supported child pairs from host evidence, retain
+shared limits and peer assignments, and do not treat a route as launch authority.
 Apply routing defaults automatically and adjust inferred choices when evidence
 changes. A one-dispatch override stays local to that call unless the task profile
 is deliberately updated; explicit user pins and constraints still apply.

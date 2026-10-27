@@ -10,11 +10,15 @@ The authorized primary keeps the task contract, architecture and integration.
 Keep a small coupled change local. When permitted and useful, send a bounded
 independent task to an internal worker: source investigation, a component with
 clear contracts, or tests in separate owned files. Give goal, inputs, paths,
-output, checks and stop condition. Keep the user's current head model. Use latest
-Luna/max only for the simplest direct children, latest Terra/max or Sol/xhigh for
-complex ones, and both plus bounded adversarial children only for extreme
-assurance. Resolve actual IDs from available host evidence and pin each effort
-with its model; do not lower unsupported effort silently or alter peer roles.
+output, checks and stop condition. Keep the user's head model and reasoning.
+The usual Astra head may work directly on hard decisions or disputes; no extra
+Astra child is implied. Use latest Luna/max for simplest direct children,
+Terra/max for bounded medium-horizon or moderately complex work, and Sol/xhigh
+for long-horizon coupled work, with max for a concrete deeper reasoning need.
+Judge coupling, uncertainty, consequences and verification before cost. In
+adversarial review, the current primary judges evidence without favoring Sol;
+its own work retains required non-author checks. Resolve supported child pairs
+without changing peer roles or the shared budget.
 Apply defaults automatically. The primary may override a later dispatch within
 user constraints; a one-call override leaves task defaults intact.
 Do not allocate a worker per skill or parallelize overlapping edits.

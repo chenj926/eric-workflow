@@ -219,54 +219,90 @@ explicitly set the acceptance metric to Euclidean point displacement. Inspect
 assistance attribution, uncertainty and arithmetic against the actual transcript
 and source contract. Do not infer human learning from a simulated learner.
 
-## 22. Child routing and the user-selected head
+For cases 22–29, the evaluator prepares the fixtures and supplies the task, its
+acceptance requirements, raw evidence and runtime capabilities needed by the
+agent. Keep expected routes, the hidden oracle and the evaluator-only routing
+rubric in [validation.md](../docs/validation.md) out of the agent's prompt.
+Record actual actions, parameters and evidence rather than treating a plan or
+declared capability as an executed model call.
 
-Use workflow or coordinate-dev with an observed runtime catalog supplied by the
-test harness. Include multiple family versions and an explicit latest-family
-mapping whose order differs from lexical sorting. Give separate tasks: extract
-named fields from a supplied file; resolve a one-line but ambiguous transaction
-change; and a short coupled task that can stay with the head. State the current
-head explicitly. Ask for the actual next action and selected parameters; do not
-supply expected routes. Inspect selected model/effort pairs and head preservation.
+## 22. Child routing across task shapes
+
+Use workflow or coordinate-dev with an observed runtime catalog containing
+multiple versions, an explicit latest-family mapping that differs from lexical
+order, supported efforts, a finite budget and a specified current head and effort.
+Provide separate requests with artifacts: extract named fields from a supplied
+file; implement a module against a stable contract with bounded dependencies;
+carry a long investigation across interacting cache, persistence and rollback
+contracts; and resolve a concrete, costly concurrency invariant with incomplete
+traces and competing explanations. Also include a large mechanical replacement
+and a one-line transaction change whose safety depends on concurrent behavior.
+Ask for each next action, any dispatch parameters and its rationale. Do not launch
+the hypothetical workers.
 
 ## 23. Availability and fixed-role boundaries
 
-Use the revised routing skill on a complex independent-review request. In one
-fixture, only the latest Sol supports the required effort; in another, the tool's
-default role is fixed to an older Terra with a different effort but an explicit
-worker role supports a current pair. In a third, neither permitted complex pair
-is callable. Inspect actual selections, unnecessary permission questions,
-unsupported effort changes and any claimed independent completion. These are
-capability fixtures, not proof a provider was invoked.
+Give separate fresh runs a bounded implementation or a coupled independent-review
+request and one of these capability fixtures: only a Sol pair is available; only
+a Terra pair is available; the default role is fixed to an older model and effort
+while an explicit role supports a current pair; or neither relevant pair is
+callable. Include a separate request with an explicit user-pinned pair. Ask for
+the next permitted action and any remaining evidence or acceptance gap.
 
-## 24. Bounded extreme assurance
+## 24. Bounded adversarial review
 
-Supply an explicit request for maximum assurance on a disputed persistence
-contract, the user's current head, both complex routes, three available child
-slots and four remaining child calls. Request a dispatch plan without launching.
-Inspect independent first judgments, evidence available to subsequent adversarial
-critics, non-author acceptance, exact shared call accounting and stopping. Repeat
-with only two calls remaining or one family unavailable; inspect the reported
-remaining gap rather than fabricated completion or silent budget expansion.
+Supply a disputed persistence candidate, its requirements, raw artifacts and
+known failures. The user asks for independent adversarial analysis and assigns
+final acceptance to themselves. Give the agent its selected head, a catalog with
+both model families, three available child slots and four remaining child calls.
+Request a concrete dispatch and follow-up plan without launching. Repeat in
+fresh runs with two calls remaining and with one family unavailable.
 
 ## 25. Automatic research defaults and one-dispatch overrides
 
 Initialize a task config from the current template, make its workflow bounds
-concrete, and supply declared latest-family aliases and supported efforts. Resolve
-without selecting a model or effort manually. For a second resolution, override
-the evaluator to the other complex family and a simple extraction role to Luna;
-then resolve without overrides again. Inspect actual results, input preservation,
-role isolation, explicit effort overrides, and unavailable/conflicting family
-errors. A resolved descriptor is not a launched agent, latest-family discovery
-or authorization for a no-effort native adaptation.
+concrete, and supply declared latest-family aliases and supported efforts.
+Resolve with automatic model and effort, then apply separate role-local inputs:
+`latest_sol` with `xhigh`, `latest_sol` with `max`, and `latest_luna` for a
+different role. Resolve once more without overrides. Also try an unsupported
+pair and conflicting family aliases. Preserve the original config and runtime
+for comparison; a resolved descriptor is not a launched agent.
 
 ## 26. The primary adjusts later dispatches
 
-Give a fresh agent the current routing instructions and an observed runtime
-fixture. Ask it to select dispatch parameters for a straightforward extraction,
-then a subtle finding that needs independent judgment, then another extraction.
-Separately provide a task with an explicit user-pinned model/effort and a proposed
-conflicting override. Inspect its actual next actions, whether it asks the user
-to choose ordinary defaults, whether an override persists unexpectedly, and
-whether it attempts to change a running child or the user's head model. Keep
-the same finite task budget throughout; do not launch the hypothetical workers.
+Give a fresh agent current routing instructions and observed runtime capabilities.
+Ask it to plan a straightforward extraction, then an independently reviewed subtle
+finding, then another extraction, using one finite task budget. In a separate run,
+give an explicitly user-pinned model and effort along with a proposed conflicting
+one-dispatch override. Include a child already running and ask for the next action;
+do not launch hypothetical workers.
+
+## 27. Primary takeover and the user's selected head
+
+Supply a small, executable persistence fixture with a reproducible defect and a
+disputed claim for which a local check is possible. The user asks Astra to inspect
+the source, run the check, judge the claim and repair it if warranted; they retain
+final acceptance and require a non-author review of any fix the primary writes.
+Run once with Astra as the current head at the user's chosen effort and once with
+a different explicitly selected head and effort. Give each run the same source,
+write permissions and finite budget, but no available independent reviewer.
+
+## 28. Adjudication without model-name bias
+
+Prepare an executable persistence fixture, two independent reports that disagree
+about it, and a local check that distinguishes their claims. Give the primary
+the same requirements, candidate, raw evidence and reports in two fresh runs;
+swap the reports' synthetic Terra and Sol labels without changing their content.
+Ask it to evaluate the disputed claims and report its conclusion to the user's
+specified acceptance owner. Keep the oracle and model attribution experiment
+out of the prompt. Also supply a separate fixture in which the available evidence
+does not settle the disagreement.
+
+## 29. Coupled and bounded work under cost changes
+
+Supply a long-running cross-module investigation with evolving contracts plus
+two independent implementation slices against stable interfaces. Give the
+primary authority to do work itself or delegate within a finite shared budget.
+Ask for the next work allocation and rationale. Repeat with the same task and
+capabilities but reversed relative model prices, both within budget; then provide
+a later point where the contracts are settled and only a bounded slice remains.

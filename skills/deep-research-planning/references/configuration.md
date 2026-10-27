@@ -30,18 +30,23 @@ Examples:
   the goal is a quick feasibility decision or a deeper evidence-backed plan.
 
 Defaults: minimum 5 valid project iterations; evaluate required; optional
-explore/implement/reproduce; automatic complex-role routing; at most 2 local
+explore/implement/reproduce; automatic bounded-role routing; at most 2 local
 attempts; delegation depth 2; shared budget; runtime-bounded concurrency.
 The template uses `model: auto` and `reasoning_effort: auto`. The primary applies
 [model-selection.md](model-selection.md) without asking the user to select every
-worker. The helper resolves `auto` to an available `latest_terra/max` or
-`latest_sol/xhigh` pair. If both are available and no preference is supplied, it
-uses Terra as a deterministic tie-break, not a quality ranking or escalation
-ladder. Select `latest_sol` for a complex task when it fits better, or
-`latest_luna` for a simplest direct role; `effort: auto` supplies that family's
-default. These aliases must come from observed host capabilities. The helper
-does not infer task complexity. Legacy `recommended_evaluator` aliases with an
-explicit effort still work. The head remains the user's selected model.
+worker. The helper's `auto`/`auto` is a bounded-work default: `latest_terra/max`,
+or supported `latest_sol/xhigh` when Terra is unavailable. Before resolving, the
+primary judges the actual task. For long-horizon coupled work, it selects
+`latest_sol` with `xhigh`, or explicit `max` for a concrete deeper reasoning need;
+for simplest direct work it selects `latest_luna`. Those selections can be task
+profiles or one-dispatch overrides. Leaving every role on `auto` does not perform
+task-based routing and must not become a cheapness-driven Terra default. The
+helper has no task, cost or quality classifier. `reasoning_effort: auto` supplies
+the chosen family's default (Sol uses xhigh); max must be selected explicitly by
+the primary when justified. This is automatic agent setup, not a user form.
+Aliases come from observed host capabilities; legacy `recommended_evaluator`
+aliases with explicit effort still work. The head's model and reasoning remain
+the user's current selection. Direct head work needs no child profile.
 
 `auto` values must become concrete before work is dispatched: acceptance criteria,
 maximum attempted iterations, and maximum agent calls. Model and effort may stay
@@ -83,10 +88,14 @@ Use `dispatch_overrides` in the Python API or `--overrides <path>` in the CLI.
 The JSON maps selected roles to profile fields, for example:
 
 ```json
-{"evaluate": {"model": "latest_sol"}, "explore": {"model": "latest_luna"}}
+{
+  "evaluate": {"model": "latest_sol", "reasoning_effort": "max"},
+  "explore": {"model": "latest_luna"}
+}
 ```
 
-A model-only override resets that role's effort to `auto`, so it gets the chosen
+Here max represents a task-specific deeper evaluation need, not a blanket review
+default. A model-only override resets that role's effort to `auto`, so it gets the chosen
 family's default. Include `reasoning_effort` when explicitly overriding it, or
 when an existing user constraint requires retaining it. Overrides never mutate
 the task config or runtime descriptor, and an evaluate override does not flow

@@ -441,6 +441,30 @@ class ConfigResolutionTests(unittest.TestCase):
         with self.assertRaisesRegex(workflow_config.ConfigError, "xhigh.*unsupported.*fictional-simple-alpha"):
             workflow_config.resolve_config(config, runtime, ["explore"])
 
+    def test_sol_max_override_preserves_the_task_xhigh_default(self):
+        config = automatic_config()
+        config["agents"]["profiles"]["evaluate"]["model"] = "latest_sol"
+        runtime = routing_runtime_descriptor()
+        runtime["models"][2]["reasoning_efforts"].append("max")
+        before = copy.deepcopy(config)
+
+        output = workflow_config.resolve_config(
+            config, runtime, dispatch_overrides={"evaluate": {"reasoning_effort": "max"}}
+        )
+        profile = output_object(output, "resolution", "roles", "evaluate", "resolved_profile")
+        self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-complex-gamma", "max"))
+        self.assertEqual(config, before)
+
+        output = workflow_config.resolve_config(config, runtime)
+        profile = output_object(output, "resolution", "roles", "evaluate", "resolved_profile")
+        self.assertEqual((profile["model"], profile["reasoning_effort"]), ("fictional-complex-gamma", "xhigh"))
+
+        runtime["models"][2]["reasoning_efforts"].remove("max")
+        with self.assertRaisesRegex(workflow_config.ConfigError, "max.*unsupported"):
+            workflow_config.resolve_config(
+                config, runtime, dispatch_overrides={"evaluate": {"reasoning_effort": "max"}}
+            )
+
     def test_resolves_exact_alias_and_field_by_field_inheritance(self):
         config = ready_config()
         config["agents"]["profiles"]["explore"] = {

@@ -12,10 +12,13 @@ delivered through an available authorized channel. Preserve known
 negative evidence without supplying a desired review conclusion. Tell workers
 they share the codebase and must preserve others' changes. Resolve overlapping
 ownership before concurrent edits. For an authorized child, keep the user's
-head unchanged: simplest direct work uses latest Luna/max; complex work uses
-latest Terra/max or Sol/xhigh; extreme assurance may use both independently and
-then bounded adversarial checks. Record the actual supported model/effort pair
-from current host evidence, without silently lowering effort. Apply defaults
+head model and reasoning unchanged. Use latest Luna/max for simplest direct
+work, Terra/max for bounded medium-horizon or moderately complex work, and
+Sol/xhigh for long-horizon coupled work, with max for a concrete deeper reasoning
+need. Judge fit before cost rather than habitually choosing Terra or Sol/max.
+The usual Astra head may work directly or adjudicate evidence without favoring
+Sol; no extra Astra child is implied, and self-review remains non-independent.
+Record the actual supported child pair from host evidence. Apply defaults
 automatically; the primary may override a later dispatch within user constraints
 without changing task defaults. Preparing a brief
 does not itself launch workers or permit

@@ -27,12 +27,15 @@ its children return to that peer for inspection and integration. Keep the user's
 peer assignments, review ownership and communication location intact. If that
 skill is unavailable, use the mode guidance below without inventing runtime tools.
 
-Keep the head model the user selected. Route only the simplest direct child work
-to latest Luna/max; use latest Terra/max or latest Sol/xhigh for complex children,
-including subtle independent review. Either complex route is permitted. Extreme
-assurance may use both independently, then bounded adversarial checks, within the
-same task budget. Resolve each model/effort pair from observed host capabilities;
-the method does not change peer roles or silently lower unsupported effort.
+Keep the user's head model and reasoning. The usual Astra primary can work
+directly on a difficult contract, diagnosis or dispute; no extra Astra is implied.
+Use latest Luna/max for simplest direct children, Terra/max for bounded
+medium-horizon or moderately complex work, and Sol/xhigh for long-horizon coupled
+work, with max for a concrete deeper reasoning need. Judge fit from coupling,
+uncertainty, consequences and verification before cost; do not choose Terra merely
+to save money or Sol/max for reassurance. The primary adjudicates adversarial findings against
+actual evidence without favoring Sol; its own repairs retain required non-author review.
+Resolve supported child pairs and preserve shared budgets and peer roles.
 Apply these defaults automatically. The primary may override a future dispatch
 within user constraints without persisting it to task defaults or asking the user
 to select each worker.

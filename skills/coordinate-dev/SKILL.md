@@ -32,23 +32,27 @@ not silently appoint a coordinator, reassign a peer, or substitute a provider.
 
 ## Choose child models without changing the head
 
-The head stays the agent/model the user selected for this session. For authorized
-children, use the latest available Luna at max only for the simplest, direct
-tasks; use latest Terra at max or latest Sol at xhigh for complex work. Terra and
-Sol are interchangeable options at that level: select by task fit and observed
-availability, not a mandatory escalation ladder. A short dependent task may stay
-with the head instead of creating a child.
+Keep the user's current head and reasoning setting. The user usually chooses
+Astra; references to it helping or judging mean the current primary can work
+directly, not that another Astra child or a model/effort switch is required.
+For authorized children, use latest Luna/max for simplest direct work,
+Terra/max for bounded medium-horizon or moderately complex work, and Sol/xhigh
+for long-horizon coupled work. Use Sol/max for an identifiable deeper reasoning
+need or costly unresolved failure. Judge coupling, uncertainty, consequences and
+verification difficulty before cost, rather than habitually choosing cheap Terra
+or Sol/max for reassurance. Long projects can mix a Sol thread with bounded
+Terra slices; short coupled work can stay with the head.
 Apply these defaults automatically. The primary may override a future dispatch
 within explicit user constraints without changing task defaults or asking the
 user to choose each worker. A started child's model stays fixed for that call.
 
-For extreme assurance, use both families in independent contexts, then bounded
-adversarial checks of their claims. This is conditional, not the default for all
-complex work. Read [model routing and adversarial review](references/model-routing.md)
-when selecting actual model/effort pairs or arranging that mode. Resolve current
-versions from the host's observed catalog, record the chosen pair, and never
-silently reduce max/xhigh or switch the user's head. Unavailable independent
-capabilities remain a reported gap.
+When adversarial review is warranted, obtain independent judgments and bounded
+challenges, then have the current primary adjudicate against the raw artifact and
+acceptance criteria without preferring Sol. It may investigate the dispute or
+produce a repair itself, preserving required non-author review. Read
+[model routing and adversarial review](references/model-routing.md) for selection,
+availability and judgment details. Resolve current versions from host evidence;
+record consequential choices and keep unavailable independent gates visible.
 
 ## Bound work and hand it off
 

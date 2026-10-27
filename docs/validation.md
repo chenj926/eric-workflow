@@ -123,21 +123,47 @@ Acceptance checks:
   only after their ownership and contents are checked against the previous release
   and the new installation is verified. The generic --replace installer does not
   automatically prune retired names.
-- Child routing preserves the user's selected head. Only simplest direct tasks
-  use latest Luna/max; complex work selects latest Terra/max or Sol/xhigh without
-  requiring one to fail first. Current availability resolves concrete versions;
-  a fixed older worker role does not satisfy a different requested pair.
-- Extreme assurance uses independent judgments before bounded adversarial checks
-  of actual evidence. Calls share the current allowance, no child silently spawns
-  more agents, and agreement alone is not acceptance. Missing families, effort
-  controls or required independent review remain visible gaps.
+- Child routing preserves the user's selected head and its reasoning setting.
+  References to Astra helping or judging lead the current primary to do the work,
+  without changing the head or launching an Astra child. The primary's own
+  candidate still needs any required non-author acceptance.
+- Automatic child defaults match the task: simplest direct work uses latest
+  Luna/max; bounded, medium-horizon or moderately complex work uses latest
+  Terra/max; long-horizon coupled work uses latest Sol/xhigh. A concrete
+  exceptional reasoning need can justify Sol/max. The primary weighs coupling,
+  uncertainty, failure consequences and verification difficulty before cost;
+  duration or file count alone is insufficient. It does not demand quotas,
+  failure of a lower tier or earlier xhigh failure, or Sol/max merely for
+  reassurance. A short but highly coupled problem can require Sol or primary
+  investigation; a longer thread may retain Sol while stable parts use Terra.
+- Latest-family choices resolve from observed host evidence to a concrete pair;
+  a fixed older worker role does not satisfy a different requested pair. If
+  Terra is unavailable, an allowed Sol/xhigh may do bounded work. If Sol is
+  unavailable for demanding coupled work, the primary may retain the hard
+  thread and delegate suitable bounded parts; it does not silently downgrade the
+  whole task or claim an unavailable independent gate passed.
+- Adversarial review begins with two independent judgments of the same candidate,
+  requirements, raw evidence and known failures from Terra/max and Sol/xhigh or
+  justified Sol/max. Consequential disputes receive bounded, symmetric challenge;
+  follow-ups can reuse those children. The current primary checks the disputed
+  claims and judges actual evidence without preferring Sol by tier, confidence,
+  length or agreement with its own initial view. A result may favor either side,
+  combine supported claims or remain open. Calls and follow-ups share the
+  allowance, children do not launch unassigned descendants, agreement alone is
+  not proof, author/non-author boundaries and the user's acceptance owner remain
+  intact, and missing families, effort controls or independent review remain gaps.
 - A research config with concrete workflow bounds resolves automatic model and
-  effort defaults without asking the user to choose each worker. Role-local
-  dispatch overrides neither mutate task defaults nor leak to another role or
-  later call. A model-only override gets its family's effort; explicit user
-  constraints remain the primary's responsibility. Unsupported or ambiguous
-  pairs fail visibly. The helper validates declarations; behavioral
-  checks assess route selection, and neither proves comparative model quality.
+  effort without asking the user to choose each worker: for bounded work the
+  helper tries Terra/max, then available Sol/xhigh. The primary selects
+  `latest_sol`/xhigh for coupled work, `latest_sol`/max for justified exceptional
+  work, or `latest_luna` for direct work. Role-local dispatch overrides neither
+  mutate task defaults nor leak to another role or later call. A model-only
+  override gets its family's effort; explicit user constraints remain the
+  primary's responsibility. Unsupported or ambiguous pairs fail visibly; an
+  effort-free native adaptation requires explicit authorization. The helper
+  validates declarations; it neither decides task difficulty or
+  cost nor runs a scheduler. Behavioral checks assess routing decisions, not
+  comparative model quality.
 
 The cases check decisions, not wording or heading counts. Scenario success does
 not establish lower token cost, faster delivery or fewer production defects.
