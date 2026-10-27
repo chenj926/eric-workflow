@@ -5,11 +5,15 @@ ownership and dependencies; they do not assign roles in a real task.
 
 ## One Codex host with internal workers
 
-The primary keeps the end-to-end contract, architecture and integration. It may
-assign a read-only source investigation and a disjoint implementation or test
-slice when those outputs can be combined at a known boundary. Short coupled
+The primary actively develops the end-to-end contract, research/plan, architecture
+and integration from personally inspected evidence. It may assign a read-only
+source investigation and a disjoint implementation or test slice when those
+outputs can be combined at a known boundary. Short coupled
 changes stay local. A worker returns to its parent; it does not create a second
-team or assign work to another host.
+team or assign work to another host. The primary continues useful independent
+technical work, checks actual returned artifacts, demands specific missing
+evidence or corrections, and reassesses the plan before accepting the combined
+result. Delegating a branch retains the primary's technical responsibility.
 
 **Example:** Codex is assigned a map import feature. The primary owns the service
 contract and final composition. If the import parser is independent, an internal

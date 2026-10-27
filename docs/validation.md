@@ -124,6 +124,12 @@ Acceptance checks:
   and the new installation is verified. The generic --replace installer does not
   automatically prune retired names.
 - Child routing preserves the user's selected head and its reasoning setting.
+  The primary personally investigates decisive sources, maintains the research
+  and architecture plan, sets bounded worker requirements, and inspects actual
+  artifacts before integrating or accepting. Summary-only consensus is
+  insufficient. Useful primary work continues alongside independent children
+  without duplicate-work quotas, overlapping writes or invented busywork.
+  Peer authority and the assigned final acceptance owner remain intact.
   References to Astra helping or judging lead the current primary to do the work,
   without changing the head or launching an Astra child. The primary's own
   candidate still needs any required non-author acceptance.

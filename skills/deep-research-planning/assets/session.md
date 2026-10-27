@@ -28,6 +28,7 @@ Use sections when applicable. Never fill unknown evidence with a claimed success
 - Attempt number and question; expected observation:
 - Tasks, selected role or local owner, and why:
 - Actual work and source/artifact pointers:
+- Primary's substantive investigation/design, source checks and resulting plan revision:
 - Independent non-author evaluator: identity/session, fresh context, initial criteria:
 - If used, independent second context and adversarial tasks, reservations, and evidence:
 - Reviewed result version; findings, negative evidence, and limitations:

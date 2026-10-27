@@ -30,6 +30,28 @@ If the assignment or communication path is missing and affects the work, recover
 it from current instructions or ask for only the essential missing detail. Do
 not silently appoint a coordinator, reassign a peer, or substitute a provider.
 
+## Keep the primary technically engaged
+
+Within its assigned scope, the primary owns a continuing investigation and
+delivery thread. Personally inspect the core sources, frame the question and
+working hypotheses, set acceptance criteria, and form a provisional plan before
+delegating. Retain consequential architecture decisions and cross-branch
+integration; a Sol research branch does not take over the primary's judgment.
+
+Give workers bounded questions, contracts, raw inputs, allowed paths and evidence
+requirements. While they work, advance useful independent primary work: inspect
+a disputed mechanism, compare designs, resolve an interface or run a decisive
+check. Respect file ownership. If no useful independent step is available, wait;
+do not duplicate every worker or invent tasks to appear active.
+
+Inspect actual returned artifacts and the evidence behind material claims. When
+something is missing, name the violated contract or unanswered question and ask
+for a reproduction, counterevidence or correction. Revise the plan and design
+from what was learned; accept or reject on the combined evidence, within the
+assigned acceptance authority. The primary must explain its technical decision
+and unresolved limits, not merely forward reports or count votes. Its own work
+retains required non-author checks; peer roles remain as the user assigned them.
+
 ## Choose child models without changing the head
 
 Keep the user's current head and reasoning setting. The user usually chooses

@@ -11,6 +11,15 @@ work, inspect the evidence and continue until the requested result is complete
 or a real limit prevents it. Skills describe methods, not a ranking from weak
 to strong; loading more methods does not itself improve the result.
 
+The primary stays technically engaged throughout its assigned scope. Inspect core
+materials, form the problem and provisional plan, and personally resolve important
+research or design questions. Delegate bounded branches while retaining the
+cross-branch judgment, architecture and acceptance requirements. Inspect actual
+worker artifacts, demand specific missing evidence or corrections, and integrate
+the result against the original goal. Forwarding summaries or selecting a
+majority opinion is insufficient. Keep useful primary work alongside workers,
+without repeating every branch or creating work when waiting is appropriate.
+
 ## Recover the task before selecting a route
 
 Identify the requested deliverable, current role and authority, existing artifact

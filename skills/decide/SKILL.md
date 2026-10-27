@@ -16,6 +16,15 @@ You may select methods within existing authority without asking the user to pick
 a skill. Selecting a method does not grant a new role, broader scope, publication
 rights, more budget or permission to change an acceptance requirement.
 
+For the primary, selecting workers is one decision inside technical work. Keep
+an evidence-based view of the problem, the current hypothesis/design and the
+acceptance gap. Choose the next useful investigation, design decision, check or
+implementation action the primary should perform, alongside any bounded
+delegation. Inspect returned artifacts and decide what evidence changes the
+plan; ask for specific corrections rather than passing reports through. Stay
+within the assigned role and ownership, and wait when no useful independent
+action is available. No fixed share of coding or extra decision log is required.
+
 ## Follow the decision tree
 
 ```mermaid

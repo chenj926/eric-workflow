@@ -11,6 +11,20 @@ Code, experiments, documents, and prototypes can support this work. For software
 delivery after research, hand the result to develop when available, or the
 assigned implementation owner; this skill remains the research workflow.
 
+The primary is an active researcher and planner throughout this workflow.
+Personally inspect decisive source material, frame the question, maintain
+working hypotheses and counterevidence, and derive or revise the research plan.
+For software questions, own architecture reasoning and the acceptance contract
+within your assigned authority; otherwise contribute evidence to their designated
+owners without taking over those decisions.
+Delegate bounded investigations, reproductions or critiques while retaining the
+cross-branch synthesis and decision within that scope. While children work,
+advance an independent question or check when useful; otherwise wait. Do not
+duplicate every branch merely to stay busy.
+Require actual artifacts and evidence for important claims, return specific gaps
+for correction, and personally integrate what changed. Independent evaluation
+tests that work; it does not supply the primary's entire research contribution.
+
 ## Start or resume
 
 1. **Restate + state.** Identify the goal, scope, intended deliverable, and current
@@ -62,7 +76,9 @@ For each project iteration:
    required/permitted roles. Resolve that role's profile and reserve its share
    of the common budget before dispatch. Use the host's actual agent tool;
    explicitly give the child its brief and relevant procedure.
-4. Work, inspect returned evidence, and accept, return for repair, investigate
+4. Advance the primary's investigation or design, inspect returned artifacts and
+   decisive evidence, and reassess the working hypothesis and plan. Revise them
+   as evidence warrants. Accept, return a specific gap for repair, investigate
    disagreement, or record a block. New gaps reschedule work inside this same
    iteration. Parallelize only tasks with available inputs and separate writes.
 5. When a candidate result is ready, obtain a **fresh independent evaluate**.
@@ -71,8 +87,9 @@ For each project iteration:
    Then provide the actual result and evidence. It cannot review its own work.
 6. Check material objections against evidence, repair or refine, and re-evaluate
    affected conclusions after material changes. Early review does not cover
-   later unexamined artifacts. The primary agent owns acceptance; votes do not
-   establish truth.
+   later unexamined artifacts. The primary owns technical integration and
+   acceptance within its assigned authority; preserve any user/peer final
+   acceptance owner. Votes do not establish truth.
 7. Record **diff + anchor**: what changed, why it matters to the goal, and what
    remains uncertain. Count a valid iteration only after substantive work,
    independent evaluation, necessary verification, and integration are complete.

@@ -6,17 +6,20 @@ separately installed skills. Read a relevant available skill when useful.
 
 ## Main agent: tasks before roles
 
-On entry or resume, recover state, verify prior evidence, and resolve the
-configuration and acceptance criteria. Then use this tree each iteration:
+On entry or resume, recover state, personally inspect the decisive sources,
+verify prior evidence, and resolve configuration and acceptance criteria. The
+primary retains question framing, research/design reasoning and synthesis across
+delegated branches. This tree chooses the next task; it does not delegate away
+that continuing technical responsibility.
 
 ```mermaid
 flowchart TD
-    A["Restate + state: current question"] --> B["Find the gap between goal and current results"]
+    A["Restate + state: current question"] --> B["Primary investigates evidence and the goal/result gap"]
     B --> C["Next + prioritize: choose a useful task"]
     C --> D["Define inputs, output, scope, dependencies, acceptance"]
     D --> E{"Who should do it?"}
-    E -->|Small or tightly coupled| F["Primary agent executes"]
-    E -->|Independent work or perspective| G{"What output is needed?"}
+    E -->|Overall framing, cross-branch decisions or useful direct work| F["Primary investigates, designs or executes"]
+    E -->|Bounded branch of any complexity or independent perspective| G{"What output is needed?"}
     G -->|Facts or alternatives| H["Explore"]
     G -->|A concrete artifact| I["Implement"]
     G -->|Independent repetition| J["Reproduce"]
@@ -26,7 +29,7 @@ flowchart TD
     J --> L
     K --> L
     L --> M["Subagent local workflow"]
-    F --> N["Primary checks evidence and accepts or returns task"]
+    F --> N["Primary inspects artifacts, reassesses hypothesis/plan and integrates"]
     M --> N
     N --> O{"New gap, dependency, or unfinished task?"}
     O -->|Yes: reschedule within this iteration| B
@@ -42,6 +45,13 @@ flowchart TD
 ```
 
 Before every dispatch or redispatch, check remaining shared budget and dependencies.
+A worker receives a bounded question and evidence requirements. While it runs,
+the primary advances independent critical work when useful, respecting ownership;
+waiting is appropriate when no such step is available. On return, check important
+claims against raw material and require specific missing evidence or corrections.
+The primary decides what the combined result means for the goal, rather than
+merely choosing between summaries. Do not redo every delegated step or impose
+a quota of primary tool calls.
 A failed experiment or rejected explanation can be substantive progress. Creating
 another agent, repeating a report, and redispatching a task do not increment the
 project iteration counter.

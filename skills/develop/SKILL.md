@@ -19,6 +19,19 @@ overall task. In a user-defined peer team, execute only your assigned part and
 communicate at the chosen place; loading this workflow does not grant authority
 over the other sessions. Use coordinate's role-participation protocol when useful.
 
+For a full-delivery assignment, the primary actively owns technical progress from
+requirements through acceptance. Read the core implementation and contracts,
+identify consequential assumptions, and compare alternatives for consequential
+design choices. Resolve module ownership, interfaces and invariants before
+parallel work depends on them.
+Keep the plan current as evidence changes. Delegate bounded implementation or
+investigation, while retaining critical design, cross-module reasoning and
+integration. Inspect actual diffs and test evidence; require specific repairs or
+counterevidence where a contract is unmet. Judge the integrated result against
+the original acceptance criteria within assigned authority. A green summary or
+two agreeing children is insufficient, and primary-authored work retains required
+non-author review. In a peer team, apply this responsibility only within your role.
+
 When the task involves authorized subagents or several assigned peer hosts, use
 coordinate-dev to connect this delivery flow to their work. It is the collaboration
 branch inside develop, not a second workflow to restart. One user invocation is

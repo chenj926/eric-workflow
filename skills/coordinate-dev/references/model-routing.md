@@ -39,9 +39,10 @@ max needs an identifiable reasoning benefit, and need not wait for xhigh failure
 Reassess at a real change of evidence or scope; after resolving the hard part,
 later bounded work may return to Terra or Luna.
 
-The primary can investigate the hard decision, run a discriminating check,
-establish a contract or integrate competing results itself while children handle
-independent parts. A long project can retain Sol for the coupled thread and
+The primary actively investigates, plans, designs and validates throughout its
+assigned scope. It personally inspects decisive evidence and retains the overall
+problem framing, architecture and synthesis while children handle bounded
+branches. A long project can retain Sol for a coupled research branch and
 Terra for stable implementation slices. Direct primary work does not consume a
 child slot or create a child call, but still uses the task's overall resources.
 An author-primary's self-check does not satisfy required independent acceptance.
