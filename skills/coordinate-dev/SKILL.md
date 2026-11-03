@@ -54,27 +54,11 @@ retains required non-author checks; peer roles remain as the user assigned them.
 
 ## Choose child models without changing the head
 
-Keep the user's current head and reasoning setting. The user usually chooses
-Astra; references to it helping or judging mean the current primary can work
-directly, not that another Astra child or a model/effort switch is required.
-For authorized children, use latest Luna/max for simplest direct work,
-Terra/max for bounded medium-horizon or moderately complex work, and Sol/xhigh
-for long-horizon coupled work. Use Sol/max for an identifiable deeper reasoning
-need or costly unresolved failure. Judge coupling, uncertainty, consequences and
-verification difficulty before cost, rather than habitually choosing cheap Terra
-or Sol/max for reassurance. Long projects can mix a Sol thread with bounded
-Terra slices; short coupled work can stay with the head.
-Apply these defaults automatically. The primary may override a future dispatch
-within explicit user constraints without changing task defaults or asking the
-user to choose each worker. A started child's model stays fixed for that call.
-
-When adversarial review is warranted, obtain independent judgments and bounded
-challenges, then have the current primary adjudicate against the raw artifact and
-acceptance criteria without preferring Sol. It may investigate the dispute or
-produce a repair itself, preserving required non-author review. Read
-[model routing and adversarial review](references/model-routing.md) for selection,
-availability and judgment details. Resolve current versions from host evidence;
-record consequential choices and keep unavailable independent gates visible.
+Keep the user's head model; the primary works hard problems directly. Choose each
+child's tier, model and effort from the global AGENTS.md tier table (Codex and
+Claude Code columns). Where that file isn't loaded, or for adversarial review and
+unavailable-model handling, read
+[model routing and adversarial review](references/model-routing.md).
 
 ## Bound work and hand it off
 

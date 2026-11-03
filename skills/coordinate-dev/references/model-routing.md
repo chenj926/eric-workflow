@@ -16,12 +16,16 @@ as task complexity or evidence changes. Keep an override local to that dispatch
 unless the task defaults are deliberately updated. Record consequential changes
 and their reason in the existing handoff, without creating an approval ritual.
 
-| Work | Default child route | Examples |
-| --- | --- | --- |
-| Simplest, direct task with explicit inputs and checks | Latest available Luna, max | Extract named fields from supplied files; make an exact mechanical edit; run a specified command and return its output. |
-| Medium-horizon or moderately complex work with bounded dependencies | Latest available Terra, max | Implement a module against stable contracts; investigate a bounded failure; review a scoped change with concrete evidence. |
-| Long-horizon, tightly coupled work needing sustained judgment | Latest available Sol, xhigh | Reconcile evolving cross-module contracts, investigate interacting hypotheses, or carry research through repeated evidence-driven revisions. |
-| Long-horizon work with a concrete exceptional reasoning need | Latest available Sol, max | Resolve a difficult remaining contradiction, hard-to-verify invariant or costly failure mode that warrants deeper reasoning; name that need. |
+| Work | Codex child | Claude Code child | Examples |
+| --- | --- | --- | --- |
+| Simplest, direct task with explicit inputs and checks | Latest Luna, max | `haiku`, max | Extract named fields from supplied files; make an exact mechanical edit; run a specified command and return its output. |
+| Medium-horizon or moderately complex work with bounded dependencies | Latest Terra, max | `sonnet`, max | Implement a module against stable contracts; investigate a bounded failure; review a scoped change with concrete evidence. |
+| Long-horizon, tightly coupled work needing sustained judgment | Latest Sol, xhigh | `opus`, xhigh | Reconcile evolving cross-module contracts, investigate interacting hypotheses, or carry research through repeated evidence-driven revisions. |
+| Long-horizon work with a concrete exceptional reasoning need | Latest Sol, max | `opus`, max | Resolve a difficult remaining contradiction, hard-to-verify invariant or costly failure mode that warrants deeper reasoning; name that need. |
+
+In Claude Code pass `model` and `effort` on the Agent call or use the
+`t1-worker`/`t2-worker`/`t3-worker` agents; a model without the requested effort
+runs at its highest supported level.
 
 Choose from dependency coupling, uncertainty, failure consequences and how well
 the result can be verified. Duration, file count and the word "review" do not
