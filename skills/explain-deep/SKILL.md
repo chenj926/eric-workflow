@@ -138,17 +138,8 @@ consequential or contested material, when independent review is authorized and
 available, give a fresh evaluator the sources and the user's purpose first, then
 the explanation and questions, and ask for factual errors, misleading
 simplifications or analogies, missing steps and questions that fail to
-discriminate. Report whether a check was independent or a self-check.
-Keep the user's head model and reasoning unchanged. Use latest Luna/max for
-simplest direct extraction, Terra/max for bounded moderately complex evaluation,
-and Sol/xhigh for long-horizon coupled judgment, with max for a concrete deeper
-reasoning need. Evaluate fit before cost; length alone does not justify Sol/max.
-The usual Astra primary may check a claim or adjudicate directly, without another
-Astra child. When adversarial review is warranted, it judges actual evidence
-without favoring Sol and preserves required non-author checks for its own explanation.
-Resolve supported pairs and retain the task budget.
-Apply these defaults automatically; the primary may override a later dispatch
-within user constraints without changing task defaults or the running child.
+discriminate. Report whether a check was independent or a self-check. Choose the
+evaluator's tier from the host routing policy (global AGENTS.md).
 
 For understanding: seek converging evidence from different question types when
 the user wants practice, for example prediction and transfer. One right answer

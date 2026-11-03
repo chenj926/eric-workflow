@@ -38,19 +38,11 @@ tests that work; it does not supply the primary's entire research contribution.
    record them. Ask one focused first-round question only if an unresolved goal,
    tradeoff, budget, or unavailable model would materially change the work. A
    user who does not know the options can choose a concrete recommendation.
-3. **Check the host.** Verify available delegation, independent contexts, models,
-   and effort controls. Judge each delegated task: simplest work uses Luna/max,
-   bounded moderately complex work Terra/max, and long-horizon coupled work
-   Sol/xhigh or justified max. The helper's auto model covers bounded work;
-   the primary sets task profiles or dispatch overrides for other routes.
-   Resolve concrete model/effort pairs before dispatch without asking the user
-   to select each worker. The primary may override later dispatches within the
-   task's constraints; one-call overrides leave task defaults intact. Missing
-   capabilities are visible limitations. Keep the user's chosen primary model
-   and reasoning setting. The usual Astra primary can directly investigate or
-   adjudicate; this does not request another Astra. Do not silently replace
-   an explicit model or lower an explicit effort, and do not call a self-review
-   independent evaluation.
+3. **Check the host.** Verify available delegation, independent contexts, models
+   and effort controls. Choose each delegated task's tier, model and effort from
+   the host routing policy (global AGENTS.md); the helper's auto model covers
+   bounded work. Keep the user's primary model. Missing capabilities are visible
+   limitations, and a self-review is never reported as independent evaluation.
 4. **Define acceptance and bounds.** Record observable acceptance criteria before
    favoring a result. Resolve finite iteration and shared agent-call budgets.
    Use [session.md](assets/session.md) as a compact record in a writable task

@@ -25,18 +25,10 @@ label this a self-review and leave the independent gate to the assigned reviewer
 Stay read-only unless repair is assigned separately. If you author a repair, a
 non-author must verify it when independent acceptance is required.
 
-When authorized to delegate review, preserve the head's model/reasoning and peer
-assignments. Use latest Luna/max for simplest direct extraction, Terra/max for
-bounded moderately complex review, and Sol/xhigh for long-horizon coupled
-judgment, with max for a concrete deeper reasoning need. Judge uncertainty,
-coupling, consequences and verification before cost. Adversarial reviewers form
-independent judgments, then bounded challenges to both sides' material claims;
-the current primary inspects the
-evidence without favoring Sol. The usual Astra head can investigate or adjudicate
-directly without another Astra child. Its own candidate retains any required
-non-author review. Resolve supported pairs and keep calls within the shared budget.
-Apply routing defaults automatically; a primary-selected override affects only
-that dispatch unless deliberately persisted, and must respect user constraints.
+When delegating review, choose the reviewer's tier from the host routing policy
+(global AGENTS.md) and keep peer assignments. With two reviewers, let each judge
+independently, then challenge each other's material claims; the primary decides on
+the evidence, not on model tier or confidence.
 
 ## Inspect the relevant contracts in one complete pass
 

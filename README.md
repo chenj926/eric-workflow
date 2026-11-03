@@ -2,8 +2,8 @@
 
 Eric 的个人工程 skills：把职责、可维护性审查、行为测试和清楚的技术写作
 变成可独立调用的方法。插件名是 **`eric-skills`**，维护仓库是
-`chenj926/eric-workflow`。0.3.4 包含 15 个公开入口：`cogfree` 收纳
-28 个认知方法，其余 14 个工程、研究、审查、协作、写作和解释技能保持独立。
+`chenj926/eric-workflow`。0.3.4 包含 16 个公开入口：`cogfree` 收纳
+28 个认知方法，其余 15 个工程、研究、审查、协作、性能、写作和解释技能保持独立。
 
 通常从 **workflow** 开始，让 agent 选择足够的方法并完成任务。你也可以明确
 指定 **deep-research-planning** 研究并收敛方案，或 **develop** 完成软件交付。
@@ -20,7 +20,7 @@ Eric 的个人工程 skills：把职责、可维护性审查、行为测试和�
 由当前主 agent 根据实际证据裁决。单次覆盖不改任务默认值，不需要你每次选模型。
 实际版本从宿主可用列表解析，详见[模型与协作规则](docs/multi-agent.md)。
 
-## 15 个公开入口
+## 16 个公开入口
 
 | Skill | 用途 |
 | --- | --- |
@@ -34,6 +34,7 @@ Eric 的个人工程 skills：把职责、可维护性审查、行为测试和�
 | [coordinate](skills/coordinate/SKILL.md) | 进入你指定的角色，在指定位置交流；不默认成为团队协调者。 |
 | [implement](skills/implement/SKILL.md) | 完成有明确范围的实现，先明确架构，再验证 unit 和 module integration。 |
 | [design-review](skills/design-review/SKILL.md) | 用具体证据评估复杂度、信息泄漏、职责和接口。 |
+| [perf-insight](skills/perf-insight/SKILL.md) | 找 hot path 上的 per-iteration 开销，在结果不变的前提下修复、测量，并写成可教学的 insight note。 |
 | [state-review](skills/state-review/SKILL.md) | 审查状态、表示、生命周期、并发和资源增长。 |
 | [test-behavior](skills/test-behavior/SKILL.md) | 调用真实 unit 并组合真实模块组件，覆盖功能、边界、失败和异步行为。 |
 | [write-docs](skills/write-docs/SKILL.md) | 写清楚 docstring、注释、README 和设计文档，保留技术含义。 |
