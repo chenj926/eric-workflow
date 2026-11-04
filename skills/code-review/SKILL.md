@@ -8,8 +8,8 @@ description: Independently review an implementation against its task, architectu
 Evaluate whether the change solves the requested problem with maintainable
 architecture and clear code. Passing tests is one part of acceptance. This is
 the broad review entry. For the design pass, call the Skill tool with
-"software-design" and apply its review moment; state-review deepens state and
-lifecycle concerns when the change has them.
+"software-design" and apply its review moment. When correctness depends on state
+over time, read the [state and lifecycle lens](references/state-lens.md).
 
 ## Form criteria, then inspect the candidate
 
@@ -26,8 +26,8 @@ label this a self-review and leave the independent gate to the assigned reviewer
 Stay read-only unless repair is assigned separately. If you author a repair, a
 non-author must verify it when independent acceptance is required.
 
-When delegating review, choose the reviewer's tier from the host routing policy
-(global AGENTS.md) and keep peer assignments. With two reviewers, let each judge
+When delegating review, call the Skill tool with "model-routing" to choose the
+reviewer or auditor, and keep peer assignments. With two reviewers, let each judge
 independently, then challenge each other's material claims; the primary decides on
 the evidence, not on model tier or confidence.
 

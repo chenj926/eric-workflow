@@ -100,9 +100,9 @@ scheduler, stage and counters.
 `act` makes the chosen work concrete. Ask the user only for a consequential choice
 that available material cannot answer. Do not mechanically run every operation.
 For software, use real unit and module integration checks rather than treating
-cognitive `test` (also called `test-idea`) as regression coverage. An available
-decide skill can select these branches within the current research iteration; it
-does not start a second loop.
+cognitive `test` (also called `test-idea`) as regression coverage. The workflow
+skill's branch-point questions can select these within the current research
+iteration; they do not start a second loop.
 
 ## Role selection and shared scheduling
 

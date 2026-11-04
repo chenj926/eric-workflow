@@ -1,12 +1,7 @@
----
-name: state-review
-description: Review state transitions, representation boundaries, effects, concurrency and resource growth in a code change. Use when correctness depends on a process over time or composition across owners.
----
+# State and lifecycle lens
 
-# Review the process the program creates
-
-Use this as a focused state/lifecycle review or to deepen a relevant concern in
-a broad code-review. It does not imply an additional agent or review round.
+Use this lens inside a code review when correctness depends on a process over time
+or on composition across owners. It does not imply an extra agent or review round.
 
 Review the actual artifact and affected connections. Record its version,
 including dirty and untracked content when relevant. Stay read-only unless

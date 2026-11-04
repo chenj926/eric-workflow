@@ -1,7 +1,7 @@
 # 一个编码宿主与多个工具如何协作
 
 Skill 描述方法，角色定义这次负责什么，宿主/模型决定在哪里执行。
-`develop` 提供完整交付流程；`coordinate-dev` 把阶段工作接到实际参与的
+`develop` 提供完整交付流程；`coordinate` 把阶段工作接到实际参与的
 agents/subagents；`coordinate` 让每位参与者进入用户指定的角色，到指定
 位置交流。这三个职责互相配合。通常只调用 develop，它会按需要进入协作分支。
 CogFree 的 `delegate` 操作只准备一份任务 brief；它不会创建 agent。是否分工、
@@ -99,7 +99,7 @@ Sol/max）分别看相同要求、候选和原始证据，各自形成判断。�
 这套规则不自动改 Codex/Claude/Gemini 的分工，也不使宿主获得其他厂商模型。
 若宿主不支持指定模型或 effort，应说明限制并复用已授权的替代方式；没有
 独立审查能力时不能把主 agent 自查算作独立评估。规则与示例见
-[coordinate-dev 的模型选择说明](../skills/coordinate-dev/references/model-routing.md)。
+[model-routing skill](../skills/model-routing/SKILL.md)。
 
 ## 检查子任务结果
 
@@ -159,7 +159,7 @@ reviewer 不可用则保留验收缺口，不能通过换成作者自查来补�
 ```
 
 ```text
-/eric-skills:coordinate-dev
+/eric-skills:coordinate
 你是 Claude B，负责独立只读评估。
 读取 .agents/task.md，先形成验收判断，再用 code-review 检查当前实现。
 允许安排你自己的只读 subagents，检查他们的原始证据后形成自己的结论。
@@ -167,7 +167,7 @@ reviewer 不可用则保留验收缺口，不能通过换成作者自查来补�
 ```
 
 ```text
-使用 coordinate-dev，以 write-docs 完成已分配的写作阶段。
+使用 coordinate，以 writing 完成已分配的写作阶段。
 你是 Antigravity / Gemini C，负责 docs/persistence.md。
 若当前宿主支持且已有授权，可使用自己的写作 subagents；否则直接完成。
 在 .agents/task.md 的 C 段交流。源文件 docstring 等 A 交接编辑权后再改；
@@ -178,7 +178,7 @@ reviewer 不可用则保留验收缺口，不能通过换成作者自查来补�
 见[通信模板](../skills/coordinate/assets/communication.md)。已有等效记录继续
 使用，不要求每项小任务新增一套 Markdown。
 
-`coordinate-dev` 只选择当前阶段需要的工作和交接，不重新启动 develop。
+`coordinate` 只选择当前阶段需要的工作和交接，不重新启动 develop。
 每个子任务至少带上目标/契约、输入、允许的文件与操作、输出、验收证据和
 停止条件。子任务状态从 running 到 returned，再由所属宿主检查成 checked；
 独立评审与最终验收仍有各自的 owner。子任务默认向所属宿主汇报，只有明确

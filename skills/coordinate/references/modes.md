@@ -1,6 +1,6 @@
 # Modes and handoffs
 
-Use these examples to apply the two modes in `SKILL.md`. They illustrate
+Use these examples to apply the two modes in the coordinate `SKILL.md`. They illustrate
 ownership and dependencies; they do not assign roles in a real task.
 
 ## One Codex host with internal workers
@@ -24,17 +24,8 @@ both deliverables and rechecks their interaction. If policy requires independent
 review, a non-author reviews the integrated candidate; worker self-review and
 the primary's inspection do not replace that gate.
 
-The head retains the user's selected model and reasoning. It may work directly
-on difficult contracts or disputes; the user's usual Astra head does not imply
-an extra Astra child. Use latest Luna/max for simplest direct children,
-Terra/max for bounded medium-horizon or moderately complex work, and Sol/xhigh
-for long-horizon coupled work, with max for a concrete deeper reasoning need.
-Adversarial children first judge independently; the primary settles consequential
-disputes against evidence without preferring Sol. Preserve required non-author
-review when the head authors the candidate.
-Read [model routing](model-routing.md) for concrete selection and limits. State
-the parent/recipient and actual resolved pair in the handoff; do not freeze a
-changing version or assume a particular CLI or agent API is available.
+Workers, pairs and auditors are chosen with the model-routing skill; state the
+parent, recipient and resolved model and effort in the handoff.
 
 ## User-assigned peer hosts
 
@@ -75,8 +66,8 @@ Read-only paths:
 Dependencies, interface and ownership transfers:
 Expected output and canonical return location:
 Validation commands, environment and evidence boundary:
-Task coupling, uncertainty, consequences / model and effort / capability source:
-Shared call allowance and current head model/reasoning (unchanged):
+Composition, model and effort, and why (model-routing):
+Shared call allowance:
 Stop condition / further delegation allowed?:
 Acceptance owner and remaining independent gates:
 ```

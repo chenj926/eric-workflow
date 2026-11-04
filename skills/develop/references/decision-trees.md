@@ -12,13 +12,13 @@
 | A test fails | Diagnose its path and oracle; fix behavior or an invalid test as evidence warrants. | Focused regression result; no automatic research restart. |
 | Candidate ready | Independent code-review against task, architecture, code quality and test quality. | Material findings or scoped acceptance and limits. |
 | Reviewer identifies a defect | Verify the finding, repair or provide counterevidence, then affected recheck. | Inspected correction, not only author-reported success. |
-| Documentation needs clarity | write-docs within owned files against actual contracts. | Accurate readable docs; recheck changed technical promises. |
+| Documentation needs clarity | writing within owned files against actual contracts. | Accurate readable docs; recheck changed technical promises. |
 | No consequential gap remains | Deliver the result and evidence. | Concise outcome without another ritual pass. |
 
 ## One host or multiple peers
 
-Enter the coordinate-dev collaboration branch when independent worker tasks or
-assigned peers are part of delivery. Choose the mode from the actual assignment;
+Use the coordinate skill when independent worker tasks or assigned peers are part
+of delivery. Choose the mode from the actual assignment;
 do not make the user invoke both skills. Resume the existing engineering stage
 after a handoff or worker result rather than restarting develop.
 

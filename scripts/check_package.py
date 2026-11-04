@@ -40,6 +40,9 @@ def check(root: Path) -> list[str]:
             or not lines[2][13:].strip()
         ):
             errors.append(f"{label}: expected name and description scalar header")
+        elif ": " in lines[2][13:] or " #" in lines[2][13:]:
+            # Hosts parse frontmatter as YAML; an unquoted ": " or " #" breaks it.
+            errors.append(f"{label}: description contains ': ' or ' #', which breaks YAML parsing")
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", directory.name):
             errors.append(f"{label}: invalid skill name")
         if len(directory.name) > 64:
