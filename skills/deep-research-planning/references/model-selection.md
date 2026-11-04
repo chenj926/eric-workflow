@@ -6,7 +6,8 @@ only what is specific to research runs.
 
 - **Config values.** The task config may keep `model` and `reasoning_effort` as
   `auto`; each dispatch uses the concrete pair resolved from the host. Fill the
-  runtime descriptor's aliases with the pinned IDs from model-routing, never from memory. The helper
+  runtime descriptor's aliases with the IDs resolved by model-routing's lookup (local
+  `/models`, then the provider's models page), never from memory. The helper
   checks declared capabilities; it neither discovers models nor proves that a
   declaration or an invocation is real. See [configuration.md](configuration.md).
 - **Typical shape of a long research task.** Sol keeps the coupled research thread
