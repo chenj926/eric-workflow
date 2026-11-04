@@ -25,9 +25,9 @@ correct for your own tendency.
 
 | Work | Codex | Claude Code |
 | --- | --- | --- |
-| Bounded: exploration, extraction, routine implementation with explicit acceptance criteria (multi-file is fine), debugging with a repro, docs, focused review | latest Luna · `max` | `luna-worker` (haiku · max) |
-| Judgment: ambiguous architecture or ownership, cross-module contracts, root causes with several plausible explanations, security-sensitive changes, subtle review | latest Terra · `max` | `terra-worker` (sonnet · max) |
-| Long-horizon: long coupled work, demanding cross-domain judgment, high consequence | latest Sol · `high` | `sol-worker` (opus · high) |
+| Bounded: exploration, extraction, routine implementation with explicit acceptance criteria (multi-file is fine), debugging with a repro, docs, focused review | newest Luna · `max` | `luna-worker` (haiku · max) |
+| Judgment: ambiguous architecture or ownership, cross-module contracts, root causes with several plausible explanations, security-sensitive changes, subtle review | newest Terra · `max` | `terra-worker` (sonnet · max) |
+| Long-horizon: long coupled work, demanding cross-domain judgment, high consequence | newest Sol · `high` | `sol-worker` (opus · high) |
 
 Choose by coupling, uncertainty, failure cost and verifiability, then cost. File count
 or "it's code" doesn't make work Terra-level; Luna and Terra work stays off Sol.
@@ -39,6 +39,23 @@ use `max` only for a named, concrete need. State the reason for Sol and for any 
 above its starting point. In Claude Code, `sol-worker` defaults to `high`; pass
 `effort: xhigh` on the Agent call when it joins a pair.
 After the hard part is resolved, later bounded work can return to Terra or Luna.
+
+**Resolve each family's newest model before the first launch of a session.**
+1. Read the host's local model list (`/models`). Take the newest member of each family
+   (Astra, Sol, Terra, Luna) by release, not by sorting version strings.
+2. If the local list is unavailable or unclear, web-search the provider's official models
+   page and take the newest member of each family there.
+3. Record the resolved IDs, the source and the date in the launch line (and
+   `progress.md` for long tasks); reuse them for the session, and re-resolve when a
+   launch fails or the user mentions a new release.
+4. If neither source answers, tell the user which family you could not resolve instead
+   of launching on a guess.
+
+Never take a model ID from memory: your training data predates the current releases,
+so a remembered "latest" is an old model. After launch, read the model the host reports
+for the worker; if it differs from the one you resolved, stop it and relaunch. You are
+about to break this rule when you type a version number you did not just look up, or
+launch without a model parameter and accept the host default.
 
 ## Compositions
 
@@ -66,9 +83,8 @@ the highest stakes pair an audit with a cross-host reviewer or an objective chec
 
 ## Resolve, pin, dispatch
 
-- Resolve the real latest model ID and its supported efforts from the host at
-  dispatch, and pin both in the handoff. `latest` is not an ID. A role prompt saying
-  "be Terra" is not a model switch.
+- Pin the model ID and effort in the handoff. A role prompt saying "be Terra" is not
+  a model switch.
 - **Codex:** `spawn_agent` only if the role honors model and effort; otherwise `codex
   exec -m <id> -c model_reasoning_effort=<effort> --strict-config --ephemeral -C <cwd>
   -s workspace-write` (or stricter; never `danger-full-access`). Non-blocking: short
