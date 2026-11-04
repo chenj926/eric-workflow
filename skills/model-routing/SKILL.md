@@ -22,11 +22,17 @@ correct for your own tendency.
 | --- | --- | --- |
 | Bounded: exploration, extraction, routine implementation with explicit acceptance criteria (multi-file is fine), debugging with a repro, docs, focused review | latest Luna · `max` | `luna-worker` (haiku · max) |
 | Judgment: ambiguous architecture or ownership, cross-module contracts, root causes with several plausible explanations, security-sensitive changes, subtle review | latest Terra · `max` | `terra-worker` (sonnet · max) |
-| Long-horizon: long coupled work, demanding cross-domain judgment, high consequence | latest Sol · `xhigh` | `sol-worker` (opus · xhigh) |
+| Long-horizon: long coupled work, demanding cross-domain judgment, high consequence | latest Sol · `high` | `sol-worker` (opus · high) |
 
 Choose by coupling, uncertainty, failure cost and verifiability, then cost. File count
-or "it's code" doesn't make work Terra-level; Luna and Terra work stays off Sol. Use
-Sol `max` only for a named, concrete need, and state the reason for Sol and for `max`.
+or "it's code" doesn't make work Terra-level; Luna and Terra work stays off Sol.
+
+Sol effort depends on whether it works alone: `high` as a solo worker, `xhigh` from the
+start whenever it collaborates (any pair, a research run, adversarial review). Raise a
+solo Sol to `xhigh` for deep uncertainty, competing hypotheses or exacting correctness;
+use `max` only for a named, concrete need. State the reason for Sol and for any effort
+above its starting point. In Claude Code, `sol-worker` defaults to `high`; pass
+`effort: xhigh` on the Agent call when it joins a pair.
 After the hard part is resolved, later bounded work can return to Terra or Luna.
 
 ## Compositions

@@ -12,7 +12,7 @@ Eric 的个人工程 skills：把设计哲学、可维护性审查、行为测�
 
 主 agent 保持你选的 head model，自己负责 framing、架构、整合和验收，worker 跑的时候
 也继续做核心调查。派给谁、用什么组合由 agent 按 `model-routing` 自己判断：
-默认 Luna/max、Terra/max、Sol/xhigh；难题可以开 Astra high + Sol xhigh 或
+默认 Luna/max、Terra/max、Sol/high（Sol 一旦参与协作就从 xhigh 起步）；难题可以开 Astra high + Sol xhigh 或
 Sol xhigh + Terra max 的 pair，高风险工作用 fresh-context 的 Astra auditor。你随时
 可以改，从下一次 dispatch 起生效。
 
