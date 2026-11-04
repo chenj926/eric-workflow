@@ -3,7 +3,7 @@
 研究与方案选择用 `eric-skills:deep-research-planning`；完整的软件交付用
 `eric-skills:develop`。小分支保留独立入口，也供大工作流按需要选择。
 你不需要在每次任务中依次列出所有 skills。
-当任务需要 subagents 或多个宿主协作时，develop 会接入 `coordinate-dev`。
+当任务需要 subagents 或多个宿主协作时，develop 会接入 `coordinate`。
 它负责把各阶段的工作接到实际参与者；`coordinate` 提供共用的角色与交流规则。
 
 ```text
@@ -23,7 +23,7 @@ flowchart TD
     B -->|小而明确的修改| S[直接完成与适当检查]
     R --> C[行为与架构契约、假设、实现顺序、测试判据]
     C --> D
-    D --> I[implement: 明确边界并实现真实 units]
+    D --> I[develop bounded mode: 明确边界并实现真实 units]
     I --> U[unit tests]
     U --> M[module integration tests]
     M --> H[按需求验证跨模块与真实系统边界]
@@ -76,7 +76,7 @@ unit/integration 使用独立公开入口 `test-behavior`。CogFree 内部方法
 不同的可行设计。代码实现后，`code-review` 同时检查任务行为、这些架构
 决定、命名和类型、控制流、效率、错误路径、测试及文档。
 
-`design-review` 深入模块边界与复杂度；`state-review` 深入状态、并发与
+`software-design` 深入模块边界与复杂度；code-review 的 state lens 深入状态、并发与
 生命周期。它们是可选视角，不代表三轮评审或三个审查 agent。evaluator 是
 执行独立评估的角色，可以使用这些方法，不需要额外增加同名 skill。
 
@@ -89,9 +89,9 @@ wrapper。避免没有需求的防御、抽象、重试和 SHA-256 清单；真�
 受影响部分，减少你重复通读。一次交付不能保证零缺陷；评估者仍需检查实际
 代码，不能接受作者自己的“已经很好”的结论。
 
-## decide 和协作
+## branch point 和协作
 
-agent 可在当前职责内自主使用 `decide`：缺事实就查证；假设可能影响设计就
+agent 可在当前职责内按 workflow 的 branch point 自主选择方法：缺事实就查证；假设可能影响设计就
 验证；有多个真实方案才比较；出现重要的新证据再选择下一分支。它不要求
 每个工具调用之前再决策，也不扩大角色、权限、范围或预算。
 
@@ -100,7 +100,7 @@ agent 可在当前职责内自主使用 `decide`：缺事实就查证；假设�
 每位 agent 用 `coordinate` 进入自己的角色，在自己的段落交流。没有默认
 团队经理，也不让代码作者替 reviewer 改写结论。详见[多工具协作](multi-agent.md)。
 
-`coordinate-dev` 把这两种结构接到同一条交付流程。单 Codex 的子任务回到
+`coordinate` 把这两种结构接到同一条交付流程。单 Codex 的子任务回到
 Codex 检查和整合；多个宿主时，Claude 的审查 subagents 回到 Claude，Gemini
 的写作 subagents 回到 Gemini。各宿主保留自己的判断，再向共享记录交接。
 子任务返回、宿主检查、独立评审通过是不同状态；开发者的内部检查不能替代

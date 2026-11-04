@@ -1,13 +1,10 @@
 # 每个 skill 做什么、怎么调用
 
-0.3.4 包含 15 个公开入口：`cogfree` 与另外 14 个独立技能。
+0.4.0 包含 12 个 skills：`cogfree` 与另外 11 个独立技能。
 `cogfree` 内有 28 个认知方法，它们是按需选择的方法参数，不是单独安装的入口。
-通常调用 `workflow`，让 agent 按当前需要选择
-方法；也可直接指定 `deep-research-planning` 或 `develop`。工作流在内部按需选择
-小分支；也可以直接调用某个小分支，让 `decide` 判断下一步需要哪种方法。一个 agent 可以在同一任务中使用多个 skills；加载技能不会
+通常调用 `workflow` 或直接交代任务：agent 在任务开始和每个 branch point 自己挑
+需要的 skills，可以同时用几个；你点名的 skill 是强提示，不是上限。加载技能不会
 自动启动其他宿主或增加新的角色。
-需要 agent/subagent 协作时，develop 会进入 coordinate-dev 分支；也可以
-单独调用 coordinate-dev 接手已有的协作开发任务。
 
 按插件安装后，Codex 输入 `$eric-skills:skill-name`，Claude Code 输入
 `/eric-skills:skill-name`。独立目录安装仍用不带前缀的名称，例如
@@ -24,36 +21,28 @@ workflow skill”；插件名称本身不是 `/eric skills` 命令。
 
 | Skill | 功能与适用时机 | 示例 |
 | --- | --- | --- |
-| `workflow` | 从任务与现有状态出发，选足够的方法并执行到结果；大小任务都能用思考技能。 | `$eric-skills:workflow 完成这个任务；按需要选择方法，保留我的角色与验收要求。` |
-| `deep-research-planning` | 问题或方案尚未明确时，调查证据、形成候选、接受独立评估并迭代。交付有依据的结论或实施计划。 | `$eric-skills:deep-research-planning 研究持久化层的职责划分，至少10个有效迭代；只交付方案，不改业务代码。` |
-| `develop` | 完整软件交付：明确架构和行为，实现真实 unit，再做 module integration，独立评估并完成文档。 | `$eric-skills:develop 实现批量绑定更新，按现有架构完成 unit 和 integration 验证及独立审查。` |
-| `coordinate-dev` | 将开发任务分给已授权的本地 subagents，或衔接用户指定的多个宿主及各自 subagents；检查产物并交接。 | `$eric-skills:coordinate-dev 按 .agents/task.md 的角色继续；你是 A，只安排 A 的子任务并把当前候选交给 B。` |
-| `code-review` | 广义代码审查：任务行为、架构、命名、类型、效率、错误路径和测试质量。 | `$eric-skills:code-review 独立检查这份实现及调用方；给出实质问题和验收缺口。` |
-| `decide` | 根据任务选择必要的技能和下一步；小任务可直接完成。 | `$eric-skills:decide 这个导出异常问题需要调查、测试设计，还是可以直接修复？` |
-| `coordinate` | 进入你指定的当前角色，读取共享任务并在指定位置记录自己的工作、发现与交接。 | `$eric-skills:coordinate 你是Claude会话B，负责独立只读审查；在.agents/task.md的B段写发现，由我验收。` |
-| `implement` | 方案明确后完成有范围的功能、修复或重构，并验证相关行为。 | `$eric-skills:implement 按已批准的方案实现 region 保存，更新调用方及对应测试。` |
-| `design-review` | 从信息隐藏、模块深度、职责和变更成本审查设计；red flags 需要证据。 | `$eric-skills:design-review 只读检查 database.py 的职责边界，给具体影响和关闭条件。` |
-| `state-review` | 审查状态变化、别名、并发、取消、回滚、生命周期和资源增长。 | `$eric-skills:state-review 检查两个编辑请求交错时，revision 和事务状态是否保持正确。` |
-| `test-behavior` | 为真实契约设计或检查测试，使用独立预期，分清 fake 和真实边界。 | `$eric-skills:test-behavior 为 stale revision、回滚和无冲突更新设计最小有效测试。` |
-| `write-docs` | 改进 docstring、注释、README 和设计文档，保留技术含义与证据限制。 | `$eric-skills:write-docs 改写 MapStore 文档，让新维护者能正确使用；先核对代码契约。` |
+| `workflow` | 判断任务大小，在每个 branch point 选下一步方法，执行到有证据的结果。 | `$eric-skills:workflow 完成这个任务；按需要选择方法，保留我的角色与验收要求。` |
+| `deep-research-planning` | 问题或方案尚未明确时调查证据、接受独立评估并迭代。你调用走 full mode（默认至少 5 轮），agent 自己调用走 light mode；配置随时可改。 | `$eric-skills:deep-research-planning 研究持久化层的职责划分，至少10个有效迭代；只交付方案，不改业务代码。` |
+| `develop` | 软件交付：完整交付，或拿着明确 contract 的 bounded mode；设计、实现、测试、四类检查、文档。 | `$eric-skills:develop 按已批准的方案实现 region 保存，更新调用方及对应测试。` |
+| `software-design` | 把 *A Philosophy of Software Design* 用在写代码前、写代码中和 review 三个时刻；red flags 要追到原因和原则。 | `$eric-skills:software-design 只读检查 database.py 的职责边界，给具体影响和关闭条件。` |
+| `code-review` | 一轮完整审查：任务行为、设计（software-design pass）、命名、类型、效率、错误路径和测试质量；状态问题用 state lens。 | `$eric-skills:code-review 独立检查这份实现及调用方；两个编辑请求交错时 revision 是否仍正确。` |
+| `test-behavior` | 只写能抓到具体 bug 的 tests；level 由 risk 所在位置决定，分清 fake 和真实边界。 | `$eric-skills:test-behavior 为 stale revision、回滚和无冲突更新设计最小有效测试。` |
+| `perf-insight` | hot path 上找 per-iteration 开销，结果不变地修复、测量，写成 insight note。 | `$eric-skills:perf-insight 录制卡在 25fps，找每帧开销并写一份说明。` |
+| `model-routing` | 选 worker 的 model、effort 和组合（pair、Astra worker、auditor、cross-host）。agent 自己判断，你随时可改。 | `$eric-skills:model-routing 这个迁移用 Astra high + Sol xhigh 做 pair。` |
+| `coordinate` | 多 agent 协作：单宿主 subagents 或你指定的多宿主 peers；handoff、文件所有权、交流记录。 | `$eric-skills:coordinate 你是Claude会话B，负责独立只读审查；在.agents/task.md的B段写发现，由我验收。` |
 
-`design-review` 问“边界是否让理解和修改更容易”，`state-review` 问“系统
-随时间运行时是否仍正确”。一次普通审查可结合两种角度；这不等于必须创建
-两位 reviewer。广义代码审查用 `code-review`。此前采用的高影响团队流程仍
-要求两位不同的非作者 broad reviewer 做一轮初审，具体用户/项目要求优先。
+此前采用的高影响团队流程仍要求两位不同的非作者 broad reviewer 做一轮初审，
+具体用户/项目要求优先。
 
-## 解释入口
+## 写作与解释入口
 
 | Skill | 功能与适用时机 | 示例 |
 | --- | --- | --- |
-| `explain-concise` | 想先抓住要点，或长研究、长审查结果需要压到能记住的程度。先给答案，保留承重要点、会改变决策的限制和证据状态；需要时说明重要省略。 | `$eric-skills:explain-concise 用我能记住的方式讲这份 RGB-D 研究的结论，我要决定是否开始修复。` |
-| `explain-deep` | 需要真正弄懂、能拿来推理。先核对内容并复用已有研究结论；按你的要求选择一次性解释或辅导式对话。 | `$eric-skills:explain-deep 讲透这个传感器为什么用光轴 Z 表示 depth；我想先通过几个问题找出哪里没懂。` |
+| `writing` | 任何给人读的文字：对话里的简短解释、docstring、README、设计文档、报告、PR。先定读者和用途，写完按 revision 清单改掉机器腔。 | `$eric-skills:writing 用我能记住的方式讲这份 RGB-D 研究的结论，我要决定是否开始修复。` |
+| `explain-deep` | 需要真正弄懂、能拿来推理。先核对内容；按你的要求一次性讲透或辅导式追问。 | `$eric-skills:explain-deep 讲透这个传感器为什么用光轴 Z 表示 depth；我想先通过几个问题找出哪里没懂。` |
 
-`explain-concise` 不附测验；只有有帮助时才问一个检查问题。`explain-deep`
-可以一次讲清，不要求练习题；只有符合你的偏好时才采用辅导式追问。你说
-“直接告诉我”时直接给答案和理由。帮助下的表现和当次无帮助作答都只是当前
-观察，不能证明延迟保持或迁移，也不能据此断言长期掌握。
-两者都写给对话中的你；写给其他读者的文档用 `write-docs`。设计依据见
+`explain-deep` 可以一次讲清，不要求练习题；你说“直接告诉我”时直接给答案和
+理由。当次表现只是当前观察，不能证明长期掌握。设计依据见
 [解释依据与取舍](explanation-sources.md)。
 
 ## CogFree 的 28 个认知方法
@@ -122,8 +111,8 @@ $eric-skills:deep-research-planning
 
 ## 按你的工具偏好使用
 
-通常给 Codex 一个 `develop` 请求完成交付，或让它以 `implement` 承担已分配的实现；独立 Claude Code 会话
-使用 `code-review`，按需深入设计或状态；Antigravity 中的 Gemini 使用 `write-docs`。较复杂的前期
+通常给 Codex 一个 `develop` 请求完成交付，或让它以 `develop` 的 bounded mode 承担已分配的实现；独立 Claude Code 会话
+使用 `code-review`，按需深入设计或状态；Antigravity 中的 Gemini 使用 `writing`。较复杂的前期
 决策先选 `deep-research-planning`，简单修改可直接开始。谁承担独立研究
 评估，也可在该任务里明确指定，但必须是实际可用的独立会话。
 

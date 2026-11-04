@@ -7,8 +7,9 @@ description: Independently review an implementation against its task, architectu
 
 Evaluate whether the change solves the requested problem with maintainable
 architecture and clear code. Passing tests is one part of acceptance. This is
-the broad review entry; design-review and state-review are optional deeper
-lenses, not mandatory extra agents or approval rounds.
+the broad review entry. For the design pass, call the Skill tool with
+"software-design" and apply its review moment. When correctness depends on state
+over time, read the [state and lifecycle lens](references/state-lens.md).
 
 ## Form criteria, then inspect the candidate
 
@@ -25,18 +26,10 @@ label this a self-review and leave the independent gate to the assigned reviewer
 Stay read-only unless repair is assigned separately. If you author a repair, a
 non-author must verify it when independent acceptance is required.
 
-When authorized to delegate review, preserve the head's model/reasoning and peer
-assignments. Use latest Luna/max for simplest direct extraction, Terra/max for
-bounded moderately complex review, and Sol/xhigh for long-horizon coupled
-judgment, with max for a concrete deeper reasoning need. Judge uncertainty,
-coupling, consequences and verification before cost. Adversarial reviewers form
-independent judgments, then bounded challenges to both sides' material claims;
-the current primary inspects the
-evidence without favoring Sol. The usual Astra head can investigate or adjudicate
-directly without another Astra child. Its own candidate retains any required
-non-author review. Resolve supported pairs and keep calls within the shared budget.
-Apply routing defaults automatically; a primary-selected override affects only
-that dispatch unless deliberately persisted, and must respect user constraints.
+When delegating review, call the Skill tool with "model-routing" to choose the
+reviewer or auditor, and keep peer assignments. With two reviewers, let each judge
+independently, then challenge each other's material claims; the primary decides on
+the evidence, not on model tier or confidence.
 
 ## Inspect the relevant contracts in one complete pass
 
@@ -50,12 +43,10 @@ that dispatch unless deliberately persisted, and must respect user constraints.
 | State and boundaries | Ordering, asynchronous interleavings, cancellation, transactions, security and resource lifecycle are checked where the changed contract depends on them. |
 | Documentation | Public promises, examples, types, units and failure semantics agree with the implementation and evidence. |
 
-Apply Ousterhout's principles: reduce change amplification, cognitive load and
-obscurity; build deep modules; hide design decisions; make code obvious. Seek
-red flags such as leaked representation, temporal decomposition, repeated
-knowledge, pass-through layers, vague names and hard-to-describe interfaces.
-An architectural defect can block acceptance without a failing runtime test,
-but the finding must explain concrete coupling, comprehension or change cost.
+The Architecture row is judged with software-design: reconstruct what each module
+hides, walk one realistic future change, and trace any red flag to its cause. An
+architectural defect can block acceptance without a failing runtime test, but the
+finding must explain concrete coupling, comprehension or change cost.
 
 Avoid critique that increases complexity. Do not demand a class per function,
 an interface for every dependency, tiny helpers, speculative extensibility,

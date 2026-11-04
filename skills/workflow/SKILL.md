@@ -1,128 +1,75 @@
 ---
 name: workflow
-description: Carry a task to completion by selecting the smallest sufficient methods from available skills. Use as the general entry for small, medium or large work, combining focused thinking, development, research or assigned collaboration only when the task needs them.
+description: General entry for carrying a task of any size to a verified result and for choosing the next method at each branch point. Use when the user hands over a task without naming a process, when a task changes shape mid-way (new evidence, a failing check, a handoff, drift), or when deciding between direct action, a focused method, full software delivery, or deep research.
 ---
 
-# Choose methods and complete the task
+# Carry the task to a verified result
 
-Own the authorized outcome, not a list of skill recommendations. Use decide's
-rules or equivalent direct reasoning to select the next useful action, do the
-work, inspect the evidence and continue until the requested result is complete
-or a real limit prevents it. Skills describe methods, not a ranking from weak
-to strong; loading more methods does not itself improve the result.
+Own the outcome, not a list of methods. Size the work, do it, check the evidence, and
+continue until the result is complete or a real limit stops you. Picking the right
+skill at the right moment helps; loading more skills does not by itself.
 
-The primary stays technically engaged throughout its assigned scope. Inspect core
-materials, form the problem and provisional plan, and personally resolve important
-research or design questions. Delegate bounded branches while retaining the
-cross-branch judgment, architecture and acceptance requirements. Inspect actual
-worker artifacts, demand specific missing evidence or corrections, and integrate
-the result against the original goal. Forwarding summaries or selecting a
-majority opinion is insufficient. Keep useful primary work alongside workers,
-without repeating every branch or creating work when waiting is appropriate.
+## Stay technically engaged
 
-## Recover the task before selecting a route
+The primary owns the technical work through its whole scope: framing the problem,
+reading the decisive sources, forming the working hypothesis and plan, the
+architecture, and acceptance. Delegation hands out bounded branches; it does not hand
+out judgment. While workers run, the primary advances its own part: resolves a
+disputed premise, compares designs, runs a decisive check. When returns arrive, it
+inspects the actual artifacts, asks for specific missing evidence or corrections, and
+integrates against the original goal. Forwarding summaries or counting votes is not
+integration. When nothing useful is left to do in parallel, wait rather than invent work.
 
-Identify the requested deliverable, current role and authority, existing artifact
-and active phase, consequential unknowns, failure consequences and required
-evidence. Preserve explicitly named skills, iteration/review requirements,
-assigned peers, ownership, communication location and budgets. Method selection
-cannot override them or authorize edits, publication, messages or new agents.
+## Size the task
 
-If develop or research is already active, resume its current stage and counters.
-Use its next decision point; do not restart workflow, decide or that phase. Keep
-one owner for a phase. A research handoff permits implementation only within
-existing user authorization. A read-only review stays a review even when complex.
+Recover the deliverable, your role, what already exists, which unknowns would change
+the outcome, and what evidence would prove it done. If a phase (develop, research) is
+already running, make the next decision inside it and keep its stage and counters.
 
-## Choose the smallest sufficient route
-
-| Observable need | Route |
+| What you see | Route |
 | --- | --- |
-| Clear, low-impact action with enough evidence | Perform it directly with appropriate checks. |
-| A bounded fact gap or one focused deliverable | Inspect/verify, or use the matching writing, testing, review or thinking method. |
-| The user needs to understand a result, concept or artifact | explain-concise for the gist; explain-deep when they must reason with it or a misunderstanding matters. |
-| Authorized software delivery involving behavior and composition | Use develop; select its focused branches as needed. |
-| Several consequential coupled unknowns need iterative investigation | Use deep-research-planning with its own resolved bounds and independent evaluation. |
-| Explicit named workflow or research/review process | Honor that process even if the task looks small. |
+| Clear, low-impact, evidence in hand | Do it, run the proportionate check, report. |
+| One bounded gap or one focused artifact | The matching skill: a `cogfree` move, `test-behavior`, `code-review`, `writing`, `perf-insight`, `software-design`. |
+| The user needs to understand something | `writing` (short explanation mode) for the gist, `explain-deep` when they must reason with it. |
+| Software delivery touching behavior and composition | `develop`. |
+| Several coupled unknowns, or stuck after a discriminating check | `deep-research-planning` (light mode when you invoke it). |
+| The user named a process or skill | Use it, and add whatever else helps. |
 
-Ordinary wording such as "research whether this flag exists" can need one source
-lookup. It does not by itself request a multi-round research workflow. Conversely,
-an explicit three-round process cannot be optimized away. A small diff can have
-serious consequences; assess the behavior and required evidence, not line count.
-Known high-consequence work needs adequate verification/review, not necessarily
-open-ended research. Never use a lighter route to skip a required acceptance gate.
+Size by consequence, not line count: a one-line change on a concurrency path can need
+more evidence than a 500-line mechanical rename. "Research whether this flag exists"
+is one lookup, not a research program.
 
-Consult [routing and cognitive branches](references/routing.md) only when the
-choice needs more detail. Start with available skill names/descriptions, then
-load selected instructions and necessary resources. Reuse active instructions;
-do not read the entire skill library or recursively reload mutually referring
-workflows. Prefer this collection's namespaced entry when duplicate names exist.
-When working from a development copy or a selected plugin version, resolve its
-peer skills from that same collection/version when available. Do not silently
-mix the new entry with an older installed cache of implement or test-behavior.
-Record a material version fallback and preserve the active task's requirements.
+## At each branch point
 
-## Use thinking skills at every task scale
+A branch point is a failed check, new evidence, a finished sub-task, a handoff, or a
+sense of drift. Spend a moment there, then act:
 
-Small, medium and large tasks can all benefit from focused operations such as
-assumptions, verify, compare, challenge, prediction, test, unknowns, prioritize
-or a reframing/explanation method. These cognitive operations are grouped under
-the optional `cogfree` entry in this collection. Choose only the operation that
-resolves the current obstacle; a small task may need one premise and one check,
-while a larger task may need a recorded set of alternatives and several
-experiments. Do not load all operations or turn them into a fixed sequence.
+- Which gap blocks the next useful result? Resolve that one.
+- Does a cogfree trigger fire (two failed fixes, no new information, drift, competing
+  hypotheses, about to claim done)? Call the Skill tool with "cogfree" and use the move.
+- Has the task changed size? Re-route with the table, and return to the original goal
+  once the heavier method has closed its gap.
+- An ambiguity in the plan? Make a ruling, record it, continue.
 
-Use any relevant available method, including explicitly requested skills outside
-this collection. Read its actual instructions when activating it. If `cogfree`,
-one of its references, or another optional skill is absent, perform equivalent
-bounded reasoning and state a material limit; do not pretend it was loaded.
-Required unavailable capabilities remain a gap. Clarify/grill do not become
-routine interviews; ask only for consequential missing user choices or when an
-interview is requested.
+Routine tool calls need no deliberation.
 
-## Connect work to actual participants
+## Delegate when it pays
 
-When useful authorized subtasks or user-assigned peer hosts exist, use the
-coordinate-dev branch and coordinate's participant protocol. Single-host children
-return to that primary; each peer host's children return to that peer. Inspect
-actual outputs before integration. Keep independent review and named-peer gates.
-Choose a subtask before choosing its worker. Keep the user's current head and
-reasoning; the usual Astra head can work directly on hard decisions or disputes
-without another Astra child. Use latest Luna/max for simplest direct work,
-Terra/max for bounded medium-horizon or moderately complex work, and Sol/xhigh
-for long-horizon coupled work, with max for a concrete deeper reasoning need.
-Judge coupling, uncertainty, consequences and verification before cost; avoid
-choosing Terra merely to save money or Sol/max merely for reassurance. Long projects may
-combine a Sol thread with bounded Terra slices. Adversarial review is conditional;
-the current primary adjudicates actual evidence without favoring Sol and retains
-required non-author checks for its own work.
-Resolve actual versions and effort support from observed host capabilities; pin
-each pair in the handoff. Apply these defaults automatically; the primary may
-override later dispatches within user constraints without changing task defaults
-or asking the user to select each worker. Do not silently lower effort, change the head, or allocate
-one agent per skill. Coordinate-dev supplies the detailed collaboration method
-when available; the same bounds apply when working directly.
+Delegate parallel work, work that needs a fresh or isolated context, and independent
+investigations; keep short dependent steps yourself. Call the Skill tool with
+"model-routing" to choose models, effort and compositions. Peer-host teams follow
+`coordinate`.
 
-In ChatGPT or another host, first inspect available tools and accessible sources.
-A portable skill grants no local filesystem, shell, peer launch or external-app
-access. Continue the authorized work supported by actual tools; identify the
-specific missing execution/evidence boundary. Never claim local tests, independent
-agents or communication happened because the instructions mention them.
+## Keep long work resumable
 
-## Reassess on evidence and stop when done
+For multi-session work keep `progress.md` (goal, decisions with reasons, rulings, done,
+next, open questions) and commit at verified checkpoints. On resume read it, check
+`git log`, run the smoke check, then continue. A small task needs none of this.
 
-Revisit the route for a new constraint, unresolved material uncertainty, a failing
-check, contradictory evidence or a handoff. Name what the heavier method will
-resolve before escalating. Return to the original task once that gap is closed;
-do not retain extra stages just because they were used earlier. Routine tool calls
-need no new routing ceremony. Repeat an action only when changed inputs or a
-specific new hypothesis make it useful.
+## Finish
 
-For a substantial or interrupted task, retain a compact goal/role, current stage,
-artifact, open questions, required evidence and remaining explicit budget. Reuse
-the task record or checkpoint; a tiny task needs no new JSON or report. Research
-quotas belong only to the requested research phase, not every workflow invocation.
-Finish with the actual result and relevant checks/limits, shaped for the user's
-working memory: result first, the few load-bearing points and unmet gates. Name
-omissions only when useful, as explain-concise describes when available. If a required gate is
-unavailable or the budget ends, preserve that gap and a useful resume point rather
-than silently replacing the gate or claiming completion.
+Stop when the requested result and its evidence are complete. Report the result,
+evidence, rulings, what is unverified or blocked with a resume point, and insights
+noticed along the way. If a required check or reviewer is unavailable, say so instead
+of substituting a weaker one silently. In hosts without a shell or subagents, do the
+work the available tools support and name the evidence you could not produce.

@@ -1,7 +1,7 @@
 # 一个编码宿主与多个工具如何协作
 
 Skill 描述方法，角色定义这次负责什么，宿主/模型决定在哪里执行。
-`develop` 提供完整交付流程；`coordinate-dev` 把阶段工作接到实际参与的
+`develop` 提供完整交付流程；`coordinate` 把阶段工作接到实际参与的
 agents/subagents；`coordinate` 让每位参与者进入用户指定的角色，到指定
 位置交流。这三个职责互相配合。通常只调用 develop，它会按需要进入协作分支。
 CogFree 的 `delegate` 操作只准备一份任务 brief；它不会创建 agent。是否分工、
@@ -46,7 +46,7 @@ effort。具体派发前解析成实际参数，是执行要求，不是让你�
 | --- | --- |
 | 最简单、最直接，输入和检查都明确 | 最新可用 Luna，`max`。例如抽取指定字段、执行给定检查、机械替换。 |
 | 有界、中等周期或中等复杂度，依赖关系明确 | 最新可用 Terra，`max`。例如按稳定契约实现组件，或调查范围明确的故障。 |
-| 长周期、紧密耦合，需要持续判断 | 最新可用 Sol，`xhigh`。例如协调不断变化的跨模块契约，或调查相互影响的多个假设。 |
+| 长周期、紧密耦合，需要持续判断 | 最新可用 Sol：单独工作用 `high`，参与协作（pair、研究、对抗审查）从 `xhigh` 起步。例如协调不断变化的跨模块契约，或调查相互影响的多个假设。 |
 | 具体难题确有额外推理需要 | 最新可用 Sol，`max`。例如尚未解决、难以验证的不变量或代价高昂的失败；说明为什么需要更深推理。 |
 
 先看依赖耦合、未知程度、失败后果和验证难度，再考虑预算、成本与延迟。
@@ -60,7 +60,7 @@ effort 一起记录。版本号不靠字符串排序猜，也不从旧文档抄�
 会话在 2026-10-26 观察到的路由是 `gpt-6-luna/max`、
 `gpt-6.1-terra/max` 和 `gpt-6.1-sol/xhigh`；这是当次能力记录，未来仍需解析，
 Sol/max 也须核对宿主是否支持。Terra 不可用时，在预算与约束允许时，让
-Sol/xhigh 处理有界工作；Sol 不可用时，主 agent 可保留困难的耦合主线，把
+单独的 Sol/high 处理有界工作；Sol 不可用时，主 agent 可保留困难的耦合主线，把
 适合的有界部分交给 Terra，不能悄悄把整个未解决的难题降档。明确锁定的
 模型和 effort 仍须遵守；独立能力缺口要报告，不能声称已通过对应验收。
 
@@ -99,7 +99,7 @@ Sol/max）分别看相同要求、候选和原始证据，各自形成判断。�
 这套规则不自动改 Codex/Claude/Gemini 的分工，也不使宿主获得其他厂商模型。
 若宿主不支持指定模型或 effort，应说明限制并复用已授权的替代方式；没有
 独立审查能力时不能把主 agent 自查算作独立评估。规则与示例见
-[coordinate-dev 的模型选择说明](../skills/coordinate-dev/references/model-routing.md)。
+[model-routing skill](../skills/model-routing/SKILL.md)。
 
 ## 检查子任务结果
 
@@ -159,7 +159,7 @@ reviewer 不可用则保留验收缺口，不能通过换成作者自查来补�
 ```
 
 ```text
-/eric-skills:coordinate-dev
+/eric-skills:coordinate
 你是 Claude B，负责独立只读评估。
 读取 .agents/task.md，先形成验收判断，再用 code-review 检查当前实现。
 允许安排你自己的只读 subagents，检查他们的原始证据后形成自己的结论。
@@ -167,7 +167,7 @@ reviewer 不可用则保留验收缺口，不能通过换成作者自查来补�
 ```
 
 ```text
-使用 coordinate-dev，以 write-docs 完成已分配的写作阶段。
+使用 coordinate，以 writing 完成已分配的写作阶段。
 你是 Antigravity / Gemini C，负责 docs/persistence.md。
 若当前宿主支持且已有授权，可使用自己的写作 subagents；否则直接完成。
 在 .agents/task.md 的 C 段交流。源文件 docstring 等 A 交接编辑权后再改；
@@ -178,7 +178,7 @@ reviewer 不可用则保留验收缺口，不能通过换成作者自查来补�
 见[通信模板](../skills/coordinate/assets/communication.md)。已有等效记录继续
 使用，不要求每项小任务新增一套 Markdown。
 
-`coordinate-dev` 只选择当前阶段需要的工作和交接，不重新启动 develop。
+`coordinate` 只选择当前阶段需要的工作和交接，不重新启动 develop。
 每个子任务至少带上目标/契约、输入、允许的文件与操作、输出、验收证据和
 停止条件。子任务状态从 running 到 returned，再由所属宿主检查成 checked；
 独立评审与最终验收仍有各自的 owner。子任务默认向所属宿主汇报，只有明确

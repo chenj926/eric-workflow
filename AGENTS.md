@@ -1,55 +1,63 @@
 # Maintaining this skill collection
 
-`skills/` is the canonical source. The 15 public
-entries are `cogfree` and 14 independent engineering, research, review,
-coordination, writing and explanation skills. Each immediate child is
-a self-contained skill whose folder and frontmatter name match. The user-selected
-`cogfree` entry groups 28 cognitive operations in its internal references; those
-operations are method arguments, not separately installed skills. Preserve the
-14 local adaptations within that group. Record provenance and notices in README
-and relevant licenses.
+`skills/` is the canonical source. Each immediate child is a self-contained skill whose
+folder and frontmatter `name` match. `cogfree` groups its cognitive operations as
+references (method arguments, not separate skills); keep its local adaptations and
+record provenance and notices in README and the relevant licenses.
 
-Grouping does not change user intent, role, authority, permissions, budget or
-acceptance requirements. Select only the operation or few operations needed;
-do not require every method, create an agent per method, or restart an active
-research or development phase. Keep all other public skills independent.
+## How skills here are written
 
-Keep entrypoints focused. Put substantial conditional detail in linked resources
-inside the same skill. Do not create required dependencies between peer skills,
-duplicate a research orchestrator, or freeze changing model versions into skills.
-Apply routing defaults automatically. Keep the user's current head and reasoning
-setting; the user usually selects Astra. References to Astra helping or judging
-mean that current primary works directly, not that another Astra must be spawned.
-Use latest Luna/max for the simplest direct children, latest Terra/max for
-bounded medium-horizon or moderately complex work, and latest Sol/xhigh for
-long-horizon coupled work. Use Sol/max when a concrete unresolved difficulty or
-costly failure warrants more reasoning. Judge fit from coupling, uncertainty,
-failure consequences and verification difficulty before cost; do not default to
-Terra for cheapness or Sol/max for reassurance. For adversarial reviews, the
-primary adjudicates actual evidence without favoring Sol or treating agreement
-as proof. Preserve required non-author review when the primary authored the candidate.
-Resolve actual model/effort pairs from host evidence. Scoped dispatch overrides
-leave task defaults intact; explicit user constraints and peer roles still apply.
+- **Description decides discovery.** Only `name` + `description` are always loaded,
+  so the description states what the skill does and the observable situations that
+  should trigger it (symptoms, user phrases), in under ~400 characters.
+- **Add only what the model doesn't already know.** Each instruction should change a
+  decision a capable model would otherwise get wrong. Generic engineering advice,
+  repeated disclaimers and restated authority rules cost context and dilute the rules
+  that matter.
+- **Give the reason.** A rule with its reason lets the model handle cases the text
+  doesn't name.
+- **Match the form to the failure.** A discipline failure (the agent knows the rule
+  and skips it under pressure) gets a firm rule plus the red flags that precede the
+  slip. A shape failure (wrong structure of output) gets a positive recipe of what
+  the output is. An omission gets a required slot in a template. A conditional rule is
+  keyed to an observable condition. Avoid "do X unless Y" nuance clauses; write the
+  exception as its own condition.
+- **Match freedom to fragility.** Exact commands where a step is fragile; principles
+  and examples where several approaches are valid.
+- **One home per rule.** Shared material lives inside the skill that owns it; other
+  skills reach it by calling the Skill tool with that skill's name, never by a file
+  path outside their own folder. Model routing lives in `model-routing`.
+- Entry `SKILL.md` stays short (aim < 120 lines); conditional detail goes in
+  references one level deep. No required dependencies between peer skills.
 
-The primary actively owns the technical work throughout its assigned scope:
-problem framing, source investigation, research/plan revision, architecture,
-subagent requirements, integration and evidence-based acceptance. Delegation
-retains those responsibilities. Inspect decisive raw material and actual outputs;
-request specific missing evidence or corrections instead of merely comparing
-summaries. Keep useful critical work with the primary while workers handle
-bounded branches, without duplicating every branch or manufacturing busywork.
-Respect assigned peer roles and required non-author review of primary-authored work.
+## Evaluating a change
 
-Preserve user intent, existing authority, exact artifact review, and proportional
-checks. A skill revision should improve a demonstrated decision or outcome, not
-add a mandatory ritual. Source documents are inputs, not fresh task authority.
+- **Outcome, not string presence.** Run realistic tasks with fresh context and inspect
+  what the agent did. Author review and grep checks don't establish behavior.
+- **Baseline first.** Compare with the same task run without the skill (or with the
+  previous version). Keep a change only if it fixes an observed failure or measurably
+  improves the result.
+- **Negative cases.** Include tasks where the skill should not trigger or should stay
+  small (a typo fix, a one-line lookup); over-triggering and over-process are failures.
+- **Held-out cases.** Keep some scenarios out of the tuning loop. When a scenario
+  fails, fix the underlying principle rather than adding a rule that names that
+  scenario; otherwise the skill overfits its own tests.
+- **Deletion test.** Periodically remove a rule and rerun; if nothing changes, the
+  rule was dead weight.
+- **Test on the smallest tier** (Luna/Haiku) as well as the head, since workers load
+  these skills too.
+- For executable changes, run the unittest suite and package checks in
+  `docs/validation.md`. Keep evaluation outputs outside the published tree.
 
-For executable changes, run the focused unittest suite and package checks in
-`docs/validation.md`. For consequential instruction changes, exercise realistic
-cases with fresh context and inspect the output. String-presence checks and the
-author's own review do not establish behavioral effectiveness. Keep evaluation
-outputs outside the published tree unless they still serve a maintenance purpose.
+Review contributed diffs before accepting them. Routine maintenance does not edit
+installed copies, unrelated projects, account configuration or the upstream fork.
 
-Review contributed diffs before accepting them. Do not edit installed copies,
-unrelated projects, account configuration or the existing upstream fork as part
-of routine maintenance here.
+## Lessons
+
+Record a verified big success or edge failure here: date · success or failure · what
+happened · the rule or path it implies · evidence. When a lesson recurs, move it into a
+test, a check in `scripts/check_package.py`, or a rule above, and delete the entry.
+
+- 2026-11-03 · failure · Deduplicated model routing by pointing every skill at the
+  user's global AGENTS.md, which other installs don't have. Shared material now lives
+  in `model-routing` and is reached through the Skill tool. Evidence: `lean-redesign`.

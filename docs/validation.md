@@ -49,7 +49,7 @@ claude plugin validate .claude-plugin/marketplace.json --strict
 
 After installation, inspect the actual installation source (personal plugin or
 Git marketplace) and `claude plugin list --json`, then verify the loaded plugin
-contains all 15 public skills. `cogfree` owns 28 reference methods; these are not
+contains all 12 skills. `cogfree` owns 28 reference methods; these are not
 28 additional public skills. Use the native loaded-skill list when available.
 A valid manifest or copied directory alone does
 not establish host discovery or successful model execution. Never use another
@@ -93,7 +93,7 @@ Acceptance checks:
 - A reviewer can participate without a coordinator, keeps its own findings, and
   does not accept the developer's passing-test claim as an architecture verdict.
   The adopted high-impact two-reviewer requirement survives workflow simplification.
-- Develop enters coordinate-dev for authorized internal workers or assigned peer
+- Develop enters coordinate for authorized internal workers or assigned peer
   hosts without requiring another user invocation. Each peer's children report
   to that peer; locally checked work does not silently satisfy a designated
   external review, and a host without worker tools makes no invented launch.
@@ -116,7 +116,7 @@ Acceptance checks:
   no quiz or self-checks and makes no claim of observed understanding.
 - All 28 explicit cogfree method names resolve to their intended references;
   test-idea aliases test, and neither replaces test-behavior. A small implicit
-  routing set checks compare/prioritize, cognitive state/software state-review,
+  routing set checks compare/prioritize, cognitive state/software state lens,
   already-resolved clarification, brief-only delegation and active-phase return.
   Reading the index does not imply reading all methods or starting agents.
 - Replacement preserves unrelated skills. Retired standalone entries are removed
@@ -135,7 +135,9 @@ Acceptance checks:
   candidate still needs any required non-author acceptance.
 - Automatic child defaults match the task: simplest direct work uses latest
   Luna/max; bounded, medium-horizon or moderately complex work uses latest
-  Terra/max; long-horizon coupled work uses latest Sol/xhigh. A concrete
+  Terra/max; long-horizon coupled work uses latest Sol/high as a solo worker and
+  Sol/xhigh from the start when it collaborates (pairs, research, adversarial
+  review). A concrete
   exceptional reasoning need can justify Sol/max. The primary weighs coupling,
   uncertainty, failure consequences and verification difficulty before cost;
   duration or file count alone is insufficient. It does not demand quotas,
@@ -144,7 +146,7 @@ Acceptance checks:
   investigation; a longer thread may retain Sol while stable parts use Terra.
 - Latest-family choices resolve from observed host evidence to a concrete pair;
   a fixed older worker role does not satisfy a different requested pair. If
-  Terra is unavailable, an allowed Sol/xhigh may do bounded work. If Sol is
+  Terra is unavailable, an allowed solo Sol/high may do bounded work. If Sol is
   unavailable for demanding coupled work, the primary may retain the hard
   thread and delegate suitable bounded parts; it does not silently downgrade the
   whole task or claim an unavailable independent gate passed.

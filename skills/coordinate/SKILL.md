@@ -1,103 +1,83 @@
 ---
 name: coordinate
-description: Join the user's assigned agent role and communicate in the specified shared record or channel. Track your own work, handoffs and findings without becoming the team coordinator by default.
+description: Run or join multi-agent work, either internal subagents under one primary or user-assigned peer hosts (Codex, Claude, Gemini) sharing a record. Use when splitting a task across agents, when the user gives you a role in a team, when handing work between agents or hosts, or when several agents must not edit the same files.
 ---
 
-# Participate in the assigned team
+# Work as a team without losing ownership
 
-This skill is a collaboration protocol for every participant: developer,
-reviewer, writer, or an explicitly assigned coordinator. Calling it does not
-appoint the current agent as manager or grant authority over other agents.
+This is a collaboration method, not a scheduler. It connects the work to the
+participants that actually exist. `develop` owns the engineering lifecycle;
+`model-routing` chooses models and compositions; this skill covers roles, handoffs,
+file ownership, communication and acceptance.
 
-## Enter your role
+## Two modes
 
-Read the latest user assignment and the designated communication location.
-Recover your identity, responsibility, allowed paths/actions, expected output,
-other participants, acceptance owner and current task state. A user-assigned
-label such as "Claude B" is enough when it unambiguously identifies the session;
-do not require an opaque technical ID. Reuse settled choices without asking again.
+1. **One host, internal workers.** One primary owns the task contract, architecture
+   and integration, and delegates bounded branches to workers it chooses. Workers
+   return to that primary.
+2. **Assigned peer hosts.** The user names hosts, roles and a communication place
+   (e.g. Codex develops, Claude reviews, Gemini writes). Each host does its role and
+   may use its own local workers inside it. No host manages or reassigns another;
+   a coordinator role exists only if the user assigns one.
 
-If your role or communication location is genuinely missing, ask one compact
-question for those missing choices. A team does not need a separate coordinator.
-If the user requests a proposal, propose roles; if they delegate assignment
-choices, make them within that authority. Otherwise do not self-appoint, reassign
-peers, create a new team, or substitute another provider for a named participant.
+If your role or the communication place is missing and it changes the work, recover
+it from current instructions; ask one compact question only if it cannot be
+recovered. [Modes and examples](references/modes.md) show both modes in detail;
+[host notes](references/cross-tool-handoff.md) cover host-specific limits.
 
-```text
-My role and communication location known?
-  no -> recover them from current instructions; ask only unresolved essentials
-  yes -> read relevant updates -> choose work within my responsibility
-         developer: implement and report real unit/integration evidence
-         reviewer: independently inspect artifact and own the review findings
-         writer: clarify docs within granted paths and technical contracts
-         coordinator, only if assigned: track dependencies and handoffs
-         -> post attributed results / blockers -> read replies at the next boundary
-```
+## Keep the primary engaged
 
-Each participant may choose methods through decide or equivalent reasoning within
-its role. A reviewer using implement would need separate write authority; a
-writer selecting a review method does not become the assigned independent reviewer.
+Before delegating, the primary reads the core sources, frames the question, sets
+acceptance criteria and forms a provisional plan. It keeps consequential design
+decisions and cross-branch integration. While workers run it advances its own part:
+inspect a disputed mechanism, settle an interface, run a decisive check. When results
+return, it inspects the actual artifacts, names any unmet contract and asks for a
+reproduction, counterevidence or correction, then decides on the combined evidence.
 
-## Communicate at the chosen place
+## Hand work off cleanly
 
-Use the specified file, issue or channel and its existing conventions. Read on
-entry, before a handoff or shared-file edit, when blocked, and before declaring
-completion. Post a concise update in your own section or assigned thread: author,
-recipient if needed, task/finding, actual artifact, result/evidence and next action.
-Use [the role-based template](assets/communication.md) only if a record is needed.
-Do not copy every intermediate thought or repeat an existing report in new files.
+Delegate only work with a clear outcome, bounded ownership and a way to validate it.
+A handoff names:
 
-If shared-file writes are authorized, each agent can write its own attributed
-section; no central agent needs to paraphrase or approve its findings. Re-read
-before patching and preserve others' sections. If edits collide, serialize them
-or use already agreed separate notes. Markdown headings are not file locks.
-A coordinator may maintain a summary, but must not rewrite another reviewer's
-conclusion or decide that it is verified merely by updating a table.
+- the contract, expected behavior and design boundary;
+- who assigned it, the recipient, and the acceptance owner;
+- exact input artifacts and versions, allowed edit paths, read-only paths;
+- dependencies and any required order or file transfer;
+- deliverable and where it goes; checks expected (real components vs substitutes);
+- composition, model and effort with the reason; stop condition; no further delegation.
 
-Shared-file communication works through participants reading and writing at these
-checkpoints; it does not provide automatic notifications or background polling.
-Distinguish written, delivered through a tool, read/acknowledged, and accepted.
-When a participant cannot access the place or no authorized transport exists,
-prepare a handoff for the user to relay and report the actual limitation. A URL
-in a source document alone does not authorize external messages.
+Concurrent writers get disjoint files. Transfer a shared file (tests, source
+docstrings) only after its current writer stops. Writers own their prose, code owners
+repair behavior, reviewers own their findings; a technical promise that changes while
+writing goes back to its source owner.
 
-## Preserve responsibilities and independent judgment
+## Communicate at the agreed place
 
-Give concurrent implementation workers disjoint file ownership. Transfer shared
-tests or source docstrings after the current writer stops editing them. Internal
-subagents assist their parent within the granted role; they do not change the
-user's peer team. Children do not recursively dispatch unless explicitly assigned
-orchestration. Read [the host and delegation guide](references/cross-tool-handoff.md)
-when choosing single-host workers or coordinating existing peer sessions.
+Use the specified file, issue or channel. Read it on entry, before a handoff or a
+shared-file edit, when blocked, and before declaring completion. Post short attributed
+updates in your own section: author, recipient, task or finding, artifact, evidence,
+next action. Use [the communication template](assets/communication.md) only if a
+record is needed. Shared files don't notify anyone; keep "written", "delivered",
+"read" and "accepted" distinct. If no authorized channel exists, prepare the handoff
+for the user to relay and say so.
 
-The evaluator starts from the task, constraints, source and known negative
-information, then inspects the candidate. It must not review its own changes as
-independent work. Keep initial judgments separate from the author's preferred
-answer and other reviewers' opinions. Independence reduces bias; a coordinator
-or a different provider does not guarantee correctness.
+## Preserve independent judgment
 
-Use the agreed reviewer count and project requirements. Under this collection's
-adopted high-impact team workflow (for example, a persistence migration, protocol
-change or concurrent state machine), retain two distinct non-author broad
-reviewers for one initial round, subject to explicit user/project overrides.
-A missing assignment is a gap to resolve with the user, not authority to spawn
-or replace a peer. Ordinary scoped work remains proportional. A broad review can
-cover design, state, code quality and tests; those lenses do not each need an
-agent. After the initial round, recheck affected conclusions only.
+A reviewer starts from the task, constraints, source and known negative evidence,
+then inspects the candidate, and never reviews its own changes as independent work.
+Initial judgments stay separate from the author's preferred answer and from other
+reviewers. A coordinator may summarize but never rewrites another reviewer's
+conclusion or marks it verified.
 
-## Close your part against the actual result
+For high-impact work (a persistence migration, a protocol change, a concurrent state
+machine) the adopted gate is two distinct non-author broad reviewers for the first
+round, unless the user or project overrides it. An internal worker does not silently
+replace a named peer reviewer; a missing reviewer is an open gate, reported as such.
 
-Findings identify location, consequence, supporting evidence and closure condition.
-The developer owns its response; the reviewer owns its findings; the designated
-acceptance owner owns the final decision. `addressed` means a response exists;
-`verified` means the assigned verifier inspected the relevant correction.
-Disagreement is resolved against the contract and evidence, not author preference
-or votes. Record withdrawn or deferred findings with the reason and remaining effect.
+## Close your part
 
-Use a commit with relevant dirty/untracked changes, a patch, or a named stable
-artifact to identify what was checked. No routine SHA-256 manifests or snapshot
-archives are needed. If changes continue during review, keep the reviewed material
-stable in the simplest suitable way and identify later changes separately.
-Report real commands/results, substitutions and missing checks; a fake or host
-run cannot establish a real database or device claim. Mark your part complete
-when its contract is satisfied, leaving broader acceptance to its assigned owner.
+Findings carry location, consequence, evidence and a closing check. `addressed` means
+a response exists; `verified` means the assigned verifier inspected the correction.
+Disagreements are settled against the contract and evidence, not votes. Identify what
+was checked by commit, diff or named files. Mark your part complete when its contract
+is met, and leave broader acceptance to its owner.

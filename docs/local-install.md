@@ -1,6 +1,6 @@
 # 安装、覆盖更新与各宿主调用
 
-`skills/` 是唯一维护源。0.3.4 包含 15 个公开入口：`cogfree` 收纳
+`skills/` 是唯一维护源。0.4.0 包含 12 个 skills：`cogfree` 收纳
 28 个认知方法，另外 14 个技能保持独立。安装完整目录，才能保留研究配置、
 脚本和引用资源。
 以下命令安装 Eric Skills，假定对应的 Codex、Claude Code 或 Antigravity
@@ -123,7 +123,7 @@ py -3 scripts/install_antigravity.py --dest "$env:USERPROFILE\.gemini\config\plu
 过时文件，不留备份；其他插件不参与。可加 `--dry-run` 查看预检。
 
 重载窗口或新建会话，在 Agent 面板的 Customizations 中查看 eric-skills 及
-其技能；聊天调用具体技能，例如 `/workflow`、`/develop`、`/write-docs`，或
+其技能；聊天调用具体技能，例如 `/workflow`、`/develop`、`/writing`，或
 调用内部方法 `/cogfree compare ...`。
 插件名本身不是一个名叫 `/eric skills` 的技能，也不承诺 Claude 的冒号语法
 会在 Antigravity 中出现。若当前版本未显示斜杠建议，先在 Customizations
@@ -166,10 +166,16 @@ py -3 scripts/install.py --dest "$env:USERPROFILE\.gemini\config\skills" --repla
 
 `install.py --replace` 只覆盖当前源码中选中的同名技能，不会删除已从源码
 移除的旧独立目录。迁移到 `cogfree` 后，先更新安装并确认宿主发现预期的
-15 个公开入口、能读取 `cogfree` 方法资源，再逐个检查旧目录是否确实属于
+12 个 skills、能读取 `cogfree` 方法资源，再逐个检查旧目录是否确实属于
 该 Eric Skills 安装，之后才清理这些已确认的旧副本。目录名相似本身不是
 归属证据；不要删除其他 CogFree 安装、其他项目副本或任何未核实目录，也
 不要用通配符做整批清理。
+
+升级到 0.4.0 时，以下旧目录已合并或改名，确认归属后可清理：`decide`（并入
+`workflow`）、`implement`（并入 `develop` 的 bounded mode）、`coordinate-dev`
+（并入 `coordinate`）、`explain-concise` 与 `write-docs`（并入 `writing`）、
+`state-review`（成为 `code-review` 的 state lens）、`design-review`（由
+`software-design` 取代）。
 
 ## 私有仓库与安装确认
 

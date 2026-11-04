@@ -1,6 +1,6 @@
 # 在 ChatGPT 使用 Eric Skills
 
-0.3.4 包含 15 个公开 skills：`cogfree` 收纳 28 个认知方法，其余
+0.4.0 包含 12 个 skills：`cogfree` 收纳 28 个认知方法，其余
 14 个工程、研究、审查、协作、写作和解释入口保持独立。根目录 `plugin.json` 是
 通用插件入口，`.codex-plugin/plugin.json` 与 `.claude-plugin/plugin.json`
 保留宿主兼容性。没有新增 MCP 服务，也不因为打包而获得额外的数据或工具权限。
@@ -39,7 +39,7 @@ git archive --format=zip --prefix=eric-skills/ \
 ```
 
 这是打包命令，不会自行上传或安装。更新时应沿用同一个个人插件，并对照
-源码目标检查版本、15 个公开入口、`cogfree` 中的 28 个方法引用及资源；不要
+源码目标检查版本、12 个 skills、`cogfree` 中的 28 个方法引用及资源；不要
 把28个方法建成独立技能，也不要重新创建同名插件。更新后的账号状态和 GUI
 发现仍需单独核验。
 
@@ -67,7 +67,7 @@ Codex 中安装 eric-skills 只建立本地安装状态；还应检查实际发�
 `cogfree` 和另外14个独立 skill。保留 `cogfree` 的 SKILL.md、28个方法资源，
 以及其他入口各自的 SKILL.md 与引用资源；不要把28个方法扩成独立入口，
 也不要只提炼成一个总提示词。默认入口是 workflow；deep-research-planning、
-develop、decide、coordinate、coordinate-dev 及其他技能仍可单独选择。
+develop、coordinate 及其他技能仍可单独选择。
 保留原有职责、验收、用户授权和真实证据边界。
 保持 private，不发布公共目录，不新增 MCP 服务或连接权限。
 创建后列出实际注册的技能，与包内目录逐项对照，报告缺失或不支持的项。
@@ -86,7 +86,7 @@ develop、decide、coordinate、coordinate-dev 及其他技能仍可单独选择
 | 研究与计划 | 用实际检索/实验工具调查，按配置记录和评估。 | 没有独立 agent 时不能声称完成独立评估轮次。 |
 | code-review 与测试设计 | 检查上传或已连接的代码、diff、契约和测试。 | 未运行的测试、真实 DB 或设备验收。 |
 | develop | 有可写项目和执行工具时实现验证；否则完成当前可做的分析/产物并指出执行缺口。 | Ubuntu 文件被修改、命令已执行或代码已发布。 |
-| coordinate-dev | 进入指定角色，用真正共享的记录或授权工具交接。 | 自动启动本地 Codex/Claude/Gemini、收到 peer 确认。 |
+| coordinate | 进入指定角色，用真正共享的记录或授权工具交接。 | 自动启动本地 Codex/Claude/Gemini、收到 peer 确认。 |
 
 这种检查是执行前确认实际能力，不是把每个任务变成审批流程。已有授权和
 可用工具足够时继续工作；必需能力缺失则明确保留该验收缺口。

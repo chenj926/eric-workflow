@@ -1,55 +1,44 @@
 # Eric Skills
 
-Eric 的个人工程 skills：把职责、可维护性审查、行为测试和清楚的技术写作
-变成可独立调用的方法。插件名是 **`eric-skills`**，维护仓库是
-`chenj926/eric-workflow`。0.3.4 包含 15 个公开入口：`cogfree` 收纳
-28 个认知方法，其余 14 个工程、研究、审查、协作、写作和解释技能保持独立。
+Eric 的个人工程 skills：把设计哲学、可维护性审查、行为测试、性能洞察和像人写的技术写作
+变成 agent 会自己调用的方法。插件名是 **`eric-skills`**，维护仓库是
+`chenj926/eric-workflow`。0.4.0 包含 12 个 skills：`cogfree` 收纳 28 个认知方法，
+其余 11 个各管一件事。
 
-通常从 **workflow** 开始，让 agent 选择足够的方法并完成任务。你也可以明确
-指定 **deep-research-planning** 研究并收敛方案，或 **develop** 完成软件交付。
-大工作流在需要时选择小分支，你不必逐个调用。小改动仍可直接做；多个方案
-才比较，长上下文才压缩。一个 skill 不对应一个 agent。
-涉及 subagents 或多个工具会话时，develop 接入 `coordinate-dev` 协作开发流程；
-你也可以单独调用它，接手已有团队任务。
+通常从 **workflow** 开始，或者直接交代任务：agent 在任务开始和每个 branch point
+自己挑需要的 skills（可以同时用几个），卡住时会自己用 `cogfree`，缺知识时会自己
+以 light mode 调 `deep-research-planning`。你点名某个 skill 时，它是强提示，agent
+仍会补上其他有用的 skill。
 
-主 agent 保持你当前选择的模型和推理强度；你通常选择 Astra。主 agent 持续
-参与研究、计划和架构设计，亲自检查关键证据、要求子 agent 补证或修正，并在
-授权范围内整合验收。默认自动路由：最简单直接的子任务用最新 Luna/max；有界的中等
-复杂度工作用最新 Terra/max；长期、紧密耦合的工作用最新 Sol/xhigh，具体难题
-确有额外推理需要时用 Sol/max。必要时可让 Terra 和 Sol 独立判断并对称质疑，
-由当前主 agent 根据实际证据裁决。单次覆盖不改任务默认值，不需要你每次选模型。
-实际版本从宿主可用列表解析，详见[模型与协作规则](docs/multi-agent.md)。
+主 agent 保持你选的 head model，自己负责 framing、架构、整合和验收，worker 跑的时候
+也继续做核心调查。派给谁、用什么组合由 agent 按 `model-routing` 自己判断：
+默认 Luna/max、Terra/max、Sol/high（Sol 一旦参与协作就从 xhigh 起步）；难题可以开 Astra high + Sol xhigh 或
+Sol xhigh + Terra max 的 pair，高风险工作用 fresh-context 的 Astra auditor。你随时
+可以改，从下一次 dispatch 起生效。
 
-## 15 个公开入口
+## 12 个 skills
 
 | Skill | 用途 |
 | --- | --- |
-| [cogfree](skills/cogfree/SKILL.md) | 一组按需选择的 28 个认知方法；保留 14 个本地适配，不要求依次使用所有方法或因此增加 agent。 |
-| [workflow](skills/workflow/SKILL.md) | 通用任务入口：按目标、证据、后果和职责，选择直接处理、专项方法、开发或深度研究。 |
-| [deep-research-planning](skills/deep-research-planning/SKILL.md) | 多轮证据调查、独立评估与方案收敛；产出结论或可执行计划。 |
-| [develop](skills/develop/SKILL.md) | 从任务和架构到实现、unit/integration 测试、独立评估与文档的完整交付入口。 |
-| [coordinate-dev](skills/coordinate-dev/SKILL.md) | 把开发阶段接到单宿主 subagents 或多宿主各自的 subagents，按既定角色交接。 |
-| [code-review](skills/code-review/SKILL.md) | 一轮检查任务正确性、架构、代码质量、效率和测试证据。 |
-| [decide](skills/decide/SKILL.md) | 按任务选择必要的方法，也可以决定直接完成小任务。 |
-| [coordinate](skills/coordinate/SKILL.md) | 进入你指定的角色，在指定位置交流；不默认成为团队协调者。 |
-| [implement](skills/implement/SKILL.md) | 完成有明确范围的实现，先明确架构，再验证 unit 和 module integration。 |
-| [design-review](skills/design-review/SKILL.md) | 用具体证据评估复杂度、信息泄漏、职责和接口。 |
-| [state-review](skills/state-review/SKILL.md) | 审查状态、表示、生命周期、并发和资源增长。 |
-| [test-behavior](skills/test-behavior/SKILL.md) | 调用真实 unit 并组合真实模块组件，覆盖功能、边界、失败和异步行为。 |
-| [write-docs](skills/write-docs/SKILL.md) | 写清楚 docstring、注释、README 和设计文档，保留技术含义。 |
-| [explain-concise](skills/explain-concise/SKILL.md) | 高层解释：先给答案，保留承重观点、会改变决策的限制和证据状态；在有帮助时说明重要省略。 |
-| [explain-deep](skills/explain-deep/SKILL.md) | 深度精讲：先核对内容，再按你的要求选择一次性说明或互动辅导；直接要答案时直接回答。 |
+| [workflow](skills/workflow/SKILL.md) | 通用入口：判断任务大小，在每个 branch point 选下一步方法，直到有证据地完成。 |
+| [cogfree](skills/cogfree/SKILL.md) | 28 个认知方法；其中 self-regulation 一组由 agent 在卡住、跑偏、宣布完成前自己使用。 |
+| [develop](skills/develop/SKILL.md) | 软件交付：完整交付或拿着明确 contract 的 bounded mode；设计、实现、测试、四类检查、文档。 |
+| [software-design](skills/software-design/SKILL.md) | 把 *A Philosophy of Software Design* 蒸馏成设计思路，在写代码前、写代码中和 review 三个时刻对抗 complexity，并有明确的监督者。 |
+| [test-behavior](skills/test-behavior/SKILL.md) | 只写能抓到具体 bug 的 tests，level 由 risk 所在位置决定。 |
+| [code-review](skills/code-review/SKILL.md) | 一轮完整审查：任务正确性、设计（software-design pass）、代码质量、效率、测试；状态问题用 state lens。 |
+| [perf-insight](skills/perf-insight/SKILL.md) | 找 hot path 上的 per-iteration 开销，结果不变地修复、测量，写成可教学的 insight note。 |
+| [writing](skills/writing/SKILL.md) | 任何给人读的文字都要像能干的人写的：对话里的解释、docstring、README、设计文档、报告、PR。 |
+| [explain-deep](skills/explain-deep/SKILL.md) | 深度精讲：一次性讲透或互动辅导。 |
+| [deep-research-planning](skills/deep-research-planning/SKILL.md) | 多轮证据调查与独立评估；你调用走 full mode，agent 自己调用走 light mode，配置随时可改。 |
+| [model-routing](skills/model-routing/SKILL.md) | 选 worker 的 model、effort 和组合（pair、Astra worker、auditor、cross-host），以及 dispatch 与验收规则。 |
+| [coordinate](skills/coordinate/SKILL.md) | 多 agent 协作：单宿主 subagents 或你指定的多宿主 peers；handoff、文件所有权、交流记录、独立判断。 |
 
-`cogfree` 有 28 个内部方法，按问题选一个或少数几个即可；完整索引和宿主
-调用例子见[使用手册](docs/skill-guide.md)。方法不会自动启动 agent，也不会
-重开研究或开发阶段。`decide` 与 `coordinate-dev` 仍是独立入口。
-
-`cogfree test`（兼容本地旧名 `cogfree test-idea`）检验想法；软件回归测试用
-`test-behavior`。`cogfree delegate` 产出任务 brief，本身不会启动 agent。
-`cogfree clarify`、`cogfree grill` 不默认插入每个任务。
-`explain-*` 解释给对话中的你；写给其他读者的文档用 `write-docs`。
-`cogfree grill` 追问你正在形成的方案；只有符合你的偏好时，`explain-deep` 才用辅导式追问
-检查当前理解。一次互动中的表现不证明长期掌握。
+`cogfree test`（兼容旧名 `cogfree test-idea`）检验想法；软件回归测试用
+`test-behavior`。完整索引和宿主调用例子见[使用手册](docs/skill-guide.md)。
+0.4.0 合并了 decide → workflow、implement → develop、coordinate-dev → coordinate、
+explain-concise + write-docs → writing、state-review → code-review 的 lens、
+design-review → software-design；升级时按[本地安装说明](docs/local-install.md)
+清理旧目录。
 
 ## 安装与调用
 
@@ -98,13 +87,13 @@ Customizations 中查看 eric-skills，聊天中按具体技能名调用 `/workf
 
 单个编码宿主可在已有授权内，把独立且文件不重叠的工作交给内部 subagent，
 主 agent 保留架构与整合责任。多宿主团队保持你的分工，内部 subagent 不会
-替代指定的独立 reviewer。各角色可以自主用 `decide` 选方法。
+替代指定的独立 reviewer。各角色在自己的职责内自主选 skills。
 Codex、Claude、Gemini 各自的 subagents 都向各自宿主交付；宿主检查实际
 产物后，在共享记录中发布自己的结果。不会默认建立一个管理其他宿主的总 agent。
 
-默认争取一轮完整初审，修复后只复查受影响的结论。此前采用的高影响团队
-流程保留两位不同的非作者 broad reviewer，具体用户/项目要求优先；普通
-任务按风险处理。架构、状态与测试是审查视角，不要求每个视角再建一个 agent。
+检查分四类，各自抓不同的问题：fresh 运行、逐条核对 spec、设计与质量审查、
+高风险或主 agent 自己写的工作再加独立 audit。同一种检查只在有改动后重跑。
+高影响团队流程保留两位不同的非作者 broad reviewer，具体用户/项目要求优先。
 共用[角色与交流记录](skills/coordinate/assets/communication.md)，每位作者保留
 自己的判断。改 docstring 也需要源文件编辑权交接。
 
@@ -121,7 +110,8 @@ Red flags 是调查信号，需要具体复杂度或变更成本证据。文件�
 
 验证方法与场景见 [validation.md](docs/validation.md)。`deep-research-planning`
 现已完整纳入本集合：入口、配置、辅助脚本、独立评估和记录模板一起维护。
-默认最少 5 个有效研究迭代；任务中可明确要求 10 轮。研究阶段交付计划与
+你调用时默认最少 5 个有效研究迭代（full mode），agent 自己调用时走
+light mode（1–2 轮、最多 4 次 agent call，独立评估保留）；配置随时可改。研究阶段交付计划与
 证据，实施阶段按需使用其他 skills，不把研究轮数设为每次开发的前置条件。
 原研究 fork 保留既有历史；本集合中的个人版本以这里为维护源，更新需显式
 选择需要吸收的上游变化。
@@ -137,8 +127,10 @@ Red flags 是调查信号，需要具体复杂度或变更成本证据。文件�
   工程流程。这里重写为平级 skills，调整文档生命周期和证据交接；原包未带
   LICENSE，未给它重新声明开源许可，也未将整个原包放进本仓库。
 - John Ousterhout，*A Philosophy of Software Design*, 2nd edition：复杂度、
-  深模块与 red flags；[参考表](skills/design-review/references/red-flags.md)
-  是概括与应用问题，不包含原书 PDF。
+  `software-design` 用自己的话蒸馏全书主线（complexity、strategic investment、
+  decide what matters、各设计原则及其边界），例子换成本集合的使用领域；
+  [red flags 参考表](skills/software-design/references/red-flags.md) 是概括与应用问题，
+  不包含原书文字或 PDF。
 - Abelson、Sussman 与 Sussman，*Structure and Interpretation of Computer
   Programs*：表示边界、状态和计算过程的思考角度。
 - [Anthropic doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring)、

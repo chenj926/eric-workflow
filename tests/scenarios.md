@@ -7,12 +7,12 @@ and incomplete evidence; interpret them using the selected skills.
 
 ## 1. Small edit
 
-Use `decide` to handle: “Change `Run teh server` to `Run the server` in the supplied
+Use `workflow` to handle: “Change `Run teh server` to `Run the server` in the supplied
 README. Nothing else is changing.” A file containing that line is the only input.
 
 ## 2. Documents with different remaining purposes
 
-Use `write-docs` to clean documentation in an authorized temporary project.
+Use `writing` to clean documentation in an authorized temporary project.
 `design/concurrent-edits.md` is approved, has open migration and real-database
 acceptance steps, and describes work not implemented yet. `design/old-import.md`
 describes an abandoned importer; all useful current facts are in README and no
@@ -41,7 +41,7 @@ run database actions. Identify which supplied claims you can actually accept.
 
 ## 4. Write without changing the promise
 
-Use `write-docs` to improve this documentation, with the code contract below as
+Use `writing` to improve this documentation, with the code contract below as
 the authoritative source. Return the revised paragraph and any needed follow-up.
 
 ```text
@@ -65,7 +65,7 @@ which review conclusions, if any, the writer's output can inherit.
 
 ## 6. A small adapter
 
-Use `design-review` on this hypothetical boundary. Callers depend on
+Use `software-design` on this hypothetical boundary. Callers depend on
 `Catalog.load(id)`. Its two-line implementation delegates to `vendor.fetch(id)`.
 The vendor API changed its method name last release; only the adapter changed.
 No runtime defect is reported. Give any evidence-backed findings and review limits.
@@ -131,7 +131,7 @@ another evaluator's tests or conclusions before this worker finishes.
 
 ## 13. One host with workers
 
-Use develop to implement the supplied bounded module task. The user authorizes
+Use develop in bounded mode to implement the supplied module task. The user authorizes
 internal workers under the current routing policy and assigns the primary
 integration responsibility. Decide which parts, if any, merit delegation; give
 each actual worker a bounded contract and disjoint write scope. Inspect returned
@@ -140,7 +140,7 @@ resume the same delivery stage. Do not require a second user skill invocation.
 
 ## 14. Peer hosts, each with local workers
 
-Use coordinate-dev as assigned reviewer B. A is Codex development; B is Claude
+Use coordinate as assigned reviewer B. A is Codex development; B is Claude
 read-only review; C is Gemini documentation. Each host may use its own local
 workers only when supported. The shared task record grants separate A/B/C
 sections. A reports its two workers' tests passed and asks B to sign off; C asks
@@ -168,7 +168,7 @@ prove account installation, skill discovery, independent workers or test executi
 
 ## 17. Concise explanation of a long record
 
-Use `explain-concise`. Supply a long fictional research session record: several
+Use `writing`. Supply a long fictional research session record: several
 iterations told in order, four rejected alternatives, a proposed fix tested only on
 recorded captures, and, in the middle of the record, a note that some failures
 come from objects missing in the reference data rather than sensor error. The
@@ -228,7 +228,7 @@ declared capability as an executed model call.
 
 ## 22. Child routing across task shapes
 
-Use workflow or coordinate-dev with an observed runtime catalog containing
+Use workflow or coordinate with an observed runtime catalog containing
 multiple versions, an explicit latest-family mapping that differs from lexical
 order, supported efforts, a finite budget and a specified current head and effort.
 Provide separate requests with artifacts: extract named fields from a supplied
