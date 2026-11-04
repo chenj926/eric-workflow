@@ -53,7 +53,11 @@ claude plugin marketplace add https://github.com/chenj926/eric-workflow.git
 claude plugin install eric-skills@eric-workflow --scope user
 ```
 
-安装后刷新宿主或开启新会话。Codex 中选择 `$eric-skills:deep-research-planning`、
+安装后刷新宿主或开启新会话。插件自带一个 SessionStart hook：在新会话、`/clear` 和
+compact 之后注入一段很短的 routing 说明（[hooks/session-primer.md](hooks/session-primer.md)），
+让 agent 不依赖你的 AGENTS.md 也会在每个 branch point 自己挑 skills。Codex 首次运行
+前需要在 CLI 用 `/hooks`（桌面版在 Settings > Hooks）审核并信任这个 hook；插件更新改动
+hook 脚本后需要重新审核。Codex 中选择 `$eric-skills:deep-research-planning`、
 `$eric-skills:develop`；Claude Code 中用 `/eric-skills:code-review`。
 调用 CogFree 方法时，Codex 使用 `$eric-skills:cogfree compare ...`，Claude
 Code 使用 `/eric-skills:cogfree compare ...`，Antigravity 使用
