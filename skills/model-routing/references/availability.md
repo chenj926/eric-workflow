@@ -7,7 +7,7 @@ resolved pair and its source in the brief.
 
 | Missing | Do |
 | --- | --- |
-| Terra | Sol `xhigh` can take the bounded work within the budget. |
+| Terra | A solo Sol at `high` can take the bounded work within the budget. |
 | Sol, for coupled work | The primary keeps the coupled thread and delegates bounded slices to Terra. Never route the whole unresolved problem to Terra silently. |
 | Astra as a worker or auditor | Use the strongest available family with a fresh context, plus a cross-host reviewer or objective checks; record that the audit was below head tier. |
 | The requested effort | Use the highest supported level and say so. Never lower an effort the user pinned without saying so. |
