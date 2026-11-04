@@ -175,6 +175,14 @@ class ConfigValidationTests(unittest.TestCase):
         self.assertEqual(template["agents"]["profiles"]["evaluate"]["reasoning_effort"], "auto")
         workflow_config.validate_config(workflow_config.DEFAULT_CONFIG)
 
+    def test_light_preset_validates_and_keeps_independent_evaluation(self):
+        light_path = Path(workflow_config.DEFAULT_CONFIG_PATH).with_name("workflow.light.json")
+        light = workflow_config.load_json(light_path)
+        workflow_config.validate_config(light)
+        self.assertEqual(light["workflow"]["min_iterations"], 1)
+        self.assertIn("evaluate", light["agents"]["required_roles_per_iteration"])
+        self.assertTrue(light["agents"]["independence"]["evaluate_fresh_context"])
+
     def test_rejects_unknown_keys_and_boolean_in_integer_fields(self):
         config = ready_config()
         config["workflow"]["max_iteratons"] = 8

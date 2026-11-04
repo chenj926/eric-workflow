@@ -14,15 +14,19 @@ record provenance and notices in README and the relevant licenses.
   decision a capable model would otherwise get wrong. Generic engineering advice,
   repeated disclaimers and restated authority rules cost context and dilute the rules
   that matter.
-- **Say what to do and why.** Prefer a positive instruction with its reason over a
-  "do not" list; a reason lets the model handle cases the text doesn't name. Avoid
-  emphasis words (CRITICAL, MUST, ALWAYS); current models over-apply them.
+- **Give the reason.** A rule with its reason lets the model handle cases the text
+  doesn't name.
+- **Match the form to the failure.** A discipline failure (the agent knows the rule
+  and skips it under pressure) gets a firm rule plus the red flags that precede the
+  slip. A shape failure (wrong structure of output) gets a positive recipe of what
+  the output is. An omission gets a required slot in a template. A conditional rule is
+  keyed to an observable condition. Avoid "do X unless Y" nuance clauses; write the
+  exception as its own condition.
 - **Match freedom to fragility.** Exact commands where a step is fragile; principles
   and examples where several approaches are valid.
-- **One home per rule.** Model routing lives in the global AGENTS.md and, for hosts
-  without it, `coordinate-dev/references/model-routing.md`. Other skills point there
-  in one line. Shared rules (no fake success, evidence before done, scope) live in the
-  global file and are not restated per skill.
+- **One home per rule.** Shared material lives inside the skill that owns it; other
+  skills reach it by calling the Skill tool with that skill's name, never by a file
+  path outside their own folder. Model routing lives in `model-routing`.
 - Entry `SKILL.md` stays short (aim < 120 lines); conditional detail goes in
   references one level deep. No required dependencies between peer skills.
 
@@ -47,3 +51,13 @@ record provenance and notices in README and the relevant licenses.
 
 Review contributed diffs before accepting them. Routine maintenance does not edit
 installed copies, unrelated projects, account configuration or the upstream fork.
+
+## Lessons
+
+Record a verified big success or edge failure here: date · success or failure · what
+happened · the rule or path it implies · evidence. When a lesson recurs, move it into a
+test, a check in `scripts/check_package.py`, or a rule above, and delete the entry.
+
+- 2026-11-03 · failure · Deduplicated model routing by pointing every skill at the
+  user's global AGENTS.md, which other installs don't have. Shared material now lives
+  in `model-routing` and is reached through the Skill tool. Evidence: `lean-redesign`.

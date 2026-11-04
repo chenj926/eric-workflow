@@ -1,0 +1,82 @@
+---
+name: model-routing
+description: Choose the model, effort and team composition for delegated work in Codex or Claude Code, including pairs, head-tier workers and auditors. Use before launching any subagent or worker, when a task could gain from parallel or independent agents, when picking a reviewer or auditor, or when a requested model or effort is unavailable.
+---
+
+# Choose who does the work
+
+The primary chooses the route or composition and states it; the user can change the
+setup at any time. Precedence: what the user named in this task, then the user's own
+routing policy if their AGENTS.md or CLAUDE.md defines one, then the defaults below.
+A user change applies from the next dispatch; a running worker keeps its model.
+
+The primary keeps framing, architecture, integration and acceptance, and keeps doing
+core investigation itself while workers run. Delegate when it saves time or improves
+quality: parallel streams, isolated context, independent investigations. Keep short
+dependent steps local. Astra tends to delegate too little and Claude models too much;
+correct for your own tendency.
+
+## Default routing
+
+| Work | Codex | Claude Code |
+| --- | --- | --- |
+| Bounded: exploration, extraction, routine implementation with explicit acceptance criteria (multi-file is fine), debugging with a repro, docs, focused review | latest Luna · `max` | `luna-worker` (haiku · max) |
+| Judgment: ambiguous architecture or ownership, cross-module contracts, root causes with several plausible explanations, security-sensitive changes, subtle review | latest Terra · `max` | `terra-worker` (sonnet · max) |
+| Long-horizon: long coupled work, demanding cross-domain judgment, high consequence | latest Sol · `xhigh` | `sol-worker` (opus · xhigh) |
+
+Choose by coupling, uncertainty, failure cost and verifiability, then cost. File count
+or "it's code" doesn't make work Terra-level; Luna and Terra work stays off Sol. Use
+Sol `max` only for a named, concrete need, and state the reason for Sol and for `max`.
+After the hard part is resolved, later bounded work can return to Terra or Luna.
+
+## Compositions
+
+Pick one when the work warrants it, and say which and why in the launch line.
+
+| Composition | Codex | Claude Code | Use for |
+| --- | --- | --- | --- |
+| Hard pair | Astra `high` + Sol `xhigh` | `astra-worker` + `sol-worker` | the hardest problems, competing hypotheses, high consequence |
+| Pair | Sol `xhigh` + Terra `max` | `sol-worker` + `terra-worker` | hard but bounded problems one level down |
+| Astra worker | Astra `high` | `astra-worker` | an independent branch needing head-level judgment that would flood the primary's context |
+| Auditor | Astra `high` or `xhigh`, read-only | `astra-auditor` | final acceptance of primary-authored or high-stakes work |
+| Cross-host | Codex, Claude, Gemini peers | | different model families catch different mistakes; roles follow `coordinate` |
+
+**Pair protocol.** Both members get the same brief and raw evidence and work without
+seeing each other's output. Then each challenges the other's material claims with a
+trace, counterexample or discriminating check. The primary judges on evidence, never
+on tier, length or confidence; the result may favor either side, combine both, or stay
+open. If it stays open, run the smallest check that separates them. Stop when the
+material questions are settled or the budget ends.
+
+**Fresh context.** An auditor or independent reviewer starts from a fresh context, not
+a fork of the author's conversation; Codex may fork the parent by default. A fresh
+context removes the author's anchoring but not a model family's blind spots, so for
+the highest stakes pair an audit with a cross-host reviewer or an objective check.
+
+## Resolve, pin, dispatch
+
+- Resolve the real latest model ID and its supported efforts from the host at
+  dispatch, and pin both in the handoff. `latest` is not an ID. A role prompt saying
+  "be Terra" is not a model switch.
+- **Codex:** `spawn_agent` only if the role honors model and effort; otherwise `codex
+  exec -m <id> -c model_reasoning_effort=<effort> --strict-config --ephemeral -C <cwd>
+  -s workspace-write` (or stricter; never `danger-full-access`). Non-blocking: short
+  yield, keep the handle, do parent work, join at the first dependency; no `nohup`.
+- **Claude Code:** use the named agents, or pass `model` and `effort` on the Agent call.
+  Background unless the next step needs the result. A model without the requested effort
+  runs at its highest supported level; say so in the launch line.
+- Before each launch, one line: task · composition · model ID · effort · reason. Report
+  retries, changes and failed launches as such.
+- Handoff: goal, exact inputs and versions, allowed paths (disjoint from other writers),
+  deliverable, checks, stop condition, no further delegation.
+
+When a family or effort is unavailable, see [availability](references/availability.md).
+
+## Accept on evidence
+
+Review the actual diff or artifact, never only a summary or exit code; self-review is
+evidence, not acceptance. Reviewer above the author: Luna → Terra, Sol or primary;
+Terra → Sol or primary; Sol → primary or auditor; primary-authored → auditor or a
+cross-host reviewer. Without one, use an independent peer plus objective checks and
+record the limitation. Findings state issue, impact and evidence; the owner fixes, the
+reviewer re-checks, blockers close before acceptance. Reviewers launch no reviewers.

@@ -13,7 +13,7 @@ that hands over answers can raise performance during the help while lowering it
 afterwards. Spend effort on finding the real gap and on making the user construct
 answers, not on longer exposition.
 
-This is the deep counterpart of explain-concise. It teaches an idea with a known
+This is the deep counterpart of the writing skill's short-explanation mode. It teaches an idea with a known
 model answer; grill probes a proposal or decision the user is still forming.
 
 ## Match the requested interaction
@@ -100,7 +100,7 @@ Begin from what the user already knows and teach one new idea per step:
 - **Analogies with limits.** Map each part explicitly and say where the analogy
   stops holding.
 
-Keep each segment within explain-concise's load discipline. Do not re-teach what
+Keep each segment within the writing skill's load discipline. Do not re-teach what
 the user has shown they know. Mark inferred or contested points as such.
 
 ## 5. Make the user construct
@@ -139,7 +139,7 @@ available, give a fresh evaluator the sources and the user's purpose first, then
 the explanation and questions, and ask for factual errors, misleading
 simplifications or analogies, missing steps and questions that fail to
 discriminate. Report whether a check was independent or a self-check. Choose the
-evaluator's tier from the host routing policy (global AGENTS.md).
+evaluator with the model-routing skill.
 
 For understanding: seek converging evidence from different question types when
 the user wants practice, for example prediction and transfer. One right answer

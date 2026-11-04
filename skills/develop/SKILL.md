@@ -1,140 +1,96 @@
 ---
 name: develop
-description: Carry a software task from requirements and architecture through implementation, unit and module integration tests, independent evaluation and documentation. Use as the single entry for complete feature, fix or refactor delivery, selecting smaller methods only when needed.
+description: Carry a software change from requirements or a given contract through design, implementation, tests, independent checks and docs. Use for a feature, fix or refactor delivered end to end, or for a bounded implementation handed over with an explicit contract (from the primary, a plan, or a research handoff).
 ---
 
-# Develop a complete software change
+# Deliver a software change
 
-One invocation carries the authorized task to a reviewable result. The user
-does not need to invoke implement, test-behavior, code-review and write-docs
-separately. This workflow selects their methods when useful and can perform
-bounded reasoning directly when a peer skill is unavailable. All peers remain
-independently callable; no new runtime scheduler or hard dependency is required.
+One invocation carries the change to a reviewable result. It selects the focused
+skills it needs (software-design, test-behavior, code-review, writing, perf-insight)
+by calling the Skill tool at the point they apply.
 
-## Establish scope and responsibility
+## Pick the entry
 
-Recover the goal, existing code/feature/new-module context, user constraints,
-current edits and your assigned role. A full-delivery assignment can own the
-overall task. In a user-defined peer team, execute only your assigned part and
-communicate at the chosen place; loading this workflow does not grant authority
-over the other sessions. Use coordinate's role-participation protocol when useful.
+- **Full delivery**: starts from a goal or requirements. Recover the context (existing
+  code, a feature in an existing system, or a new module), the constraints, current
+  edits and your role.
+- **Bounded mode**: starts from an explicit contract (behavior, interfaces, allowed
+  paths, acceptance cases). Skip ahead to implementation; return a ruling or question
+  only if the contract contradicts the code you find.
 
-For a full-delivery assignment, the primary actively owns technical progress from
-requirements through acceptance. Read the core implementation and contracts,
-identify consequential assumptions, and compare alternatives for consequential
-design choices. Resolve module ownership, interfaces and invariants before
-parallel work depends on them.
-Keep the plan current as evidence changes. Delegate bounded implementation or
-investigation, while retaining critical design, cross-module reasoning and
-integration. Inspect actual diffs and test evidence; require specific repairs or
-counterevidence where a contract is unmet. Judge the integrated result against
-the original acceptance criteria within assigned authority. A green summary or
-two agreeing children is insufficient, and primary-authored work retains required
-non-author review. In a peer team, apply this responsibility only within your role.
+In a user-defined peer team, do only your assigned part and report where the team
+reports (see `coordinate`).
 
-When the task involves authorized subagents or several assigned peer hosts, use
-coordinate-dev to connect this delivery flow to their work. It is the collaboration
-branch inside develop, not a second workflow to restart. One user invocation is
-enough. Each peer may delegate within its own role and actual host capabilities;
-its children return to that peer for inspection and integration. Keep the user's
-peer assignments, review ownership and communication location intact. If that
-skill is unavailable, use the mode guidance below without inventing runtime tools.
+As primary, stay technically engaged: read the core code and contracts yourself,
+resolve module ownership, interfaces and invariants before parallel work depends on
+them, and inspect actual diffs and test output from workers. Call the Skill tool
+with "model-routing" to choose workers and compositions.
 
-Keep the user's head model. Choose each worker's tier, model and effort from the
-host routing policy (global AGENTS.md); the primary works hard problems directly.
-
-For substantial work, keep a compact task contract: expected behavior, architecture
-boundaries and reasons, important assumptions, required unit/integration evidence,
-remaining external checks, ownership and acceptance. Reuse a current research
-handoff. Small clear fixes need a correspondingly small plan.
-
-## Follow the delivery tree
-
-Read [decision trees and role modes](references/decision-trees.md) for the detailed
-branches. This is a dependency flow, not a mandatory skill-call sequence:
+## Flow
 
 ```mermaid
 flowchart TD
-    A[Task, role and current evidence] --> B{Requirements and architecture adequate?}
-    B -->|No, bounded gap| C[Inspect / assumptions / verify / compare]
-    B -->|No, substantial open investigation| D[deep-research-planning phase]
+    A[Goal or contract, role, evidence] --> B{Requirements and design adequate?}
+    B -->|bounded gap| C[cogfree: assumptions / verify / compare]
+    B -->|coupled unknowns| D[deep-research-planning]
     C --> B
-    D --> E[Accepted design and implementation handoff]
-    E --> B
-    B -->|Yes| F[Implement coherent units and unit tests]
-    F --> G[Compose real module components and integration tests]
-    G --> H{Cross-module or real-system evidence required?}
-    H -->|Yes| I[Run the relevant boundary checks]
-    H -->|No| J[Independent evaluation of the current artifact]
-    I --> J
-    J --> K{Material issues or missing required evidence?}
-    K -->|Yes| L[Resolve the specific gap; recheck affected conclusions]
-    L --> J
-    K -->|No| M[Finish docs and concise delivery; recheck changed promises]
+    D --> B
+    B -->|new module, interface or cross-module change| S[software-design: before-code moment]
+    S --> F
+    B -->|yes| F[Implement coherent units with tests]
+    F --> G[Compose real components; integration tests where risk lives]
+    G --> K[Checks: run it, spec compliance, design and quality, audit if high-stakes]
+    K -->|findings| L[Fix the specific gap; recheck what it affected]
+    L --> K
+    K -->|clean| M[Docs and delivery report]
 ```
 
-When a gap has no useful authorized resolution or a finite budget is exhausted,
-report the partial result and specific blocker; do not loop, fabricate progress
-or silently extend the budget. A named required unavailable reviewer/check remains
-incomplete. For small low-impact work, use direct acceptance when the user's
-policy permits it; a diagram does not impose an extra reviewer on a typo fix.
+For substantial work, keep a compact contract in the task record: expected behavior,
+design boundaries and why, important assumptions, acceptance cases, owners. A small
+clear fix needs a correspondingly small plan.
 
-## Architecture is part of the result
+If a finding refutes the chosen design's core premise, name the premise, the evidence
+and the viable alternatives, and investigate that decision; keep unrelated accepted
+work. A failing unit test calls for focused diagnosis, not a new research program.
 
-Before implementing a new module, interface or data model, or a change across
-several modules, call the Skill tool with "software-design" and apply its
-before-code moment: what matters, interface comment and names first, two
-materially different shapes compared. Its while-coding questions apply at each
-decision, and its design pass is part of every non-trivial review. Naming, useful
-types, efficiency and clear failures matter alongside tests.
+## Write code the next reader can change
 
-Use the smallest coherent design that meets current requirements. Do not add
-speculative abstractions, layers, repeated defensive checks, retries or SHA-256
-manifests as a default workflow. Preserve mechanisms justified by actual contracts.
-A strong first candidate reduces human review effort; it cannot guarantee no
-defects or eliminate independent feedback.
+- Intention-revealing domain names; types that state contracts; parsing, policy,
+  storage and presentation kept apart. Comments give reasons, units and invariants.
+- Validate at the boundary that owns the data; trust internal contracts already
+  established there. Real boundary failures raise actionable errors and keep the
+  specified rollback or cleanup.
+- Add a wrapper, knob, retry, registry or abstraction only for a demonstrated need.
+  Checksums and manifests only for a real integrity requirement; existing required
+  checks stay.
+- Consider algorithmic cost, repeated queries, copying and resource growth at the
+  expected sizes; on a hot path call the Skill tool with "perf-insight".
+- You share the checkout: preserve others' edits and arrange file transfers before
+  touching a file someone else owns, docstrings included.
 
-## Select methods autonomously at branch points
+## Tests and checks
 
-Use decide or equivalent reasoning when the next action changes: uncertainty,
-new evidence, a test failure, a handoff or a review finding. Use assumptions for
-consequential premises, verify for claims, compare for real alternatives and
-prioritize for competing gaps. These cognitive methods are grouped under optional
-`cogfree` in this collection; if it is absent, reason directly. Use only the
-method that matters to this branch. Do not ask the user to choose each skill, run
-every method, or load a skill before every tool call.
+Call the Skill tool with "test-behavior" to choose tests. Then run the four kinds of
+check, each catching different failures: run it fresh; check spec compliance against
+the request line by line; the design and quality pass (`code-review` with
+`software-design`); and an independent audit for high-stakes or primary-authored work.
+Repeat a check after a change, not as a ritual.
 
-Functional work normally establishes relevant unit behavior, then real module
-composition with only external dependencies substituted. Add multi-module/system
-checks for the affected claims and project requirements. Prose-only work and a
-pure unit with no composition seam need no artificial integration fixture. A
-fake-backed pass does not close a real-provider or device requirement.
+| Stage | Implementer | Independent evaluator |
+| --- | --- | --- |
+| Before substantial code | Requirement, module responsibilities, alternatives considered, acceptance cases | If assigned early, probe costly design uncertainty from the requirements |
+| Candidate ready | Actual diff and new files, test evidence, negative results, limitations | One broad pass: task fit, design, code quality, tests, state and failure behavior |
+| Findings | A fix, or counterevidence | Owns findings and their closing checks; accepts any fix meeting the same contract |
+| Recheck | Re-run what the fix affects | Re-inspect corrected parts and conclusions the fix invalidated |
 
-Before claiming coverage, compare the actual tests with the requested behavior,
-edge, failure and boundary cases. For collection updates, include meaningful
-null/empty, one/two, large-batch, partial/full and invalid/failing cases according
-to the contract, or state why a case does not apply or remains untested. A few
-small examples do not establish large-input behavior. Use test-behavior's focused
-case guidance when available; do not let a green aggregate hide omitted cases.
+The adopted high-impact team workflow keeps two distinct non-author broad reviewers
+for the first round unless the user or project overrides it. A missing required
+reviewer is reported as an open gate.
 
-Use implement for a bounded artifact and code-review for broad independent
-evaluation. Software-design supplies the design pass and state-review deepens
-state concerns; they do not each need a worker. Target one complete initial review and affected rechecks. Evaluator
-is a role, not another mandatory skill or a self-approval step. In peer teams,
-keep the user's designated evaluator and let it write its own findings.
-The adopted high-impact team workflow retains two distinct non-author broad
-reviewers for that initial round unless explicit user/project requirements
-override it; missing required roles remain a reported setup gap.
+## Finish
 
-## Hand off and finish
-
-During a deep research phase, its own configuration and primary own research
-iterations and shared-call accounting. Resume this delivery flow from its accepted
-design and open evidence; do not run competing schedulers or count test passes as
-research iterations. Plain delivery has no minimum research-round quota.
-
-Respect file ownership, preserve independent judgments, and identify the reviewed
-artifact with a commit/diff or simple stable label. After repairs and writing,
-recheck only invalidated conclusions. Report delivered behavior, the architecture
-choice and reason, unit/integration results, independent review outcome and
-remaining limits. Let the assigned acceptance owner record the final decision.
+Identify the reviewed artifact by commit or diff. Report delivered behavior, the
+design choice and its reason, test and check results, rulings, review outcome and
+remaining limits. When budget runs out or a gap has no useful resolution, report the
+partial result and the specific blocker with a resume point. The assigned acceptance
+owner records the final decision.
