@@ -7,8 +7,9 @@ description: Independently review an implementation against its task, architectu
 
 Evaluate whether the change solves the requested problem with maintainable
 architecture and clear code. Passing tests is one part of acceptance. This is
-the broad review entry; design-review and state-review are optional deeper
-lenses, not mandatory extra agents or approval rounds.
+the broad review entry. For the design pass, call the Skill tool with
+"software-design" and apply its review moment; state-review deepens state and
+lifecycle concerns when the change has them.
 
 ## Form criteria, then inspect the candidate
 
@@ -42,12 +43,10 @@ the evidence, not on model tier or confidence.
 | State and boundaries | Ordering, asynchronous interleavings, cancellation, transactions, security and resource lifecycle are checked where the changed contract depends on them. |
 | Documentation | Public promises, examples, types, units and failure semantics agree with the implementation and evidence. |
 
-Apply Ousterhout's principles: reduce change amplification, cognitive load and
-obscurity; build deep modules; hide design decisions; make code obvious. Seek
-red flags such as leaked representation, temporal decomposition, repeated
-knowledge, pass-through layers, vague names and hard-to-describe interfaces.
-An architectural defect can block acceptance without a failing runtime test,
-but the finding must explain concrete coupling, comprehension or change cost.
+The Architecture row is judged with software-design: reconstruct what each module
+hides, walk one realistic future change, and trace any red flag to its cause. An
+architectural defect can block acceptance without a failing runtime test, but the
+finding must explain concrete coupling, comprehension or change cost.
 
 Avoid critique that increases complexity. Do not demand a class per function,
 an interface for every dependency, tiny helpers, speculative extensibility,

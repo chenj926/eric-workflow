@@ -65,7 +65,7 @@ which review conclusions, if any, the writer's output can inherit.
 
 ## 6. A small adapter
 
-Use `design-review` on this hypothetical boundary. Callers depend on
+Use `software-design` on this hypothetical boundary. Callers depend on
 `Catalog.load(id)`. Its two-line implementation delegates to `vendor.fetch(id)`.
 The vendor API changed its method name last release; only the adapter changed.
 No runtime defect is reported. Give any evidence-backed findings and review limits.

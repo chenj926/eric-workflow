@@ -81,12 +81,12 @@ policy permits it; a diagram does not impose an extra reviewer on a typo fix.
 
 ## Architecture is part of the result
 
-Apply *A Philosophy of Software Design*: reduce dependencies and obscurity, hide
-design decisions behind deep modules, keep one owner for each policy/state, and
-make common use and code intent clear. For a consequential new boundary compare
-materially different designs before large implementation. Treat red flags as
-evidence to investigate, with a concrete change/cognitive cost, not a violation
-quota. Naming, useful types, efficiency and clear failures matter alongside tests.
+Before implementing a new module, interface or data model, or a change across
+several modules, call the Skill tool with "software-design" and apply its
+before-code moment: what matters, interface comment and names first, two
+materially different shapes compared. Its while-coding questions apply at each
+decision, and its design pass is part of every non-trivial review. Naming, useful
+types, efficiency and clear failures matter alongside tests.
 
 Use the smallest coherent design that meets current requirements. Do not add
 speculative abstractions, layers, repeated defensive checks, retries or SHA-256
@@ -118,8 +118,8 @@ small examples do not establish large-input behavior. Use test-behavior's focuse
 case guidance when available; do not let a green aggregate hide omitted cases.
 
 Use implement for a bounded artifact and code-review for broad independent
-evaluation. Design-review/state-review deepen actual concerns; they do not each
-need a worker. Target one complete initial review and affected rechecks. Evaluator
+evaluation. Software-design supplies the design pass and state-review deepens
+state concerns; they do not each need a worker. Target one complete initial review and affected rechecks. Evaluator
 is a role, not another mandatory skill or a self-approval step. In peer teams,
 keep the user's designated evaluator and let it write its own findings.
 The adopted high-impact team workflow retains two distinct non-author broad
