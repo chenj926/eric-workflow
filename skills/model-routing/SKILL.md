@@ -25,9 +25,9 @@ correct for your own tendency.
 
 | Work | Codex | Claude Code |
 | --- | --- | --- |
-| Bounded: exploration, extraction, routine implementation with explicit acceptance criteria (multi-file is fine), debugging with a repro, docs, focused review | latest Luna · `max` | `luna-worker` (haiku · max) |
-| Judgment: ambiguous architecture or ownership, cross-module contracts, root causes with several plausible explanations, security-sensitive changes, subtle review | latest Terra · `max` | `terra-worker` (sonnet · max) |
-| Long-horizon: long coupled work, demanding cross-domain judgment, high consequence | latest Sol · `high` | `sol-worker` (opus · high) |
+| Bounded: exploration, extraction, routine implementation with explicit acceptance criteria (multi-file is fine), debugging with a repro, docs, focused review | `gpt-6-luna` · `max` | `luna-worker` (haiku · max) |
+| Judgment: ambiguous architecture or ownership, cross-module contracts, root causes with several plausible explanations, security-sensitive changes, subtle review | `gpt-6.1-terra` · `max` | `terra-worker` (sonnet · max) |
+| Long-horizon: long coupled work, demanding cross-domain judgment, high consequence | `gpt-6.1-sol` · `high` | `sol-worker` (opus · high) |
 
 Choose by coupling, uncertainty, failure cost and verifiability, then cost. File count
 or "it's code" doesn't make work Terra-level; Luna and Terra work stays off Sol.
@@ -39,6 +39,16 @@ use `max` only for a named, concrete need. State the reason for Sol and for any 
 above its starting point. In Claude Code, `sol-worker` defaults to `high`; pass
 `effort: xhigh` on the Agent call when it joins a pair.
 After the hard part is resolved, later bounded work can return to Terra or Luna.
+
+**Model IDs (checked 2026-11-04 against OpenAI's models page; update this line when a
+new release ships):** Astra `gpt-6-astra`,
+Sol `gpt-6.1-sol`, Terra `gpt-6.1-terra`, Luna `gpt-6-luna`. Use exactly these IDs.
+Never fill in a model ID from memory: your training data predates these releases, so a
+remembered "latest" is an old model. If the host's own model list shows a newer member
+of a family, use it and say so in the launch line. After launch, read the model the
+host reports for the worker; if it differs from the one requested, stop it and relaunch.
+You are about to break this rule when you type a version number not on this list, or
+launch without a model parameter and accept the host default.
 
 ## Compositions
 
@@ -66,9 +76,8 @@ the highest stakes pair an audit with a cross-host reviewer or an objective chec
 
 ## Resolve, pin, dispatch
 
-- Resolve the real latest model ID and its supported efforts from the host at
-  dispatch, and pin both in the handoff. `latest` is not an ID. A role prompt saying
-  "be Terra" is not a model switch.
+- Pin the model ID and effort in the handoff. A role prompt saying "be Terra" is not
+  a model switch.
 - **Codex:** `spawn_agent` only if the role honors model and effort; otherwise `codex
   exec -m <id> -c model_reasoning_effort=<effort> --strict-config --ephemeral -C <cwd>
   -s workspace-write` (or stricter; never `danger-full-access`). Non-blocking: short
