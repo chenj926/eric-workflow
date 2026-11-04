@@ -1,5 +1,9 @@
 # Red flags as questions
 
+Use these to notice symptoms. A flag becomes a finding only after you trace it to
+its cause (dependency or obscurity) and the principle in
+[principles.md](principles.md), and show a concrete cost.
+
 Source: John Ousterhout, *A Philosophy of Software Design*, second edition,
 book-end “Summary of Red Flags” and the sections below. These are original
 paraphrases and operational questions, not copied definitions. The author's

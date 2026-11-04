@@ -32,12 +32,12 @@ workflow skill”；插件名称本身不是 `/eric skills` 命令。
 | `decide` | 根据任务选择必要的技能和下一步；小任务可直接完成。 | `$eric-skills:decide 这个导出异常问题需要调查、测试设计，还是可以直接修复？` |
 | `coordinate` | 进入你指定的当前角色，读取共享任务并在指定位置记录自己的工作、发现与交接。 | `$eric-skills:coordinate 你是Claude会话B，负责独立只读审查；在.agents/task.md的B段写发现，由我验收。` |
 | `implement` | 方案明确后完成有范围的功能、修复或重构，并验证相关行为。 | `$eric-skills:implement 按已批准的方案实现 region 保存，更新调用方及对应测试。` |
-| `design-review` | 从信息隐藏、模块深度、职责和变更成本审查设计；red flags 需要证据。 | `$eric-skills:design-review 只读检查 database.py 的职责边界，给具体影响和关闭条件。` |
+| `software-design` | 从信息隐藏、模块深度、职责和变更成本审查设计；red flags 需要证据。 | `$eric-skills:software-design 只读检查 database.py 的职责边界，给具体影响和关闭条件。` |
 | `state-review` | 审查状态变化、别名、并发、取消、回滚、生命周期和资源增长。 | `$eric-skills:state-review 检查两个编辑请求交错时，revision 和事务状态是否保持正确。` |
 | `test-behavior` | 为真实契约设计或检查测试，使用独立预期，分清 fake 和真实边界。 | `$eric-skills:test-behavior 为 stale revision、回滚和无冲突更新设计最小有效测试。` |
 | `write-docs` | 改进 docstring、注释、README 和设计文档，保留技术含义与证据限制。 | `$eric-skills:write-docs 改写 MapStore 文档，让新维护者能正确使用；先核对代码契约。` |
 
-`design-review` 问“边界是否让理解和修改更容易”，`state-review` 问“系统
+`software-design` 问“边界是否让理解和修改更容易”，`state-review` 问“系统
 随时间运行时是否仍正确”。一次普通审查可结合两种角度；这不等于必须创建
 两位 reviewer。广义代码审查用 `code-review`。此前采用的高影响团队流程仍
 要求两位不同的非作者 broad reviewer 做一轮初审，具体用户/项目要求优先。

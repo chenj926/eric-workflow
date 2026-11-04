@@ -33,7 +33,7 @@ Eric 的个人工程 skills：把职责、可维护性审查、行为测试和�
 | [decide](skills/decide/SKILL.md) | 按任务选择必要的方法，也可以决定直接完成小任务。 |
 | [coordinate](skills/coordinate/SKILL.md) | 进入你指定的角色，在指定位置交流；不默认成为团队协调者。 |
 | [implement](skills/implement/SKILL.md) | 完成有明确范围的实现，先明确架构，再验证 unit 和 module integration。 |
-| [design-review](skills/design-review/SKILL.md) | 用具体证据评估复杂度、信息泄漏、职责和接口。 |
+| [software-design](skills/software-design/SKILL.md) | 把 *A Philosophy of Software Design* 蒸馏成设计思路：在写代码前、写代码中和 review 三个时刻对抗 complexity。 |
 | [perf-insight](skills/perf-insight/SKILL.md) | 找 hot path 上的 per-iteration 开销，在结果不变的前提下修复、测量，并写成可教学的 insight note。 |
 | [state-review](skills/state-review/SKILL.md) | 审查状态、表示、生命周期、并发和资源增长。 |
 | [test-behavior](skills/test-behavior/SKILL.md) | 调用真实 unit 并组合真实模块组件，覆盖功能、边界、失败和异步行为。 |
@@ -138,7 +138,7 @@ Red flags 是调查信号，需要具体复杂度或变更成本证据。文件�
   工程流程。这里重写为平级 skills，调整文档生命周期和证据交接；原包未带
   LICENSE，未给它重新声明开源许可，也未将整个原包放进本仓库。
 - John Ousterhout，*A Philosophy of Software Design*, 2nd edition：复杂度、
-  深模块与 red flags；[参考表](skills/design-review/references/red-flags.md)
+  深模块与 red flags；[参考表](skills/software-design/references/red-flags.md)
   是概括与应用问题，不包含原书 PDF。
 - Abelson、Sussman 与 Sussman，*Structure and Interpretation of Computer
   Programs*：表示边界、状态和计算过程的思考角度。

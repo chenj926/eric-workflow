@@ -24,7 +24,7 @@ and their reason in the existing handoff, without creating an approval ritual.
 | Long-horizon work with a concrete exceptional reasoning need | Latest Sol, max | `opus`, max | Resolve a difficult remaining contradiction, hard-to-verify invariant or costly failure mode that warrants deeper reasoning; name that need. |
 
 In Claude Code pass `model` and `effort` on the Agent call or use the
-`t1-worker`/`t2-worker`/`t3-worker` agents; a model without the requested effort
+`luna-worker`/`terra-worker`/`sol-worker` agents (and `astra-worker`/`astra-auditor` for user-chosen compositions); a model without the requested effort
 runs at its highest supported level.
 
 Choose from dependency coupling, uncertainty, failure consequences and how well

@@ -22,14 +22,11 @@ complex change, record a compact design in the existing task record:
 - affected callers, compatibility/migration needs and unit/integration evidence;
 - consequential assumptions, unresolved choices and who evaluates the result.
 
-Use Ousterhout's complexity and information-hiding principles (chapters 2–9),
-not a pattern catalog. Keep interfaces small relative to the behavior they hide.
-Give each policy and mutable state one owner. Organize modules around knowledge
-and responsibilities; an execution-phase split is useful only with a coherent
-boundary. Keep cohesive code together and expose what callers actually need.
-For a consequential new boundary, briefly compare two materially different
-shapes, including the existing design when viable (chapter 11). For a small fix,
-a few sentences and the existing architecture are enough.
+For a new boundary or a multi-module change, call the Skill tool with
+"software-design" and apply its before-code moment: say what matters, write the
+interface comment and names first, and compare two materially different shapes,
+including the existing design when viable. For a small fix, a few sentences and
+the existing architecture are enough.
 
 If a central assumption or boundary is unresolved, investigate that question
 before proliferating code. Use a bounded check or, when genuine research is

@@ -76,7 +76,7 @@ unit/integration 使用独立公开入口 `test-behavior`。CogFree 内部方法
 不同的可行设计。代码实现后，`code-review` 同时检查任务行为、这些架构
 决定、命名和类型、控制流、效率、错误路径、测试及文档。
 
-`design-review` 深入模块边界与复杂度；`state-review` 深入状态、并发与
+`software-design` 深入模块边界与复杂度；`state-review` 深入状态、并发与
 生命周期。它们是可选视角，不代表三轮评审或三个审查 agent。evaluator 是
 执行独立评估的角色，可以使用这些方法，不需要额外增加同名 skill。
 
