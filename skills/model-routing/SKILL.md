@@ -10,6 +10,11 @@ setup at any time. Precedence: what the user named in this task, then the user's
 routing policy if their AGENTS.md or CLAUDE.md defines one, then the defaults below.
 A user change applies from the next dispatch; a running worker keeps its model.
 
+Every session the user starts is the primary of its own work, including each host in a
+peer team: a Codex developer next to a Claude reviewer delegates internally exactly as it
+would alone. Only a session launched as someone's worker (`spawn_agent`, `codex exec`,
+an Agent call) is a worker, and it spawns nothing unless its brief delegates orchestration.
+
 The primary keeps framing, architecture, integration and acceptance, and keeps doing
 core investigation itself while workers run. Delegate when it saves time or improves
 quality: parallel streams, isolated context, independent investigations. Keep short

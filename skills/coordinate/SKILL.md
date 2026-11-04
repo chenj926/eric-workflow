@@ -16,8 +16,9 @@ file ownership, communication and acceptance.
    and integration, and delegates bounded branches to workers it chooses. Workers
    return to that primary.
 2. **Assigned peer hosts.** The user names hosts, roles and a communication place
-   (e.g. Codex develops, Claude reviews, Gemini writes). Each host does its role and
-   may use its own local workers inside it. No host manages or reassigns another;
+   (e.g. Codex develops, Claude reviews, Gemini writes). Each host is the primary of
+   its own session and delegates to its own workers inside its role as freely as it
+   would alone; peers being present is no reason to delegate less. No host manages or reassigns another;
    a coordinator role exists only if the user assigns one.
 
 If your role or the communication place is missing and it changes the work, recover
