@@ -7,6 +7,7 @@
   },
   "repository": "https://github.com/chenj926/eric-workflow",
   "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json",
   "interface": {
     "displayName": "Eric Skills",
     "shortDescription": "Research, build, review and write",

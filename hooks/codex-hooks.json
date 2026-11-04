@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"$PLUGIN_ROOT/hooks/session-primer.md\"",
+            "commandWindows": "powershell -NoProfile -Command \"Get-Content -Raw -LiteralPath (Join-Path $env:PLUGIN_ROOT 'hooks/session-primer.md')\"",
+            "statusMessage": "Loading eric-skills routing",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
