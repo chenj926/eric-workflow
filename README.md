@@ -2,7 +2,7 @@
 
 Eric 的个人工程 skills：把设计哲学、可维护性审查、行为测试、性能洞察和像人写的技术写作
 变成 agent 会自己调用的方法。插件名是 **`eric-skills`**，维护仓库是
-`chenj926/eric-workflow`。0.4.0 包含 12 个 skills：`cogfree` 收纳 28 个认知方法，
+`chenj926/eric-workflow`。0.5.0 包含 12 个 skills：`cogfree` 收纳 28 个认知方法，
 其余 11 个各管一件事。
 
 通常从 **workflow** 开始，或者直接交代任务：agent 在任务开始和每个 branch point
@@ -35,6 +35,8 @@ Sol xhigh + Terra max 的 pair，高风险工作用 fresh-context 的 Astra audi
 
 `cogfree test`（兼容旧名 `cogfree test-idea`）检验想法；软件回归测试用
 `test-behavior`。完整索引和宿主调用例子见[使用手册](docs/skill-guide.md)。
+0.5.0：`model-routing` 改为三档（T3 单人 + evaluator、T2 一层、T1 两层，只有 depth 0 派 evaluator）；`software-design` 补上第 16 章 Modifying Existing Code、常见误读表和按 diff 触发的 design pass；新增 Stop hook `hooks/agent_gate.py`（项目提供 `.agents/check` 时在停止前检查本次改动的文件）、`presets/`（ruff、pyright、semgrep）和行为回归 runner `scripts/run_scenarios.py`。
+
 0.4.0 合并了 decide → workflow、implement → develop、coordinate-dev → coordinate、
 explain-concise + write-docs → writing、state-review → code-review 的 lens、
 design-review → software-design；升级时按[本地安装说明](docs/local-install.md)

@@ -70,9 +70,8 @@ Initial judgments stay separate from the author's preferred answer and from othe
 reviewers. A coordinator may summarize but never rewrites another reviewer's
 conclusion or marks it verified.
 
-For high-impact work (a persistence migration, a protocol change, a concurrent state
-machine) the adopted gate is two distinct non-author broad reviewers for the first
-round, unless the user or project overrides it. An internal worker does not silently
+The number of reviewers follows the tier in `model-routing`: one per deliverable, two
+only for the high-impact cases it lists. An internal worker does not silently
 replace a named peer reviewer; a missing reviewer is an open gate, reported as such.
 
 ## Close your part

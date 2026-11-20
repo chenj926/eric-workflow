@@ -61,7 +61,11 @@ metric math). Model quality belongs to an experiment with a baseline.
 ## 5. Run and report
 
 Bug fix: reproduce it with a failing test first when feasible. Run the single test,
-then the affected scope, plus the project's existing lint/type/format checks. A
+then the affected scope, plus the project's existing lint/type/format checks. The full
+suite runs once at the end, and only when the change touches shared infrastructure or
+the affected scope is unclear; running everything after each edit costs time and
+finds nothing the scoped run would not. The number of tests you add should not exceed
+the number of distinct failure modes you named. A
 surprising pass deserves the same scrutiny as a failure: confirm the intended path
 ran and the fake isn't stricter or looser than the contract. In a refactor, a failing
 assertion means changed behavior or an assertion coupled to implementation; decide

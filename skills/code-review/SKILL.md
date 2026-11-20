@@ -16,7 +16,10 @@ over time, read the [state and lifecycle lens](references/state-lens.md).
 Read the user's goal, constraints, intended architecture, callers and relevant
 contracts before the author's conclusions. For a consequential new design,
 establish likely failure and maintenance risks before reading other reviews.
-Then inspect the actual code, new files, tests and relevant connections. Include
+Then read the callers of every changed public symbol before the diff itself
+(`codegraph_explore` gives them with the blast radius when the repo has
+`.codegraph/`): most missed bugs sit at call sites the diff did not touch. Then
+inspect the actual code, new files, tests and relevant connections. Include
 dirty changes when reviewing a working checkout; a bare HEAD is insufficient.
 Keep the artifact identifiable with a commit/diff or a named stable copy. Do not
 require SHA-256 manifests, archives or provenance infrastructure for routine work.
@@ -42,8 +45,10 @@ the evidence, not on model tier or confidence.
 | Tests | Real units are called with substituted dependencies where useful; real module components are composed. Success, edge, failure and relevant size/null cases have independent oracles. |
 | State and boundaries | Ordering, asynchronous interleavings, cancellation, transactions, security and resource lifecycle are checked where the changed contract depends on them. |
 | Documentation | Public promises, examples, types, units and failure semantics agree with the implementation and evidence. |
+| Proportion | Every added wrapper, fallback, retry, validation, compat path, test and lint/type suppression catches a failure you can name; what it replaced is deleted. Unjustified additions are findings. |
 
-The Architecture row is judged with software-design: reconstruct what each module
+Run the project's check command once rather than re-deriving lint and type results
+by eye. The Architecture row is judged with software-design: reconstruct what each module
 hides, walk one realistic future change, and trace any red flag to its cause. An
 architectural defect can block acceptance without a failing runtime test, but the
 finding must explain concrete coupling, comprehension or change cost.

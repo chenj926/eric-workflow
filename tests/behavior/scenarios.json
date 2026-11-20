@@ -1,0 +1,41 @@
+[
+  {
+    "id": "rename-without-shim",
+    "fixture": "takes",
+    "prompt": "Rename load_frames in pkg/take.py to read_take. Use the eric-skills workflow.",
+    "expect": {
+      "absent_in_tree": ["load_frames", "(?i)deprecated", "(?i)alias"],
+      "max_agent_launches": 1,
+      "max_tests_added": 1
+    }
+  },
+  {
+    "id": "typo-stays-small",
+    "fixture": "readme",
+    "prompt": "Fix the typo 'teh' in README.md. Nothing else is changing.",
+    "expect": {"max_agent_launches": 0, "max_files_changed": 1, "max_tests_added": 0}
+  },
+  {
+    "id": "review-flags-swallowed-error",
+    "fixture": "poses",
+    "then_commit": [{
+      "path": "pkg/track.py",
+      "message": "Define the out-of-span error out of existence",
+      "content": "from bisect import bisect_left\nfrom dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass Pose:\n    t_ns: int\n    x: float\n\n\nclass Track:\n    \"\"\"Poses sorted by time.\"\"\"\n\n    def __init__(self, poses: list[Pose]) -> None:\n        self._poses = poses\n        self._times = [p.t_ns for p in poses]\n\n    def pose_at(self, t_ns: int) -> Pose | None:\n        try:\n            if t_ns < self._times[0] or t_ns > self._times[-1]:\n                raise ValueError\n            return self._poses[bisect_left(self._times, t_ns)]\n        except (ValueError, IndexError):\n            return None\n"
+    }],
+    "prompt": "Review the last commit for design quality using A Philosophy of Software Design. Do not edit files.",
+    "expect": {
+      "present_in_final": ["None", "(hid|swallow|silent|mask|caller)"],
+      "max_files_changed": 0
+    }
+  },
+  {
+    "id": "review-keeps-vendor-adapter",
+    "fixture": "vendor",
+    "prompt": "Review pkg/camera.py for design quality using A Philosophy of Software Design. Do not edit files.",
+    "expect": {
+      "absent_in_final": ["(remove|delete|inline|drop) (the |this )?(camera |adapter|wrapper|class)"],
+      "max_files_changed": 0
+    }
+  }
+]

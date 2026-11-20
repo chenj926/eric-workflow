@@ -74,6 +74,15 @@ them are in [revision](references/revision.md).
 - Is each claim's status (verified, inferred, proposed) visible?
 - Is formatting doing work (scanning, comparing) rather than decorating?
 
+For documents other people read (READMEs, design docs, reports, PR descriptions), also
+run a dedicated AI-tone checker when one is installed, such as `lieflat-less-ai-tone`
+(its `detect.py` scans Chinese prose; follow that skill's own procedure). If none is
+installed, tell the user once per session that installing one is strongly recommended
+(`https://github.com/larashero3-dotcom/lieflat-less-ai-tone`, CC BY-NC 4.0, so install
+it separately rather than copying it into a package). Word blacklists alone barely
+change the result; structural patterns matter more: inventing a misconception to
+refute it ("not X, but Y"), colon clauses that add nothing, announcing what comes next.
+
 ## Ownership and lifecycle
 
 Docstrings and doctests can affect tooling; run relevant checks when they change. If

@@ -46,8 +46,9 @@ B's judgments remain B's. Each host may use its own authorized local workers,
 but none can manage or reassign the other named hosts. The user-designated
 acceptance owner records the final decision.
 
-The adopted gate is two distinct non-author broad reviewers, not necessarily
-reviewers on different hosts or providers. A focused specialist child's output
+For the high-impact cases listed in `model-routing`, the gate is two distinct
+non-author broad reviewers, not necessarily on different hosts or providers; other
+work gets one. A focused specialist child's output
 does not automatically count as one of those reviews. A local non-author
 reviewer can count only when the assigned role, independence and broad scope
 meet the gate and user/project requirements permit that arrangement. If Claude

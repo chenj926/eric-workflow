@@ -16,7 +16,7 @@ and compare designs in context. The counterexamples are our application guidance
 | Information Leakage | Which design decision must several modules know and update together? | Sharing domain data does not itself duplicate responsibility for its policy. | 5 |
 | Temporal Decomposition | Does an execution-phase split expose representation details across phases? | A pipeline stage can have its own coherent hidden representation and contract. | 5 |
 | Overexposure | Must a common caller understand rare options or internal mechanisms? | Necessary explicit configuration can clarify a real domain choice. | 5 |
-| Pass-Through Method | What abstraction or policy does this extra hop contribute? | Protocol adapters and required compatibility facades may justify delegation. | 7 |
+| Pass-Through Method | What abstraction or policy does this extra hop contribute? | An adapter that translates a vendor or protocol, or a facade at a boundary the project lists as external, may justify delegation. A facade kept only for internal callers is a shim: update the callers and delete it. | 7, 16 |
 | Repetition | Is the same nontrivial knowledge maintained independently? | Similar syntax can implement intentionally distinct policies. | 9 |
 | Special-General Mixture | Is reusable mechanism aware of a particular application's exceptions? | A correctly scoped application module is expected to know its domain. | 9 |
 | Conjoined Methods | Must readers inspect both implementations to understand either? | A clear caller/callee contract can make decomposition useful. | 9 |

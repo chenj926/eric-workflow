@@ -1,0 +1,31 @@
+# eric-skills Python preset for agent-written code. Copy into a project (or merge into
+# its ruff config) and run it on changed files from .agents/check, so existing code is
+# not blocked while every new change meets it.
+#
+# Each group below exists because agents repeatedly produced the failure it names.
+[lint]
+preview = true
+select = [
+  "E", "F", "W", "I", "B", "UP", "SIM", "C4", "RET", "PIE",
+  "ARG",      # unused arguments: leftovers of pass-throughs and removed features
+  "ERA",      # commented-out code instead of deleting it
+  "BLE",      # `except Exception` catch-alls that hide failures
+  "TRY",      # useless try/except, re-raise without context
+  "S110",     # try/except/pass
+  "SLF001",   # reaching into another object's _private members
+  "PLC2701",  # importing a _private name or _private module from another package
+  "PGH003",   # `# type: ignore` without a rule code
+  "PGH004",   # `# noqa` without a rule code
+  "RUF100",   # suppressions that no longer suppress anything
+  "PERF",     # per-element loops and copies that a builtin or library does faster
+  "NPY",      # deprecated or slow NumPy usage
+  "D102", "D103",  # public functions and methods without an interface docstring
+]
+ignore = [
+  "TRY003",   # long messages in raise: clear error text is wanted
+  "E501",     # line length belongs to the formatter
+]
+
+[lint.per-file-ignores]
+"**/tests/**" = ["D102", "D103", "SLF001", "PLC2701", "ARG"]
+"**/test_*.py" = ["D102", "D103", "SLF001", "PLC2701", "ARG"]

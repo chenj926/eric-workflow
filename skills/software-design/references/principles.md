@@ -120,6 +120,27 @@ needs: behavior, units, ownership, invariants, failure. Implementation comments 
 why, not what. Names should be precise and used consistently: one name per concept,
 and never one name for two concepts.
 
+## Modifying existing code
+
+Chapter 16. A mature system's design comes mostly from its changes, not its first
+version, so each change either improves the design a little or degrades it. The
+tactical habit is "what is the smallest change that does what I need?"; each such
+change adds a special case, a dependency or a shim, and the losses accumulate. The
+strategic goal: when the change is done, the system has the structure it would have
+had if it had been designed from the start with this change in mind. Rethink whether
+the current design is still right for the new requirement and refactor what the
+change touches; if you are not making the design better you are probably making it
+worse.
+
+For agents this rules out the usual compatibility reflex inside a codebase: a renamed
+function keeps no alias, a replaced path keeps no fallback branch, a new parameter
+does not hide behind a flag that preserves the old behavior. Update every caller and
+delete the old code in the same change. The book's own limit applies: when the
+refactor would break people outside your control (a published API, a wire protocol,
+stored data) or cost far more than the change, choose the cleanest option that fits
+and report what remains. Comments belong next to the code they describe, not in the
+commit log; check the diff for comments the change made stale.
+
 ## Obvious code
 
 Code is obvious when a reader's first guess about it is correct. Things that work

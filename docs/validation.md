@@ -177,3 +177,26 @@ The cases check decisions, not wording or heading counts. Scenario success does
 not establish lower token cost, faster delivery or fewer production defects.
 Record the evaluated artifact version, executor, outputs and limitations in the
 active task record; do not add a permanent archive of every rehearsal here.
+
+## Project gate and presets
+
+`hooks/agent_gate.py` is registered as a Stop hook for Claude Code and Codex. A project
+opts in with an executable `.agents/check` at its root (template:
+`presets/agents-check.sh`); the hook passes the files changed during the session and
+blocks the stop on failure for at most three rounds. `tests/test_agent_gate.py` covers
+blocking and release, the session-start file filter and the no-opt-in case. The
+Windows command is not provided for the gate; on Windows the hook fails open.
+
+`presets/python/` holds the ruff, pyright and semgrep presets that `.agents/check`
+runs on changed files. Validate a preset edit by running it on a small file that
+should trigger each changed rule.
+
+## Behavior scenarios
+
+```bash
+python3 scripts/run_scenarios.py --host claude --model haiku --only typo-stays-small
+python3 scripts/run_scenarios.py --host codex
+```
+
+Runs cost tokens and write transcripts to a temporary directory. Scenario patterns are
+heuristics over the final answer; read the transcript before trusting a pass or fail.

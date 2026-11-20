@@ -9,6 +9,18 @@ Most large speedups are not clever. Something runs N times that should run once,
 runs in the slow layer (Python per element, the allocator, a host↔device sync,
 polling) when a fast one exists. Same output, large gain.
 
+In Python the rule of thumb is control plane versus data plane: Python decides what
+to do, while NumPy, PyTorch, pandas, Arrow or a C/C++ extension does the per-element
+work. A Python loop over elements of numeric data is the first suspect.
+
+Local optimization can hide a global loss. A stable training loop that uses 40% of the
+GPU's memory, or a secure socket handler that blocks the event loop for every other
+client, passes its own checks and still fails the system. Before tuning, read the
+project's stated budgets (hardware, concurrency, latency) and measure against them:
+for GPU work report throughput, utilization (`nvidia-smi dmon`) and peak memory
+(`torch.cuda.max_memory_allocated`) against the device's capacity, and find batch size
+by measurement.
+
 ## 1. Get a number before reading code
 
 Find the loop that scales: per frame, request, sample, batch, epoch, row. Put timers

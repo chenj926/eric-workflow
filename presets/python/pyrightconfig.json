@@ -1,0 +1,11 @@
+{
+  "//": "eric-skills preset for basedpyright/pyright. Strict mode turns defensive checks against impossible states into errors (reportUnnecessaryComparison, reportUnnecessaryIsInstance, reportUnnecessaryCast, reportUnnecessaryContains). Use a baseline (basedpyright --writebaseline) so only new errors fail.",
+  "typeCheckingMode": "strict",
+  "reportMissingTypeStubs": "none",
+  "reportUnknownMemberType": "none",
+  "reportUnknownVariableType": "none",
+  "reportUnknownArgumentType": "none",
+  "reportUnnecessaryTypeIgnoreComment": "error",
+  "reportIgnoreCommentWithoutRule": "error",
+  "reportPrivateUsage": "error"
+}

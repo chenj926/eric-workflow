@@ -47,9 +47,8 @@ visible gap, not permission for the author to produce an "independent" verdict.
 
 A substantial architecture or behavior change deserves a broad independent pass.
 A small reversible edit uses proportional validation under the user's rules.
-Existing requirements for multiple reviewers or real infrastructure remain in
-force, including two distinct non-author broad reviewers for the collection's
-adopted high-impact team workflow unless explicitly overridden. Additional
+Existing requirements for real infrastructure remain in force; the number of
+evaluators follows the tier in `model-routing`. Additional
 specialists or rounds need a concrete unresolved risk; one
 review can apply several lenses. On each correction, identify the changed paths
 and downstream conclusions that need rechecking. End once acceptance is met.

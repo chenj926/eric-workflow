@@ -36,6 +36,19 @@ Types prove shape, not range, freshness or ownership, so boundary validation sta
 When a mock assertion is stricter than the real contract, withdraw the assertion
 rather than adding production guards to satisfy it.
 
+## Required output of a design pass
+
+Fill every slot. A slot whose text would fit any module ("hides implementation
+details", "no major issues") counts as not done.
+
+| Slot | Content |
+| --- | --- |
+| Hides | For each affected module, the decision it hides, named concretely |
+| Future change | One realistic change walked through, with the files it would touch |
+| Replaced | What the change replaced; whether the old path, alias or flag is gone |
+| Proportion | New public symbols, parameters, config keys, wrappers and lint/type suppressions in the diff, each justified or flagged |
+| Red flags | Each traced to a cause and principle with its cost, or "none found" plus the review's limits |
+
 ## Write findings someone can act on
 
 Each material finding has: ID and severity; location; the symptom or the concrete

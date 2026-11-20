@@ -56,9 +56,17 @@ Routine tool calls need no deliberation.
 ## Delegate when it pays
 
 Delegate parallel work, work that needs a fresh or isolated context, and independent
-investigations; keep short dependent steps yourself. Call the Skill tool with
-"model-routing" to choose models, effort and compositions. Peer-host teams follow
-`coordinate`.
+investigations; keep short dependent steps yourself. Every task that changes behavior
+runs at a tier (solo + evaluator, one level, two levels); call the Skill tool with
+"model-routing" to pick it and the models, and state the tier in one line. Peer-host
+teams follow `coordinate`.
+
+## Keep the gate green
+
+If the project defines a check command (`.agents/check`, or the one its AGENTS.md
+names), run it on the files you changed before claiming done. When a host hook runs it
+for you and blocks the stop, fix the reported problems; if a failure is in a file you
+did not change, say so in the report instead of editing someone else's work.
 
 ## Keep long work resumable
 

@@ -19,9 +19,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PRIMER = REPO_ROOT / "hooks" / "session-primer.md"
 
 
-def session_start_handlers(path: Path) -> list[dict]:
+def primer_handlers(path: Path) -> list[dict]:
     hooks = json.loads(path.read_text(encoding="utf-8"))["hooks"]["SessionStart"]
-    return [handler for group in hooks for handler in group["hooks"]]
+    return [h for group in hooks for h in group["hooks"] if "session-primer.md" in h["command"]]
 
 
 class SessionStartHookTests(unittest.TestCase):
@@ -46,7 +46,9 @@ class SessionStartHookTests(unittest.TestCase):
             "codex-hooks.json": {"PLUGIN_ROOT": str(REPO_ROOT)},
         }
         for name, env_vars in cases.items():
-            for handler in session_start_handlers(REPO_ROOT / "hooks" / name):
+            handlers = primer_handlers(REPO_ROOT / "hooks" / name)
+            self.assertEqual(len(handlers), 1, name)
+            for handler in handlers:
                 result = subprocess.run(
                     ["bash", "-c", handler["command"]],
                     cwd=os.path.expanduser("~"),

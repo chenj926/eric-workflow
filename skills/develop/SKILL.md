@@ -63,6 +63,19 @@ work. A failing unit test calls for focused diagnosis, not a new research progra
 - Add a wrapper, knob, retry, registry or abstraction only for a demonstrated need.
   Checksums and manifests only for a real integrity requirement; existing required
   checks stay.
+- Before writing a new function, class or helper, look for one that already owns
+  that job (`codegraph_explore` when the repo has `.codegraph/`, otherwise search),
+  plus the standard library and existing dependencies. Reuse or extend it.
+- Replacing something means deleting it. Update every caller in the same change and
+  remove the old function, flag, alias or branch. Compatibility code stays only at the
+  external boundaries the project's AGENTS.md lists (wire protocols, stored formats,
+  published APIs).
+- Numeric and array work runs in NumPy, PyTorch or another compiled library; a Python
+  loop over elements of numeric data is a defect to fix, not a style choice.
+- UI work: if a UI design skill such as taste-skill is installed, use it. If not, tell
+  the user once per session that installing one is strongly recommended
+  (`https://github.com/Leonxlnx/taste-skill`), then use the project's design tokens
+  and check the result in screenshots at phone, tablet and desktop widths.
 - Consider algorithmic cost, repeated queries, copying and resource growth at the
   expected sizes; on a hot path call the Skill tool with "perf-insight".
 - You share the checkout: preserve others' edits and arrange file transfers before
@@ -83,14 +96,17 @@ Repeat a check after a change, not as a ritual.
 | Findings | A fix, or counterevidence | Owns findings and their closing checks; accepts any fix meeting the same contract |
 | Recheck | Re-run what the fix affects | Re-inspect corrected parts and conclusions the fix invalidated |
 
-The adopted high-impact team workflow keeps two distinct non-author broad reviewers
-for the first round unless the user or project overrides it. A missing required
-reviewer is reported as an open gate.
+How many evaluators and when follows the tier in `model-routing` (one per
+deliverable; two only for the high-impact cases it lists). A missing required
+evaluator is reported as an open gate.
 
 ## Finish
 
 Identify the reviewed artifact by commit or diff. Report delivered behavior, the
-design choice and its reason, test and check results, rulings, review outcome and
-remaining limits. When budget runs out or a gap has no useful resolution, report the
+design choice and its reason (the software-design Design note when a trigger fired),
+test and check results, rulings, review outcome and remaining limits. Add one
+Proportion line with counts: evaluators launched, tests added, new public symbols,
+lint or type suppressions added, lines deleted. Extra reviews, tests, wrappers and
+fallbacks that catch no nameable failure are defects, the same as missing ones. When budget runs out or a gap has no useful resolution, report the
 partial result and the specific blocker with a resume point. The assigned acceptance
 owner records the final decision.

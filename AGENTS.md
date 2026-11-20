@@ -48,6 +48,26 @@ record provenance and notices in README and the relevant licenses.
   these skills too.
 - For executable changes, run the unittest suite and package checks in
   `docs/validation.md`. Keep evaluation outputs outside the published tree.
+- **Behavior runs.** `scripts/run_scenarios.py` runs `tests/behavior/scenarios.json`
+  headless on Claude or Codex and scores launches, files, tests added, text left in
+  the tree and the final answer. Run the affected scenarios before and after a skill
+  change; a change that leaves the numbers unchanged is a candidate for deletion.
+
+## Turning failures into checks
+
+An observed agent failure becomes the cheapest durable form that prevents it:
+
+1. A pattern a tool can detect → a rule in `presets/` (ruff, pyright, semgrep) or a
+   test. It runs every time at no context cost.
+2. A behavior visible in a transcript (over-review, a kept shim, a misread principle)
+   → a scenario in `tests/behavior/`.
+3. An omission → a required slot in a template (Design note, evaluator brief).
+4. Only judgment left → a rule in a skill, keyed to an observable condition.
+
+Before adding, look for an existing rule of the same class and widen it; add a new
+one only for a new class. Each rule records where it came from. Delete a lint rule
+when the pattern can no longer occur or it mostly misfires; a rule that never fires
+may simply be working. Delete prose when the deletion test shows no change.
 
 Review contributed diffs before accepting them. Routine maintenance does not edit
 installed copies, unrelated projects, account configuration or the upstream fork.

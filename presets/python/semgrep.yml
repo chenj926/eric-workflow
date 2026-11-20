@@ -1,0 +1,48 @@
+# eric-skills hot-loop rules: work that runs once per iteration but belongs outside the
+# loop or in a vectorized library call. Run on changed files from .agents/check.
+rules:
+  - id: device-sync-in-loop
+    languages: [python]
+    severity: WARNING
+    message: ".item()/.cpu()/.numpy()/.tolist() inside a loop forces a device sync or copy per iteration; keep values on device and convert once after the loop."
+    patterns:
+      - pattern-either:
+          - pattern-inside: "for $X in $Y: ..."
+          - pattern-inside: "while $C: ..."
+      - pattern-either:
+          - pattern: $T.item()
+          - pattern: $T.cpu()
+          - pattern: $T.numpy()
+          - pattern: $T.tolist()
+  - id: growing-array-in-loop
+    languages: [python]
+    severity: WARNING
+    message: "np.append/np.concatenate/pd.concat/torch.cat inside a loop copies the whole array each iteration; collect parts in a list and combine once."
+    patterns:
+      - pattern-either:
+          - pattern-inside: "for $X in $Y: ..."
+          - pattern-inside: "while $C: ..."
+      - pattern-either:
+          - pattern: np.append(...)
+          - pattern: np.concatenate(...)
+          - pattern: pd.concat(...)
+          - pattern: torch.cat(...)
+  - id: pandas-row-iteration
+    languages: [python]
+    severity: WARNING
+    message: "Row-by-row pandas iteration runs in Python; use column operations, np.where/np.select or groupby().transform."
+    pattern-either:
+      - pattern: $DF.iterrows()
+      - pattern: $DF.itertuples(...)
+      - pattern: "$DF.apply(..., axis=1)"
+  - id: pass-through-function
+    languages: [python]
+    severity: INFO
+    message: "This function only forwards its arguments to another call. Keep it only if it hides a decision (translation, policy, a stable boundary); otherwise call the target directly."
+    pattern-either:
+      - pattern: |
+          def $F(...):
+              return $G(...)
+      - pattern: |
+          def $F(self, ...):
+              return self.$A.$G(...)

@@ -10,6 +10,23 @@
             "commandWindows": "powershell -NoProfile -Command \"Get-Content -Raw -LiteralPath (Join-Path $env:PLUGIN_ROOT 'hooks/session-primer.md')\"",
             "statusMessage": "Loading eric-skills routing",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$PLUGIN_ROOT/hooks/agent_gate.py\" start",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$PLUGIN_ROOT/hooks/agent_gate.py\"",
+            "statusMessage": "Running project check",
+            "timeout": 330
           }
         ]
       }
