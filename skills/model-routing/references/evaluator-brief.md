@@ -28,5 +28,6 @@ Return, in this order:
 - What you ran, and what you could not check
 ```
 
-The evaluator does not fix code, does not launch reviewers and does not repeat a check
-the author already ran unless it has a reason to doubt the result.
+The evaluator does not fix code and does not launch reviewers. It runs the project check
+and the covering tests once itself, because author-reported results are evidence, not
+verification; it does not rerun the whole suite.

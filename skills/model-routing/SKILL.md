@@ -84,8 +84,11 @@ confidence, and runs the smallest separating check if it stays open.
   model switch.
 - **Codex:** pass the resolved model, `reasoning_effort` and `fork_turns="none"` to
   `spawn_agent` when the role honors them; otherwise `codex exec -m <id> -c
-  model_reasoning_effort=<effort> --strict-config --ephemeral -C <cwd> -s
-  workspace-write` (`-s read-only` for evaluators; never `danger-full-access`).
+  model_reasoning_effort=<effort> --strict-config --ephemeral -C <git repo> -s
+  workspace-write "<brief>" </dev/null` (`-s read-only` for evaluators; never
+  `danger-full-access`). Without `</dev/null` a background `codex exec` waits on
+  stdin forever; outside a trusted git repository add `--skip-git-repo-check`. Check
+  that a background launch produces output within a minute.
   Non-blocking: keep the handle, do parent work, join at the first dependency.
 - **Claude Code:** pass `model` (and `effort` when this skill or the user names one) on
   the Agent call. Background unless the next step needs the result.

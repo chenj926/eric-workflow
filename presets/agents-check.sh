@@ -8,7 +8,8 @@ set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 if [ "$#" -eq 0 ]; then
-  mapfile -t files < <({ git diff --name-only HEAD; git ls-files --others --exclude-standard; } | sort -u)
+  # AGENT_GATE_BASE is the session's base commit when the Stop hook calls this.
+  mapfile -t files < <({ git diff --name-only "${AGENT_GATE_BASE:-HEAD}"; git ls-files --others --exclude-standard; } | sort -u)
 else
   files=("$@")
 fi

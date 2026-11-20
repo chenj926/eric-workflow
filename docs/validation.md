@@ -182,9 +182,12 @@ active task record; do not add a permanent archive of every rehearsal here.
 
 `hooks/agent_gate.py` is registered as a Stop hook for Claude Code and Codex. A project
 opts in with an executable `.agents/check` at its root (template:
-`presets/agents-check.sh`); the hook passes the files changed during the session and
-blocks the stop on failure for at most three rounds. `tests/test_agent_gate.py` covers
-blocking and release, the session-start file filter and the no-opt-in case. The
+`presets/agents-check.sh`), and the user lists the repository's main checkout in
+`~/.config/eric-skills/gate-repos`, because the hook runs that executable with the
+user's permissions. The hook passes the files added, modified or deleted since the
+session's base commit (so checkpoint commits count) and blocks the stop on failure at
+most three times per stop chain. `tests/test_agent_gate.py` covers the chain cap and
+recovery, committed and deleted changes, other owners' dirty files and the allowlist. The
 Windows command is not provided for the gate; on Windows the hook fails open.
 
 `presets/python/` holds the ruff, pyright and semgrep presets that `.agents/check`

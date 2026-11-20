@@ -22,8 +22,9 @@ names is a strong hint, not a limit.
 
 Every change to behavior runs at a tier chosen by `model-routing`: T3 solo plus one
 evaluator, T2 one level of workers, T1 two levels. Only depth 0 launches evaluators.
-If the repository has an executable .agents/check, it runs on the files you changed
-before you stop; a failure blocks the stop until fixed or reported.
+If the repository has an executable .agents/check and the user allowlisted it, the
+check runs on the files you changed before you stop; a failure blocks the stop until
+fixed or reported.
 
 The user's own instructions (AGENTS.md, CLAUDE.md, the current request) take
 precedence over this note.

@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import run_scenarios  # noqa: E402
+import run_scenarios
 
 
 class ParseEventsTests(unittest.TestCase):
@@ -34,9 +34,26 @@ class ScoreTests(unittest.TestCase):
             repo = Path(tmp)
             (repo / "take.py").write_text("load_frames = read_take  # alias\n")
             scenario = {"expect": {"absent_in_tree": ["load_frames"], "max_agent_launches": 0}}
-            metrics = {"agent_launches": 1, "files_changed": 1, "tests_added": 0, "final": ""}
+            metrics = {"agent_launches": 1, "files_changed": 1, "tests_added": 0, "final": "done"}
             failures = run_scenarios.score(scenario, metrics, repo)
         self.assertEqual(len(failures), 2)
+
+
+class OracleTests(unittest.TestCase):
+    def test_an_empty_run_on_an_untouched_fixture_fails(self):
+        # Bug caught: a host that crashed or answered nothing still scores PASS.
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / "README.md").write_text("Run teh server\n")
+            scenario = {"expect": {"present_in_tree": ["Run the server"], "max_agent_launches": 0}}
+            metrics = {"exit": 1, "agent_launches": 0, "files_changed": 0, "tests_added": 0, "final": ""}
+            failures = run_scenarios.score(scenario, metrics, repo)
+        self.assertEqual(len(failures), 3)
+
+    def test_a_message_mentioning_agent_is_not_a_launch(self):
+        # Bug caught: prose like "No Agent was launched" inflates the launch count.
+        line = json.dumps({"type": "item.completed", "item": {"type": "agent_message", "text": "No Agent was launched."}})
+        self.assertEqual(run_scenarios.parse_events([line])["agent_launches"], 0)
 
 
 if __name__ == "__main__":
