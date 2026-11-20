@@ -107,8 +107,9 @@ def run_one(scenario: dict, host: str, model: str | None, out: Path) -> dict:
         (repo / commit["path"]).write_text(commit["content"])
         subprocess.run(["git", "-c", "user.name=fixture", "-c", "user.email=f@f", "commit",
                         "-qam", commit["message"]], cwd=repo, check=True)
+    # codex exec waits for stdin EOF when stdin is not a terminal; never inherit it.
     proc = subprocess.run(host_command(host, scenario["prompt"], model), cwd=repo,
-                          capture_output=True, text=True, timeout=1800)
+                          stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=1800)
     (out / f"{scenario['id']}.jsonl").write_text(proc.stdout)
     metrics = {**parse_events(proc.stdout.splitlines()), **tree_metrics(repo)}
     return {"id": scenario["id"], "exit": proc.returncode, **metrics,
