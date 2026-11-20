@@ -75,7 +75,7 @@ the opposite. Check your design against this table before calling it APOSD.
 | Strategic programming | A big rewrite, or a framework first | Steady 10–20% investment in the design each change touches |
 | Careful change | The smallest diff, plus a shim, alias or special case so callers needn't change | Chapter 16 calls this tactical: update the callers and delete what the change replaces |
 | Short methods | Splitting until each function is a few lines | Split only when each piece can be understood alone |
-| Robustness | Checks for states the types or callers already rule out | Validate at the system boundary; trust internal typed contracts |
+| Robustness | Checks for states the types or callers already rule out; or, overcorrecting, deleting lifecycle preconditions (opened, bound, started) that types cannot express | Validate at the system boundary and trust internal typed contracts, but keep a state machine's preconditions: they are its interface, not defense. A method named `require_*` must still check |
 | TDD | Test-first, feature by feature | Tests make refactoring safe and a bug fix starts with a failing test, but design needs its own moment |
 
 Design patterns are good where they fit and complexity where forced. Getters, setters
