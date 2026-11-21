@@ -48,6 +48,7 @@ record provenance and notices in README and the relevant licenses.
   these skills too.
 - For executable changes, run the unittest suite and package checks in
   `docs/validation.md`. Keep evaluation outputs outside the published tree.
+  `.agents/check` runs both plus ruff on changed lines; the Stop hook runs it.
 - **Behavior runs.** `scripts/run_scenarios.py` runs `tests/behavior/scenarios.json`
   headless on Claude or Codex and scores launches, files, tests added, text left in
   the tree and the final answer. Run the affected scenarios before and after a skill

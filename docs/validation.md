@@ -182,7 +182,7 @@ active task record; do not add a permanent archive of every rehearsal here.
 
 `hooks/agent_gate.py` is registered as a Stop hook for Claude Code and Codex. A project
 opts in with an executable `.agents/check` at its root (template:
-`presets/agents-check.sh`), and the user lists the repository's main checkout in
+`presets/agents-check.py`, configured by its two project settings), and the user lists the repository's main checkout in
 `~/.config/eric-skills/gate-repos`, because the hook runs that executable with the
 user's permissions. The hook passes the files added, modified or deleted since the
 session's base commit (so checkpoint commits count) and blocks the stop on failure at
@@ -190,8 +190,10 @@ most three times per stop chain. `tests/test_agent_gate.py` covers the chain cap
 recovery, committed and deleted changes, other owners' dirty files and the allowlist. The
 Windows command is not provided for the gate; on Windows the hook fails open.
 
-`presets/python/` holds the ruff, pyright and semgrep presets that `.agents/check`
-runs on changed files. Validate a preset edit by running it on a small file that
+`presets/python/` holds the ruff, pyright and semgrep presets. The check finds ruff and
+basedpyright in the repository's `.venv`, the main checkout's `.venv`,
+`~/.local/share/eric-skills/tools` or PATH; a missing tool fails the check.
+`tests/test_agents_check_preset.py` covers that fail-closed path. Validate a preset edit by running it on a small file that
 should trigger each changed rule.
 
 ## Behavior scenarios
