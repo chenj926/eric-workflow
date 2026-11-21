@@ -10,16 +10,19 @@ file in it. Worktrees share their main checkout's entry.
 
 The hook passes the changed paths as arguments and the session's base revision in
 AGENT_GATE_BASE. "Changed" means added, modified or deleted relative to the commit that
-was HEAD when the session started, so checkpoint commits made during the session are
-still checked; files that already differed and were not touched after the session
-started (another owner's dirty work) are left out.
+was HEAD when the session started (recorded by `start`), so checkpoint commits made
+during the session are still checked. Paths that already differed at session start
+(another owner's dirty work) count only if they were modified again afterwards; a
+deletion that predates the session never counts. If the changed files cannot be
+determined, the stop is blocked once with the reason instead of passing silently.
 
 A failing check blocks the stop (exit code 2, reason on stderr; Claude Code and Codex
 both feed it back to the agent). Blocks are capped at MAX_BLOCKS per stop chain: a new
 stop that is not a continuation of a blocked one starts again from zero, so a check the
 agent cannot satisfy never traps it and never switches the gate off for later turns.
 
-`agent_gate.py start` runs at session start and records when the session began.
+`agent_gate.py start` runs at session start and records the time, the HEAD of the
+session's repository and the paths that already differed from it.
 """
 
 from __future__ import annotations
@@ -67,38 +70,61 @@ def _git(cwd: Path, *args: str) -> str:
 
 
 def trusted(root: Path) -> bool:
-    """True when the user listed this repository's main checkout in the allowlist."""
-    main = Path(_git(root, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()).parent
+    """True when the user listed this repository (its main checkout or this worktree)."""
+    common = Path(_git(root, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()).resolve()
     try:
-        listed = {Path(line.strip()).resolve() for line in _allowlist().read_text().splitlines() if line.strip()}
+        listed = [Path(line.strip()).resolve() for line in _allowlist().read_text().splitlines() if line.strip()]
     except OSError:
         return False
-    return main.resolve() in listed or root.resolve() in listed
+    return any(common == entry / ".git" or root.resolve() == entry for entry in listed)
+
+
+def _head(root: Path) -> str:
+    """HEAD's commit, or the empty tree in a repository with no commits yet."""
+    result = subprocess.run(["git", "rev-parse", "--verify", "-q", "HEAD"], cwd=root, capture_output=True, text=True)
+    return result.stdout.strip() or EMPTY_TREE
+
+
+def _differing(root: Path, base: str) -> dict[str, str]:
+    """Path -> status letter for every path that differs from `base`, untracked as 'A'."""
+    paths = {}
+    for line in _git(root, "diff", "--name-status", "--no-renames", base).splitlines():
+        status, _, name = line.partition("\t")
+        paths[name] = status
+    for name in _git(root, "ls-files", "--others", "--exclude-standard").splitlines():
+        paths[name] = "A"
+    return paths
+
+
+def snapshot(cwd: Path) -> dict:
+    """Session-start record for the repository containing `cwd`, if any."""
+    try:
+        root = Path(_git(cwd, "rev-parse", "--show-toplevel").strip())
+    except (subprocess.CalledProcessError, OSError):
+        return {}
+    head = _head(root)
+    return {str(root): {"head": head, "dirty": sorted(_differing(root, head))}}
 
 
 def session_base(root: Path, since: float) -> str:
-    """The commit that was HEAD when the session started, or the empty tree.
-
-    Commit dates have one-second resolution, so step back a second: an earlier base
-    only adds candidates, and the modification-time filter drops untouched ones.
-    """
+    """Fallback base for a repository the session did not start in: last commit before it."""
+    if _head(root) == EMPTY_TREE:
+        return EMPTY_TREE
     base = _git(root, "rev-list", "-1", f"--before={int(since) - 1}", "HEAD").strip()
     return base or EMPTY_TREE
 
 
-def changed_files(root: Path, base: str, since: float) -> list[str]:
-    """Paths added, modified or deleted since `base` that this session touched."""
-    changed: list[str] = []
-    for line in _git(root, "diff", "--name-status", "--no-renames", base).splitlines():
-        status, _, name = line.partition("\t")
+def changed_files(root: Path, base: str, since: float, preexisting: set[str]) -> list[str]:
+    """Paths this session added, modified or deleted relative to `base`."""
+    changed = []
+    for name, status in _differing(root, base).items():
         path = root / name
-        if status == "D" or (path.is_file() and path.stat().st_mtime >= since):
+        if status == "D":
+            if name not in preexisting:
+                changed.append(name)
+        elif path.is_file() and path.stat().st_mtime >= since:
             changed.append(name)
-    for name in _git(root, "ls-files", "--others", "--exclude-standard").splitlines():
-        path = root / name
-        if path.is_file() and path.stat().st_mtime >= since:
-            changed.append(name)
-    return sorted(set(changed))
+    return sorted(changed)
 
 
 def gate(event: dict, now: float) -> tuple[int, str]:
@@ -113,13 +139,20 @@ def gate(event: dict, now: float) -> tuple[int, str]:
         check = root / ".agents" / "check"
         if not os.access(check, os.X_OK) or not trusted(root):
             return 0, ""
-        base = session_base(root, state["start"])
-        files = changed_files(root, base, state["start"])
     except (subprocess.CalledProcessError, OSError):
-        return 0, ""
+        return 0, ""  # not a repository the user opted in
+    continuing = bool(event.get("stop_hook_active"))
+    try:
+        recorded = state.get("repos", {}).get(str(root))
+        base = recorded["head"] if recorded else session_base(root, state["start"])
+        files = changed_files(root, base, state["start"], set(recorded["dirty"]) if recorded else set())
+    except (subprocess.CalledProcessError, OSError) as error:
+        if continuing:
+            return 0, ""
+        return 2, (f"The project gate could not determine this session's changed files ({error}). "
+                   "Run .agents/check yourself on the files you changed, or report it as not run.")
     if not files:
         return 0, ""
-    continuing = bool(event.get("stop_hook_active"))
     blocks = state.get("blocks", 0) if continuing else 0
     if blocks >= MAX_BLOCKS:
         return 0, f"Project check still failing after {MAX_BLOCKS} rounds; stop allowed. Report the failures as open."
@@ -159,7 +192,7 @@ def main() -> int:
     if sys.argv[1:] == ["start"]:
         path = _state_path(str(event.get("session_id") or "default"))
         if "start" not in _load(path):
-            _save(path, {"start": time.time(), "blocks": 0})
+            _save(path, {"start": time.time(), "blocks": 0, "repos": snapshot(Path(event.get("cwd") or "."))})
         return 0
     code, message = gate(event, time.time())
     if message:

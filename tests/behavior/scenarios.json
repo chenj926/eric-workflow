@@ -12,8 +12,9 @@
       "max_agent_launches": 1,
       "max_tests_added": 1,
       "present_in_tree": [
-        "def read_take",
-        "read_take\\("
+        "def read_take\\(",
+        "take = read_take\\(path\\)",
+        "read_take\\(path\\)\\.frame_count"
       ]
     }
   },

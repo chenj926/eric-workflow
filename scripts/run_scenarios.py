@@ -150,6 +150,9 @@ def main() -> int:
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     scenarios = json.loads((BEHAVIOR / "scenarios.json").read_text())
+    unknown = set(args.only) - {s["id"] for s in scenarios}
+    if unknown:
+        parser.error(f"unknown scenario id(s): {', '.join(sorted(unknown))}")
     if args.only:
         scenarios = [s for s in scenarios if s["id"] in args.only]
     out = args.out or Path(tempfile.mkdtemp(prefix="eric-scenarios-"))

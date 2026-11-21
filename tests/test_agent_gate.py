@@ -30,6 +30,7 @@ class AgentGateTests(unittest.TestCase):
         self.git("init", "-q")
         (self.repo / "old.py").write_text("x = 1\n")
         (self.repo / "gone.py").write_text("y = 1\n")
+        (self.repo / "predeleted.py").write_text("w = 1\n")
         self.git("add", ".")
         self.git("commit", "-qm", "fixture", env={"GIT_AUTHOR_DATE": HOUR_AGO, "GIT_COMMITTER_DATE": HOUR_AGO})
         self.seen = self.repo.parent / "seen"
@@ -73,12 +74,13 @@ class AgentGateTests(unittest.TestCase):
 
     def test_checks_committed_and_deleted_session_changes_but_not_older_dirty_files(self):
         # Bugs caught: a checkpoint commit or a delete-only change escapes the gate, or
-        # another owner's pre-existing dirty file is blamed on this session.
+        # another owner's pre-existing edit or deletion is blamed on this session.
         self.trust()
         self.install_check(0)
         (self.repo / "old.py").write_text("x = 3\n")
         past = time.time() - 1800
         os.utime(self.repo / "old.py", (past, past))
+        (self.repo / "predeleted.py").unlink()
         self.run_gate("start")
         (self.repo / "committed.py").write_text("z = 4\n")
         self.git("add", "committed.py")
@@ -86,6 +88,19 @@ class AgentGateTests(unittest.TestCase):
         self.git("rm", "-q", "gone.py")
         self.assertEqual(self.run_gate().returncode, 0)
         self.assertEqual(self.seen.read_text().split(), ["committed.py", "gone.py"])
+
+    def test_checks_new_files_in_a_repository_with_no_commits(self):
+        # Bug caught: an unborn HEAD makes the gate pass silently.
+        self.repo = self.repo.parent / "fresh"
+        self.repo.mkdir()
+        self.git("init", "-q")
+        self.trust()
+        self.install_check(1)
+        self.run_gate("start")
+        (self.repo / "first.py").write_text("v = 1\n")
+        result = self.run_gate()
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("first.py", self.seen.read_text())
 
     def test_does_nothing_without_the_users_allowlist_or_a_start_record(self):
         # Bugs caught: a cloned repository runs its own executable with the user's

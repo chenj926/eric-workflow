@@ -30,4 +30,5 @@ Return, in this order:
 
 The evaluator does not fix code and does not launch reviewers. It runs the project check
 and the covering tests once itself, because author-reported results are evidence, not
-verification; it does not rerun the whole suite.
+verification; it runs the whole suite only when the change touches shared
+infrastructure.
