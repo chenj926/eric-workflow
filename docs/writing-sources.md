@@ -26,7 +26,7 @@
 | 技能 | 用在 | 选它的理由 |
 | --- | --- | --- |
 | [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)（CC BY-NC 4.0） | 中文长文 | `detect.py` 加语义层判读，按整篇计数，先出报告等用户回复再改；规则来自 629 篇对照和 270 对配对复测。 |
-| [humanizer](https://github.com/blader/humanizer) v4.0（MIT） | 其余文字 | 26 类 tell 按强度排序，弱 tell 要成簇才改；改后核对事实、数字和引用没有丢。仅英文词表。 |
+| [humanizer](https://github.com/blader/humanizer) v4.0（MIT） | 英文其余文字 | 26 类 tell 按强度排序，弱 tell 要成簇才改；改后核对事实、数字和引用没有丢。仅英文词表；中文短文测试中没有比 writing 自带检查更好，所以中文短文不走它。 |
 | [academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) v0.3.3（MIT，基于 humanizer） | 英文论文 | claim 必须有数字、图或引用支撑，动词强度不超过证据；列出不该改的学术写法。 |
 | [research-paper-writing](https://github.com/Master-cai/Research-Paper-Writing-Skills)（MIT，改编自彭思达的写作笔记） | 英文论文 | 一段一个 message、reverse outline、claim-evidence map；与 academic-humanizer 互相检查。用户反馈单独使用体感一般。 |
 

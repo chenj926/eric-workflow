@@ -93,8 +93,9 @@ syntax.
    the other keeps, one cuts a paragraph the other needs), keep the author's original
    wording there and show the user both proposals to decide. If only one is installed,
    run that one.
-3. **Everything else** (English of any length, Chinese under 1,000 字): `humanizer`.
-   Its word lists are English; on Chinese, apply its structural patterns only.
+3. **Chinese under 1,000 字**: no external checker; the revision checks above are
+   the pass. `humanizer` has English word lists only and added nothing in tests here.
+4. **Everything else in English**: `humanizer`.
 
 If a checker is not installed, finish with the revision checks above and tell the user
 once per session that installing it is strongly recommended; the commands are in
