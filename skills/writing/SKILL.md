@@ -74,13 +74,34 @@ them are in [revision](references/revision.md).
 - Is each claim's status (verified, inferred, proposed) visible?
 - Is formatting doing work (scanning, comparing) rather than decorating?
 
-For documents other people read (READMEs, design docs, reports, PR descriptions), also
-run a dedicated AI-tone checker when one is installed, such as `lieflat-less-ai-tone`
-(its `detect.py` scans Chinese prose; follow that skill's own procedure). If none is
-installed, tell the user once per session that installing one is strongly recommended
-(`https://github.com/larashero3-dotcom/lieflat-less-ai-tone`, CC BY-NC 4.0, so install
-it separately rather than copying it into a package). Word blacklists alone barely
-change the result; structural patterns matter more: inventing a misconception to
+For prose other people read (documents, reports, PR descriptions, emails, messages;
+not your replies to the user, docstrings or code comments), also run the external
+checker for the first row that matches, following that skill's own procedure. Length
+counts Chinese characters in running prose, excluding code, commands and Markdown
+syntax.
+
+1. **Chinese, 1,000 字 or more** (papers included): `lieflat-less-ai-tone`. Its
+   `detect.py` reports per-document counts and its procedure stops for the user's reply
+   before rewriting; that pays off on a long document and is too thin and too slow on a
+   short one.
+2. **English papers, theses, rebuttals, research and grant proposals**:
+   `academic-humanizer` and `research-paper-writing`, each checking the other. `academic-humanizer` does the
+   prose pass (tells, claim strength against evidence, voice); `research-paper-writing`
+   then checks the result for structure (one message per paragraph, reverse outline)
+   and builds its claim-evidence map. Then run `academic-humanizer`'s claim audit on any
+   paragraph `research-paper-writing` changed. Where they disagree (one softens a claim
+   the other keeps, one cuts a paragraph the other needs), keep the author's original
+   wording there and show the user both proposals to decide. If only one is installed,
+   run that one.
+3. **Everything else** (English of any length, Chinese under 1,000 字): `humanizer`.
+   Its word lists are English; on Chinese, apply its structural patterns only.
+
+If a checker is not installed, finish with the revision checks above and tell the user
+once per session that installing it is strongly recommended; the commands are in
+[checkers](references/checkers.md). Install it only when the user asks you to, and
+never copy it into a package.
+
+Word blacklists alone barely change the result; structural patterns matter more: inventing a misconception to
 refute it ("not X, but Y"), colon clauses that add nothing, announcing what comes next.
 
 ## Ownership and lifecycle

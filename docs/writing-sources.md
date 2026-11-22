@@ -19,6 +19,22 @@
 短 docstring 直接核对契约即可。后续独立引入上游原文时，应核对所选版本
 及其许可。此次没有把这些外部技能的原文、附带书稿或工具代码复制进来。
 
+成稿后的去 AI 味检查交给单独安装的外部技能。路由规则只写在
+`skills/writing/SKILL.md`，安装命令在 `skills/writing/references/checkers.md`。
+2026-11-21 读过各自的 SKILL.md 后由用户选定：
+
+| 技能 | 用在 | 选它的理由 |
+| --- | --- | --- |
+| [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)（CC BY-NC 4.0） | 中文长文 | `detect.py` 加语义层判读，按整篇计数，先出报告等用户回复再改；规则来自 629 篇对照和 270 对配对复测。 |
+| [humanizer](https://github.com/blader/humanizer) v4.0（MIT） | 其余文字 | 26 类 tell 按强度排序，弱 tell 要成簇才改；改后核对事实、数字和引用没有丢。仅英文词表。 |
+| [academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) v0.3.3（MIT，基于 humanizer） | 英文论文 | claim 必须有数字、图或引用支撑，动词强度不超过证据；列出不该改的学术写法。 |
+| [research-paper-writing](https://github.com/Master-cai/Research-Paper-Writing-Skills)（MIT，改编自彭思达的写作笔记） | 英文论文 | 一段一个 message、reverse outline、claim-evidence map；与 academic-humanizer 互相检查。用户反馈单独使用体感一般。 |
+
+落选的有 sepia（中文依据偏台湾繁体新闻）、stop-slop（禁止 adverb 和被动语态，
+与论文写法冲突），以及自带整套起草流程、会和 `writing` 抢同一份工作的论文
+skill（Orchestra ml-paper-writing、SNL-UCSB paper-writing、K-Dense
+scientific-writing）。这些技能都不复制进本集合，以便跟随上游更新并遵守各自许可。
+
 上游许可检查：`humanizer` 的 [MIT notice](https://github.com/blader/humanizer/blob/main/LICENSE)
 可直接读取；其余两个来源未在本次访问的入口找到足以给整包重新授权的
 完整许可文本，因此仅参考方法，不将本集合标为它们的再发布版本。
