@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Write anything a person will read so it reads like a capable human wrote it for them, including short explanations to the user, docstrings, comments, READMEs, design docs, reports, PR descriptions and messages. Use whenever the output is prose longer than a few sentences, when summarizing long work, when explaining a result, or when revising text that sounds generic, padded or machine-written.
+description: Write or revise anything a person will read, including explanations to the user, docstrings, READMEs, design docs, reports, PR descriptions, messages and papers. Use whenever the output is prose longer than a few sentences, and first for any request to polish, proofread, humanize or de-AI text (润色、去 AI 味) in any language; it picks which checker runs (humanizer, academic-humanizer with research-paper-writing, or lieflat-less-ai-tone).
 ---
 
 # Write for one reader who must act on it
