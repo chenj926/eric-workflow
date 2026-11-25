@@ -9,15 +9,20 @@ a separate implementation assignment.
 
 ## Reconstruct, then probe
 
-1. Say in two sentences what each affected module hides from its callers. If you
-   can't, that is the first finding.
+1. **Explain-it-out-loud test (interfaces only):** Before reading implementations,
+   read only each affected package's public exports, Protocols, and README, then explain
+   its doors, typed inputs and outputs, invariants, and what each module hides in plain
+   terms. Any forced *"except..."*, *"or..."*, *"actually unused parameter"*, or
+   *"typed as `str` but carries `UUID`"* caveat is a finding—name it first.
 2. Trace inputs, outputs, mutable state and its single writer, dependency direction,
    resource lifetime and failure behavior, as far as this change affects them.
-3. Walk one realistic future change (a new model type, a second camera, another
-   acquisition function) and list every place it would touch. Many places means a
-   leaked decision; ask which module should own it.
-4. Compare interface burden with hidden behavior. Neither file length nor class
-   count measures depth.
+3. **Future-change and external-caller simulation:** Walk one realistic future change
+   (a new model type, pipeline stage, or setting) and list every place it would touch;
+   many places means a leaked decision. Then sketch one new external caller calling only
+   through the public door to surface overexposed methods, disjoint caller roles, ghost
+   constructor dependencies, and undocumented lock, transaction, or error preconditions.
+4. Compare interface burden with hidden behavior. Neither file length, line count, nor
+   method count defines a healthy module.
 5. Use [red-flags.md](red-flags.md) to notice symptoms, then trace each to its cause
    (dependency or obscurity) and the principle it violates. A flag without a traced
    cause is a hunch, and gets labeled as one.
@@ -43,8 +48,9 @@ details", "no major issues") counts as not done.
 
 | Slot | Content |
 | --- | --- |
+| Explainability | Interface-only reconstruction of each package's doors, I/O, invariants, and any forced caveats |
 | Hides | For each affected module, the decision it hides, named concretely |
-| Future change | One realistic change walked through, with the files it would touch |
+| Change & caller | One realistic future change with its touched files, plus one simulated external caller checking door fit and preconditions |
 | Replaced | What the change replaced; whether the old path, alias or flag is gone |
 | Proportion | New public symbols, parameters, config keys, wrappers and lint/type suppressions in the diff, each justified or flagged |
 | Red flags | Each traced to a cause and principle with its cost, or "none found" plus the review's limits |

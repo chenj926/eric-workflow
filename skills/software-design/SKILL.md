@@ -107,8 +107,8 @@ that the old path is gone.
    a pass-through or a special case. Restructure what the change touches until it
    looks designed for the change; report design debt outside it in one line.
 3. **In review.** A fresh-context evaluator, not the author, runs the pass whenever a
-   trigger fired: reconstruct what each module hides, walk one realistic future change
-   and count what it touches, trace red flags ([red-flags.md](references/red-flags.md))
+   trigger fired: run the interface-only explainability check, simulate one future change
+   and one new external caller, and trace red flags ([red-flags.md](references/red-flags.md))
    to a cause. Procedure and required output: [review.md](references/review.md).
 
 ## Keep it enforced
