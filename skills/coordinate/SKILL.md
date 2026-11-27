@@ -37,6 +37,11 @@ reproduction, counterevidence or correction, then decides on the combined eviden
 
 ## Hand work off cleanly
 
+For internal coordination, use T1 when the active session policy and the host
+allow depth 2. Otherwise use the applicable default tier from `model-routing`.
+Within T1, the primary can authorize a depth-1 sub-coordinator to launch up to a
+stated number of depth-2 workers. Give every leaf and evaluator `may spawn: none`.
+
 Delegate only work with a clear outcome, bounded ownership and a way to validate it.
 A handoff names:
 
@@ -45,7 +50,7 @@ A handoff names:
 - exact input artifacts and versions, allowed edit paths, read-only paths;
 - dependencies and any required order or file transfer;
 - deliverable and where it goes; checks expected (real components vs substitutes);
-- composition, model and effort with the reason; stop condition; no further delegation.
+- composition, model and effort with the reason, stop condition, `depth` and `may spawn`.
 
 Concurrent writers get disjoint files. Transfer a shared file (tests, source
 docstrings) only after its current writer stops. Writers own their prose, code owners

@@ -31,39 +31,38 @@ models too much; correct for your own tendency.
 - **Two independent evaluators** replace the one only for high-impact changes: a
   persistence or data migration, a wire-protocol change, a concurrent state machine,
   or when the user or project asks for it. Everything else gets one.
-- **Depth is set in the brief.** Every brief states `depth: N` and either
-  `may spawn: none` or `may spawn: up to K workers, who spawn nothing`. Hosts may not
-  enforce depth, so the brief is the control. Claude Code subagents cannot spawn
-  subagents, so Claude work never exceeds depth 1.
+- **Set depth in the brief.** Every brief states `depth: N` and either
+  `may spawn: none` or `may spawn: up to K workers, who spawn nothing`. The brief
+  limits delegation within the depth the host runtime and session policy allow.
 - Change tier when an observable condition appears or disappears; say so in one line.
 
 ## Budget per host
 
 | Host | Default ceiling | Tier 1 |
 | --- | --- | --- |
-| Codex | T1 | Allowed |
-| Claude Code, Gemini | T2 | Only when the user's host-local instructions say `plan: tier1` |
+| Codex | T2 | When the workspace or session enables depth 2 and its policy permits T1 |
+| Claude Code, Gemini | T2 | When the user's host-local instructions say `plan: tier1` and the runtime supports depth 2 |
 
-## Default models
+## Recommended starting points
 
 | Role | Codex | Claude Code |
 | --- | --- | --- |
 | Bounded worker: exploration, extraction, routine implementation with acceptance criteria, debugging with a repro | newest Luna · `max` | `model: haiku` |
 | Judgment worker: ambiguous ownership, cross-module contracts, competing root causes, subtle review | newest Terra · `xhigh` | `model: sonnet` |
-| Depth-1 sub-coordinator, or long coupled high-consequence work | newest Sol · `high` (`xhigh` when collaborating) | not used below T1 |
+| Depth-1 sub-coordinator, or long coupled high-consequence work | newest Sol · `high` | depth-1 sub-coordinator in T1 |
 | Evaluator | newest Astra · `high`, read-only, fresh context | Cross-host `codex exec -s read-only` when `codex` is installed; otherwise a fresh `model: sonnet`, or `model: opus` when a design trigger fired or the work is high-consequence |
 
-Choose by coupling, uncertainty, failure cost and verifiability, then cost. File count
-or "it's code" doesn't make work judgment-level. State the reason for Sol and for any
-effort above its starting point; use `max` on Sol only for a named, concrete need.
+Depth 0 and authorized depth-1 sub-coordinators can choose any supported worker
+model and effort for their dispatch, including Terra `max` and Sol `xhigh` or `max`.
+Depth 0 can choose Astra `xhigh` or `max` for evaluation. Use the user's task or session
+choice when specified. Otherwise weigh coupling, uncertainty, failure cost,
+verifiability and cost. Record the choice in the normal launch line.
 
-**Resolve each family's newest model before the first launch of a session.** Read the
-host's model list (`/models`) and take each family's newest member by release; if that
-is unavailable, use the provider's official models page. Record IDs, source and date in
-the launch line and reuse them for the session. Never take a model ID from memory:
-training data predates current releases. After launch, read the model the host reports
-for the worker; if it differs, stop it and relaunch. If no source answers, say which
-family you could not resolve instead of guessing.
+**Resolve the selected family at dispatch.** Use the current spawn tool catalog or
+host model list (`/models`) to select its latest available model. Consult the provider's
+official model list when release order is unclear. Pass the concrete ID and selected
+effort on the call. If the host reports a different pair, stop it and correct the
+dispatch. If availability cannot be verified, report what could not be resolved.
 
 ## Compositions inside a tier
 

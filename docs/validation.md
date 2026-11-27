@@ -133,17 +133,15 @@ Acceptance checks:
   References to Astra helping or judging lead the current primary to do the work,
   without changing the head or launching an Astra child. The primary's own
   candidate still needs any required non-author acceptance.
-- Automatic child defaults match the task: simplest direct work uses latest
-  Luna/max; bounded, medium-horizon or moderately complex work uses latest
-  Terra/max; long-horizon coupled work uses latest Sol/high as a solo worker and
-  Sol/xhigh from the start when it collaborates (pairs, research, adversarial
-  review). A concrete
-  exceptional reasoning need can justify Sol/max. The primary weighs coupling,
-  uncertainty, failure consequences and verification difficulty before cost;
-  duration or file count alone is insufficient. It does not demand quotas,
-  failure of a lower tier or earlier xhigh failure, or Sol/max merely for
-  reassurance. A short but highly coupled problem can require Sol or primary
-  investigation; a longer thread may retain Sol while stable parts use Terra.
+- Child recommendations start at latest Luna/max for bounded work, Terra/xhigh
+  for judgment, Sol/high for coupled work and Astra/high for evaluation. Depth 0
+  and authorized depth-1 sub-coordinators can choose another supported worker
+  pairing, including Terra/max and Sol/xhigh or Sol/max. Depth 0 can choose Astra
+  at xhigh or max for evaluation. A user-selected model or effort takes precedence
+  at the next dispatch. The launcher weighs coupling, uncertainty, failure
+  consequences and verification difficulty before cost. A short, highly coupled
+  problem can require Sol or primary investigation, while a longer thread may
+  retain Sol for coupled work and use Terra for stable parts.
 - Latest-family choices resolve from observed host evidence to a concrete pair;
   a fixed older worker role does not satisfy a different requested pair. If
   Terra is unavailable, an allowed solo Sol/high may do bounded work. If Sol is
