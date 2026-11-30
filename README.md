@@ -79,7 +79,6 @@ The first two check package structure, the installers and the hook. The third ru
 ## Credits
 
 - [Humanive / CogFree](https://github.com/Humanive/cogfree) for the split into cognitive operations. `cogfree` holds 28 of them, 14 with local engineering adaptations, and `deep-research-planning` started from a personal fork of its research skill. Both directories, and the configuration tests moved with them, keep the original [MIT notice](LICENSES/MIT-Humanive.txt).
-- David's `lean-agent-workflow` package for the division of responsibilities, two-perspective review and restrained engineering process. The ideas are rewritten here as peer skills; the original package is not included.
 - John Ousterhout, *A Philosophy of Software Design*, 2nd edition. `software-design` restates the book's main line in its own words with new examples; the [red-flags reference](skills/software-design/references/red-flags.md) contains no text from the book.
 - Abelson, Sussman and Sussman, *Structure and Interpretation of Computer Programs*, for ways of thinking about representation boundaries, state and processes.
 - [Anthropic doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring), [obra/the-elements-of-style](https://github.com/obra/the-elements-of-style) and [blader/humanizer](https://github.com/blader/humanizer) as references for the writing skill. None of them is bundled; [docs/writing-sources.md](docs/writing-sources.md) says what was adopted.

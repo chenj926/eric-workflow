@@ -129,9 +129,6 @@ light mode（1–2 轮、最多 4 次 agent call，独立评估保留）；配�
   的完整研究 skill 也已导入，并改用本集合的任务目录和宿主选择规则。对应
   目录与移入的配置测试保留原 [MIT notice](LICENSES/MIT-Humanive.txt)。
   本次本地参考版本为 `ad9e86f5ebd983be150f60f980fbfa6ea242f9a9`。
-- David 提供的 `lean-agent-workflow.zip`：职责分工、双视角审查和节制的
-  工程流程。这里重写为平级 skills，调整文档生命周期和证据交接；原包未带
-  LICENSE，未给它重新声明开源许可，也未将整个原包放进本仓库。
 - John Ousterhout，*A Philosophy of Software Design*, 2nd edition：复杂度、
   `software-design` 用自己的话蒸馏全书主线（complexity、strategic investment、
   decide what matters、各设计原则及其边界），例子换成本集合的使用领域；
